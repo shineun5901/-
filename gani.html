@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GANI WORLD (가니 월드) | 가니 올인원 통합 유니버스</title>
+  <meta name="description" content="오리지널 캐릭터 가니(Gani)의 모든 인터랙티브 웹 프로젝트를 한 사이트에서 자유롭게 플레이하고 감상할 수 있는 마스터 올인원 포털">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700;800&family=Gaegu:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --color-bg-dark: #120E24;
+      --color-primary-pink: #FF7096;
+      --color-primary-pink-soft: #FFE6EE;
+      --color-lavender: #A58CF5;
+      --color-mint: #4ECEB3;
+      --color-lemon: #FFC038;
+      --color-brown: #54392B;
+      --color-text-white: #FFFFFF;
+      --color-text-muted: #A39DB8;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-full: 9999px;
+      --font-display: 'Fredoka', 'Gaegu', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --border-chunky: 2.5px solid rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-bg-dark);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255, 112, 150, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 90% 25%, rgba(165, 140, 245, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(78, 206, 179, 0.15) 0%, transparent 50%);
+      color: var(--color-text-white);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Zero-G Stars Canvas */
+    #ambientStarsCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Main App Layout */
+    .master-wrapper {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      height: 100vh;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Top Master Navigation Bar */
+    .master-header {
+      background: rgba(18, 14, 36, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-avatar-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF7096, #FFC038);
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(255, 112, 150, 0.4);
+      animation: floatBadge 3.5s ease-in-out infinite;
+    }
+
+    .brand-meta h1 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFFFFF 30%, #FFD4E2 80%, #FF7096 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-meta p {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: -1px;
+    }
+
+    /* Project Switcher Navigation Tabs */
+    .project-tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 6px;
+      max-width: 65%;
+    }
+
+    .project-tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-project-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--color-text-white);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-project-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .tab-project-btn.active {
+      background: linear-gradient(135deg, #FF7096, #FF527F);
+      border-color: #FF7096;
+      box-shadow: 0 4px 14px rgba(255, 112, 150, 0.45);
+      transform: scale(1.03);
+    }
+
+    /* Header Action Buttons */
+    .header-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-icon-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Live Stage Display */
+    .master-stage-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Viewport Frame (Supports Mobile Frame vs Full Desktop Frame) */
+    .viewport-cabinet {
+      width: 100%;
+      max-width: 480px;
+      /* default mobile simulation */
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: 36px;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 112, 150, 0.3);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .viewport-cabinet.desktop-mode {
+      max-width: 1280px;
+      border-radius: 24px;
+    }
+
+    .live-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* Bottom Quick Switcher Bar for Quick Info */
+    .viewport-sub-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .sub-bar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Keyframes */
+    @keyframes floatBadge {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-4px) rotate(4deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient Floating Stars Canvas -->
+  <canvas id="ambientStarsCanvas"></canvas>
+
+  <div class="master-wrapper">
+
+    <!-- Master Header -->
+    <header class="master-header">
+
+      <!-- Brand Logo -->
+      <div class="brand-group" onclick="switchProject('minigame_world.html', '가니의 드림 타운')">
+        <div class="brand-avatar-badge">🎀</div>
+        <div class="brand-meta">
+          <h1>GANI WORLD <span>✨</span></h1>
+          <p>가니의 올인원 인터랙티브 유니버스</p>
+        </div>
+      </div>
+
+      <!-- Project Switcher Tabs Navigation -->
+      <nav class="project-tabs-nav" id="projectTabsNav">
+        <button class="tab-project-btn active" onclick="switchProject('minigame_world.html', '가니의 드림 타운', this)">
+          <span>🎀</span> <span>가니의 드림 타운</span>
+        </button>
+        <button class="tab-project-btn" onclick="switchProject('cafe.html', '가니 카페 (GANI CAFE)', this)">
+          <span>☕</span> <span>가니 카페</span>
+        </button>
+        <button class="tab-project-btn" onclick="switchProject('dressup.html', '가니 드레스업', this)">
+          <span>👗</span> <span>가니 드레스업</span>
+        </button>
+        <button class="tab-project-btn" onclick="switchProject('game.html', '가니 토이 헌터', this)">
+          <span>🎮</span> <span>가니 토이 헌터</span>
+        </button>
+        <button class="tab-project-btn" onclick="switchProject('index.html', '가니 브랜드 쇼케이스', this)">
+          <span>🪐</span> <span>가니 쇼케이스</span>
+        </button>
+      </nav>
+
+      <!-- View Controls -->
+      <div class="header-ctrls">
+        <button class="btn-icon-pill" id="btnToggleLayout" onclick="toggleLayoutMode()" title="모바일 / 데스크톱 뷰포트 전환">
+          <span id="layoutModeIcon">📱</span> <span id="layoutModeText">모바일 뷰</span>
+        </button>
+        <button class="btn-icon-pill" onclick="reloadActiveProject()" title="현재 사이트 새로고침">
+          <span>🔄</span>
+        </button>
+        <a class="btn-icon-pill" id="btnOpenFullscreen" href="minigame_world.html" target="_blank"
+          title="새 탭 전체화면으로 열기">
+          <span>↗</span> <span>전체화면</span>
+        </a>
+      </div>
+
+    </header>
+
+    <!-- Main Viewport Arena -->
+    <main class="master-stage-container">
+
+      <div class="viewport-cabinet" id="viewportCabinet">
+        <iframe class="live-iframe" id="liveStageFrame" src="minigame_world.html"></iframe>
+      </div>
+
+      <!-- Quick Sub Status Bar -->
+      <div class="viewport-sub-bar">
+        <div class="sub-bar-tag">
+          <span>📍 현재 실행 중:</span>
+          <strong id="activeProjectNameText" style="color: #FF7096;">가니의 드림 타운 (minigame_world.html)</strong>
+        </div>
+        <div class="sub-bar-tag">
+          <span>💡 팁:</span>
+          <span>상단 탭을 눌러 가니의 5가지 프로젝트를 자유롭게 이동해보세요!</span>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Ambient Canvas Script & Switcher Logic -->
+  <script>
+    /* ==========================================================================
+       1. AMBIENT BACKGROUND STARS
+       ========================================================================== */
+    const canvas = document.getElementById('ambientStarsCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function initStars() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = [];
+      const count = Math.floor(window.innerWidth / 22);
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5 + 0.5,
+          speedY: -(Math.random() * 0.35 + 0.1),
+          color: ['#FF7096', '#FFC038', '#A58CF5', '#4ECEB3'][Math.floor(Math.random() * 4)],
+          alpha: Math.random() * 0.7 + 0.2
+        });
+      }
+      renderStars();
+    }
+
+    function renderStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let s of stars) {
+        s.y += s.speedY;
+        if (s.y < 0) {
+          s.y = canvas.height;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(renderStars);
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    initStars();
+
+    /* ==========================================================================
+       2. PROJECT SWITCHER CONTROLLER
+       ========================================================================== */
+    let currentProjectUrl = 'minigame_world.html';
+    let isDesktopMode = false;
+
+    function switchProject(url, title, tabEl) {
+      currentProjectUrl = url;
+      document.getElementById('liveStageFrame').src = url;
+      document.getElementById('btnOpenFullscreen').href = url;
+      document.getElementById('activeProjectNameText').textContent = `${title} (${url})`;
+
+      // Update tabs active state
+      if (tabEl) {
+        document.querySelectorAll('.tab-project-btn').forEach(btn => btn.classList.remove('active'));
+        tabEl.classList.add('active');
+      }
+
+      // Auto switch layout: if showcase (index.html), switch to desktop mode by default
+      if (url === 'index.html') {
+        setLayoutMode(true);
+      } else {
+        setLayoutMode(false);
+      }
+    }
+
+    function reloadActiveProject() {
+      const frame = document.getElementById('liveStageFrame');
+      frame.src = currentProjectUrl;
+    }
+
+    function toggleLayoutMode() {
+      setLayoutMode(!isDesktopMode);
+    }
+
+    function setLayoutMode(desktop) {
+      isDesktopMode = desktop;
+      const cab = document.getElementById('viewportCabinet');
+      const icon = document.getElementById('layoutModeIcon');
+      const text = document.getElementById('layoutModeText');
+
+      if (isDesktopMode) {
+        cab.classList.add('desktop-mode');
+        icon.textContent = '🖥️';
+        text.textContent = '데스크톱 뷰';
+      } else {
+        cab.classList.remove('desktop-mode');
+        icon.textContent = '📱';
+        text.textContent = '모바일 뷰';
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GANI GRAVITY: 무중력 장난감 가게 캐주얼 게임</title>
+  <meta name="description" content="중력이 사라진 장난감 가게에서 귀여운 우주 곰돌이 가니와 함께 떠다니는 장난감을 수집하는 캐주얼 모바일 게임">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. GAME DESIGN SYSTEM & PALETTE
+       ========================================================================== */
+    :root {
+      --color-lavender-light: #F4F1FE;
+      --color-lavender: #D5CBFF;
+      --color-lavender-deep: #9B87F5;
+      --color-peach: #FFD5C8;
+      --color-peach-dark: #FF8F73;
+      --color-mint: #C4F4E6;
+      --color-butter: #FFECA8;
+      --color-cream: #FAF8FE;
+      --color-dark-purple: #241C38;
+      --color-text-muted: #857D9D;
+      
+      --font-display: 'Fredoka', 'Noto Sans KR', sans-serif;
+      --font-ui: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+
+      --phone-width: 440px;
+      --phone-height: 820px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      background-color: #211936;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(213, 203, 255, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255, 213, 200, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(196, 244, 230, 0.15) 0%, transparent 60%);
+      font-family: var(--font-ui);
+      color: var(--color-dark-purple);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* Outer Desktop Header / Navigation Back Link */
+    .outer-nav {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .btn-back-home:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       2. REALISTIC MOBILE PHONE FRAME
+       ========================================================================== */
+    .phone-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: var(--phone-width);
+      height: var(--phone-height);
+      max-height: 94vh;
+      background: #FFFFFF;
+      border-radius: 52px;
+      box-shadow: 
+        0 0 0 10px #31264E,
+        0 0 0 13px #4E4075,
+        0 25px 70px rgba(0, 0, 0, 0.55),
+        0 10px 25px rgba(135, 104, 248, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Dynamic Island / Speaker Notch */
+    .phone-notch {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 28px;
+      background: #1A132C;
+      border-radius: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .notch-camera {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0D0A17;
+      border: 1.5px solid #2B2144;
+    }
+
+    .notch-sensor {
+      width: 32px;
+      height: 4px;
+      border-radius: 2px;
+      background: #2B2144;
+    }
+
+    /* Game Stage Canvas */
+    #gameCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #FAF8FE;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       3. IN-GAME HUD (HEADS-UP DISPLAY)
+       ========================================================================== */
+    .game-hud {
+      position: absolute;
+      top: 52px;
+      left: 0;
+      right: 0;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 16px rgba(36, 28, 56, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--color-text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hud-value {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      line-height: 1.1;
+    }
+
+    .hud-value.highlight {
+      color: #E63946;
+      animation: pulseAlert 0.8s infinite;
+    }
+
+    .hud-center-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Gravity Indicator Pill */
+    .gravity-badge {
+      background: linear-gradient(135deg, #7A5AF8, #FF85A1);
+      color: white;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(122, 90, 248, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s;
+    }
+
+    .gravity-badge.up { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
+    .gravity-badge.down { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+    .gravity-badge.left { background: linear-gradient(135deg, #10B981, #34D399); }
+    .gravity-badge.right { background: linear-gradient(135deg, #EC4899, #F472B6); }
+
+    .btn-hud-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(36, 28, 56, 0.08);
+      pointer-events: auto;
+      transition: transform 0.15s;
+    }
+
+    .btn-hud-icon:active {
+      transform: scale(0.92);
+    }
+
+    /* Anti-Gravity Shift Banner (Alert) */
+    .gravity-alert-banner {
+      position: absolute;
+      top: 110px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(36, 28, 56, 0.92);
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 30;
+      white-space: nowrap;
+    }
+
+    .gravity-alert-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Combo Banner */
+    .combo-banner {
+      position: absolute;
+      top: 160px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #FFB703;
+      text-shadow: 0 4px 14px rgba(255, 183, 3, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease-bounce);
+      z-index: 25;
+    }
+
+    .combo-banner.pop {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    /* Bottom Touch Joystick / Controls Helper */
+    .touch-controls-tip {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       4. OVERLAY SCREENS (START, PAUSE, GAME OVER)
+       ========================================================================== */
+    .screen-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(250, 248, 254, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .screen-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Start Screen */
+    .start-logo-wrap {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-lavender), var(--color-peach));
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(135, 104, 248, 0.28);
+      margin-bottom: 20px;
+      animation: floatGani 3.5s ease-in-out infinite alternate;
+      overflow: hidden;
+    }
+
+    .start-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .game-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #7A5AF8 0%, #FF85A1 60%, #FFB088 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .game-subtitle {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .instructions-card {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 1.5px solid var(--color-lavender-light);
+      box-shadow: 0 8px 24px rgba(135, 104, 248, 0.08);
+      margin-bottom: 28px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .instruction-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--color-dark-purple);
+      font-weight: 600;
+    }
+
+    .instruction-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .inst-icon {
+      font-size: 1.25rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #7A5AF8, #FF85A1);
+      border: none;
+      border-radius: 22px;
+      color: white;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(122, 90, 248, 0.35);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 32px rgba(122, 90, 248, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--color-lavender-light);
+      border: 1.5px solid var(--color-lavender);
+      border-radius: 20px;
+      color: var(--color-dark-purple);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* Game Over Modal Elements */
+    .result-score-box {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      border: 2px solid var(--color-lavender-light);
+      box-shadow: 0 10px 30px rgba(135, 104, 248, 0.12);
+      margin-bottom: 24px;
+    }
+
+    .result-score-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .result-score-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: #7A5AF8;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .result-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--color-lavender);
+    }
+
+    .result-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .result-meta-val {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+
+    .result-badge-rank {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFECA8, #FFD5C8);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 18px;
+    }
+
+    /* Keyframes */
+    @keyframes floatGani {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.08); }
+    }
+
+    /* Controls for Desktop / Mobile Responsiveness */
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+      }
+      .phone-wrapper {
+        border-radius: 0;
+        max-width: 100vw;
+        height: 100vh;
+        max-height: 100vh;
+        box-shadow: none;
+      }
+      .phone-notch {
+        top: 8px;
+      }
+      .game-hud {
+        top: 44px;
+      }
+      .outer-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation back to Store Portfolio -->
+  <div class="outer-nav">
+    <a href="index.html" class="btn-back-home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <span>브랜드 쇼케이스 돌아가기</span>
+    </a>
+  </div>
+
+  <!-- Mobile Phone Device Frame -->
+  <div class="phone-wrapper" id="phoneContainer">
+    <!-- Notch / Camera bar -->
+    <div class="phone-notch">
+      <div class="notch-sensor"></div>
+      <div class="notch-camera"></div>
+    </div>
+
+    <!-- The Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- IN-GAME HUD -->
+    <div class="game-hud" id="gameHud">
+      <!-- Score Chip -->
+      <div class="hud-chip">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+
+      <!-- Center Status: Time & Anti-Gravity Indicator -->
+      <div class="hud-center-group">
+        <div class="hud-chip" style="min-width: 90px;">
+          <span class="hud-label">TIME</span>
+          <span class="hud-value" id="hudTime">60s</span>
+        </div>
+        <div class="gravity-badge" id="gravityBadge">
+          <span>🪐</span> <span id="gravityBadgeText">ZERO-G</span>
+        </div>
+      </div>
+
+      <!-- Toys Collected & Pause -->
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div class="hud-chip">
+          <span class="hud-label">TOYS</span>
+          <span class="hud-value" id="hudToys">0</span>
+        </div>
+        <button class="btn-hud-icon" id="btnPause" title="일시정지">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Alerts in Game -->
+    <div class="gravity-alert-banner" id="gravityAlertBanner">
+      <span id="alertIcon">⚠️</span>
+      <span id="alertText">ANTI-GRAVITY SHIFT! UPWARD DRIFT!</span>
+    </div>
+
+    <div class="combo-banner" id="comboBanner">COMBO x2!</div>
+
+    <div class="touch-controls-tip">화면을 드래그하거나 방향키(WASD)로 가니를 조작하세요!</div>
+
+    <!-- ======================================================================
+         START SCREEN OVERLAY
+         ====================================================================== -->
+    <div class="screen-overlay" id="startScreen">
+      <div class="start-logo-wrap">
+        <img src="assets/brand/logo_emblem.jpg" alt="Lulu Gravity Mascot">
+      </div>
+      <h1 class="game-title">GANI GRAVITY</h1>
+      <p class="game-subtitle">무중력 장난감 가게 토이 헌터</p>
+
+      <div class="instructions-card">
+        <div class="instruction-row">
+          <span class="inst-icon">🧸</span>
+          <span>공중에 둥둥 떠다니는 장난감들을 모아 점수를 획득하세요!</span>
+        </div>
+        <div class="instruction-row">
+          <span class="inst-icon">⚠️</span>
+          <span>갑자기 중력 방향이 바뀌는 <strong>안티 그래비티 현상</strong>에 주의하세요!</span>
+        </div>
+        <div class="instruction-row">
+          <span class="inst-icon">🕹️</span>
+          <span>마우스/터치 드래그 또는 <strong>방향키 (WASD)</strong>로 이동합니다.</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnStartGame">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <span>GAME START</span>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         PAUSE SCREEN OVERLAY
+         ====================================================================== -->
+    <div class="screen-overlay hidden" id="pauseScreen">
+      <h2 class="game-title" style="font-size: 2rem;">PAUSED</h2>
+      <p class="game-subtitle">잠시 무중력 쉼터에서 휴식 중이에요</p>
+
+      <button class="btn-primary" id="btnResume" style="margin-bottom: 10px;">
+        <span>계속하기 (RESUME)</span>
+      </button>
+      <button class="btn-secondary" id="btnRestartFromPause">
+        <span>다시 시작 (RESTART)</span>
+      </button>
+      <button class="btn-secondary" id="btnSoundToggle" style="margin-top: 8px;">
+        <span id="soundToggleText">사운드: ON</span>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         GAME OVER SCREEN OVERLAY
+         ====================================================================== -->
+    <div class="screen-overlay hidden" id="gameOverScreen">
+      <span class="result-badge-rank" id="resultRankBadge">🌟 은하계 장난감 마스터</span>
+      <h2 class="game-title" style="font-size: 2rem; margin-bottom: 12px;">TIME'S UP!</h2>
+
+      <div class="result-score-box">
+        <span class="result-score-label">FINAL SCORE</span>
+        <div class="result-score-num" id="finalScoreVal">0</div>
+
+        <div class="result-meta-grid">
+          <div class="result-meta-col">
+            <span class="result-score-label">COLLECTED TOYS</span>
+            <span class="result-meta-val" id="finalToysVal">0 개</span>
+          </div>
+          <div class="result-meta-col">
+            <span class="result-score-label">BEST RECORD</span>
+            <span class="result-meta-val" id="bestScoreVal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnPlayAgain">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        <span>PLAY AGAIN</span>
+      </button>
+      <a href="index.html" class="btn-secondary" style="text-decoration: none;">
+        <span>브랜드 포트폴리오로 돌아가기</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       GAME ENGINE SCRIPT
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. Canvas & Responsive Sizing Setup
+       -------------------------------------------------------------------------- */
+    const phoneContainer = document.getElementById('phoneContainer');
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+
+    function resizeGame() {
+      const rect = phoneContainer.getBoundingClientRect();
+      width = canvas.width = rect.width;
+      height = canvas.height = rect.height;
+    }
+    window.addEventListener('resize', resizeGame);
+    resizeGame();
+
+    /* --------------------------------------------------------------------------
+       2. Web Audio API Procedural Sound Engine
+       -------------------------------------------------------------------------- */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Cute collectible chime
+    function playCollectSound(pitchMultiplier = 1) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const baseFreq = 523.25 * pitchMultiplier; // C5
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, audioCtx.currentTime + 0.12);
+
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    // Gravity Shift woosh sound
+    function playGravityShiftSound() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.3);
+        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.6);
+
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.65);
+      } catch (e) {}
+    }
+
+    // Game Over fanfare
+    function playGameOverSound() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const notes = [440, 554.37, 659.25, 880];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.12 + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.12);
+          osc.stop(audioCtx.currentTime + idx * 0.12 + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    /* --------------------------------------------------------------------------
+       3. Game State & Variables
+       -------------------------------------------------------------------------- */
+    let gameState = 'START'; // 'START' | 'PLAYING' | 'PAUSED' | 'GAMEOVER'
+    let score = 0;
+    let toysCount = 0;
+    let timeLeft = 60;
+    let timerInterval = null;
+    let comboCount = 0;
+    let lastCollectTime = 0;
+    let bestScore = parseInt(localStorage.getItem('lulu_gravity_best') || '0', 10);
+
+    // Gravity system
+    // Modes: 'ZERO', 'UP', 'DOWN', 'LEFT', 'RIGHT'
+    let currentGravity = 'ZERO';
+    let gravityForce = { x: 0, y: 0 };
+    let gravityShiftTimer = 0;
+    let nextShiftDelay = 12000; // ms
+
+    /* --------------------------------------------------------------------------
+       4. Player Entity (Gani the Astro Bear)
+       -------------------------------------------------------------------------- */
+    const player = {
+      x: 200,
+      y: 400,
+      radius: 26,
+      vx: 0,
+      vy: 0,
+      speed: 0.85,
+      friction: 0.93,
+      facing: 1, // 1: right, -1: left
+      angle: 0,
+      particles: [],
+
+      reset() {
+        this.x = width / 2;
+        this.y = height / 2;
+        this.vx = 0;
+        this.vy = 0;
+        this.facing = 1;
+        this.angle = 0;
+        this.particles = [];
+      },
+
+      update() {
+        // Apply input thrust
+        if (keys.left) { this.vx -= this.speed; this.facing = -1; }
+        if (keys.right) { this.vx += this.speed; this.facing = 1; }
+        if (keys.up) { this.vy -= this.speed; }
+        if (keys.down) { this.vy += this.speed; }
+
+        // Touch/mouse follow
+        if (pointer.active) {
+          const dx = pointer.x - this.x;
+          const dy = pointer.y - this.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 15) {
+            this.vx += (dx / dist) * this.speed * 0.9;
+            this.vy += (dy / dist) * this.speed * 0.9;
+            if (dx !== 0) this.facing = dx > 0 ? 1 : -1;
+          }
+        }
+
+        // Apply external gravity
+        this.vx += gravityForce.x;
+        this.vy += gravityForce.y;
+
+        // Apply friction (zero-gravity float damping)
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+
+        // Position update
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Gentle tilt based on movement
+        this.angle = Math.max(-0.25, Math.min(0.25, this.vx * 0.04));
+
+        // Screen boundaries bounce with cushion
+        const minX = this.radius;
+        const maxX = width - this.radius;
+        const minY = 70 + this.radius;
+        const maxY = height - 50 - this.radius;
+
+        if (this.x < minX) { this.x = minX; this.vx = -this.vx * 0.5; }
+        if (this.x > maxX) { this.x = maxX; this.vx = -this.vx * 0.5; }
+        if (this.y < minY) { this.y = minY; this.vy = -this.vy * 0.5; }
+        if (this.y > maxY) { this.y = maxY; this.vy = -this.vy * 0.5; }
+
+        // Emit starry thruster particles when moving
+        if (Math.hypot(this.vx, this.vy) > 0.8) {
+          this.particles.push({
+            x: this.x - this.facing * 16,
+            y: this.y + 12 + (Math.random() - 0.5) * 6,
+            vx: -this.vx * 0.2 + (Math.random() - 0.5) * 0.5,
+            vy: -this.vy * 0.2 + (Math.random() - 0.5) * 0.5,
+            size: Math.random() * 6 + 3,
+            alpha: 1,
+            color: ['#FFECA8', '#D5CBFF', '#FFD5C8', '#C4F4E6'][Math.floor(Math.random() * 4)]
+          });
+        }
+
+        // Update thruster particles
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= 0.035;
+          p.size *= 0.95;
+          if (p.alpha <= 0) {
+            this.particles.splice(i, 1);
+          }
+        }
+      },
+
+      draw() {
+        // Draw thruster particles first
+        this.particles.forEach(p => {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.scale(this.facing, 1);
+
+        // Jetpack / Star Backpack
+        ctx.fillStyle = '#FFECA8';
+        ctx.beginPath();
+        ctx.roundRect(-24, -6, 12, 22, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#FAD15C';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Bear Body (Fluffy Peach Cream)
+        ctx.fillStyle = '#FFDFC4';
+        ctx.beginPath();
+        ctx.arc(0, 4, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bear Ears
+        ctx.fillStyle = '#FFDFC4';
+        ctx.beginPath();
+        ctx.arc(-13, -16, 7, 0, Math.PI * 2);
+        ctx.arc(13, -16, 7, 0, Math.PI * 2);
+        ctx.fill();
+        // Inner ear
+        ctx.fillStyle = '#FFB89E';
+        ctx.beginPath();
+        ctx.arc(-13, -16, 4, 0, Math.PI * 2);
+        ctx.arc(13, -16, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bear Head
+        ctx.fillStyle = '#FFE8D6';
+        ctx.beginPath();
+        ctx.arc(0, -6, 19, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cheeks
+        ctx.fillStyle = 'rgba(255, 140, 160, 0.45)';
+        ctx.beginPath();
+        ctx.arc(-10, -2, 4.5, 0, Math.PI * 2);
+        ctx.arc(10, -2, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes
+        ctx.fillStyle = '#241C38';
+        ctx.beginPath();
+        ctx.arc(-7, -7, 2.5, 0, Math.PI * 2);
+        ctx.arc(7, -7, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Eye shine
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(-6.5, -8, 1, 0, Math.PI * 2);
+        ctx.arc(7.5, -8, 1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nose & Snout
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(0, -2, 6, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#4E3629';
+        ctx.beginPath();
+        ctx.arc(0, -3.5, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Transparent Glass Bubble Helmet
+        ctx.strokeStyle = 'rgba(213, 203, 255, 0.9)';
+        ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(240, 245, 255, 0.28)';
+        ctx.beginPath();
+        ctx.arc(0, -7, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Glass Highlight Reflex
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -7, 21, -Math.PI * 0.75, -Math.PI * 0.35);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+    };
+
+    /* --------------------------------------------------------------------------
+       5. Floating Toys / Collectibles
+       -------------------------------------------------------------------------- */
+    const TOY_TYPES = [
+      { id: 'BEAR', name: '가니 인형', score: 100, color: '#D5CBFF', emoji: '🧸' },
+      { id: 'STAR', name: '별사탕', score: 50, color: '#FFECA8', emoji: '⭐' },
+      { id: 'ROCKET', name: '토이 로켓', score: 150, color: '#FFD5C8', emoji: '🚀' },
+      { id: 'CANDY', name: '스월 롤리팝', score: 80, color: '#FFB3C6', emoji: '🍭' },
+      { id: 'BLOCK', name: '파스텔 큐브', score: 60, color: '#C4F4E6', emoji: '🧩' },
+      { id: 'PLANET', name: '마카롱 행성', score: 200, color: '#BDB2FF', emoji: '🪐' }
+    ];
+
+    const toys = [];
+    const MAX_TOYS = 12;
+
+    class FloatingToy {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.type = TOY_TYPES[Math.floor(Math.random() * TOY_TYPES.length)];
+        this.radius = 18;
+        this.x = Math.random() * (width - 60) + 30;
+        this.y = Math.random() * (height - 200) + 100;
+        this.vx = (Math.random() - 0.5) * 1.2;
+        this.vy = (Math.random() - 0.5) * 1.2;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.vRot = (Math.random() - 0.5) * 0.03;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = 0.04;
+        this.pulse = 1;
+      }
+
+      update() {
+        this.wobble += this.wobbleSpeed;
+        this.rotation += this.vRot;
+
+        // Apply external gravity
+        this.vx += gravityForce.x * 0.8;
+        this.vy += gravityForce.y * 0.8;
+
+        // Damping
+        this.vx *= 0.985;
+        this.vy *= 0.985;
+
+        this.x += this.vx;
+        this.y += this.vy + Math.sin(this.wobble) * 0.4;
+
+        // Screen boundary bounce
+        if (this.x < this.radius) { this.x = this.radius; this.vx = Math.abs(this.vx); }
+        if (this.x > width - this.radius) { this.x = width - this.radius; this.vx = -Math.abs(this.vx); }
+        if (this.y < 80) { this.y = 80; this.vy = Math.abs(this.vy); }
+        if (this.y > height - 60) { this.y = height - 60; this.vy = -Math.abs(this.vy); }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+
+        // Soft Glowing Halo
+        ctx.fillStyle = this.type.color;
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.radius + 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Toy Bubble Base
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = this.type.color;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Toy Emoji
+        ctx.font = '20px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.type.emoji, 0, 1);
+
+        ctx.restore();
+      }
+    }
+
+    // Initialize toy list
+    for (let i = 0; i < MAX_TOYS; i++) {
+      toys.push(new FloatingToy());
+    }
+
+    /* --------------------------------------------------------------------------
+       6. Sparkle & Floating Pop Effects
+       -------------------------------------------------------------------------- */
+    const fxList = [];
+
+    function addScorePop(x, y, text, color = '#7A5AF8') {
+      fxList.push({
+        type: 'text',
+        x, y,
+        text,
+        color,
+        vy: -1.5,
+        alpha: 1,
+        scale: 1.2
+      });
+
+      // Sparkles
+      for (let i = 0; i < 8; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3 + 1;
+        fxList.push({
+          type: 'sparkle',
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 5 + 3,
+          color,
+          alpha: 1
+        });
+      }
+    }
+
+    function updateAndDrawFX() {
+      for (let i = fxList.length - 1; i >= 0; i--) {
+        const fx = fxList[i];
+        if (fx.type === 'text') {
+          fx.y += fx.vy;
+          fx.alpha -= 0.025;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, fx.alpha);
+          ctx.font = 'bold 18px "Fredoka", sans-serif';
+          ctx.fillStyle = fx.color;
+          ctx.textAlign = 'center';
+          ctx.fillText(fx.text, fx.x, fx.y);
+          ctx.restore();
+        } else if (fx.type === 'sparkle') {
+          fx.x += fx.vx;
+          fx.y += fx.vy;
+          fx.alpha -= 0.035;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, fx.alpha);
+          ctx.fillStyle = fx.color;
+          ctx.beginPath();
+          ctx.arc(fx.x, fx.y, fx.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (fx.alpha <= 0) {
+          fxList.splice(i, 1);
+        }
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       7. Input Management (Keyboard, Mouse, Touch)
+       -------------------------------------------------------------------------- */
+    const keys = { left: false, right: false, up: false, down: false };
+    const pointer = { active: false, x: 0, y: 0 };
+
+    window.addEventListener('keydown', (e) => {
+      if (gameState !== 'PLAYING') return;
+      if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keys.right = true;
+      if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') keys.up = true;
+      if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') keys.down = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keys.right = false;
+      if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') keys.up = false;
+      if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') keys.down = false;
+    });
+
+    // Touch & Mouse Drag on Canvas
+    function updatePointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      pointer.x = clientX - rect.left;
+      pointer.y = clientY - rect.top;
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      if (gameState !== 'PLAYING') return;
+      pointer.active = true;
+      updatePointerPos(e);
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (pointer.active) updatePointerPos(e);
+    });
+
+    window.addEventListener('mouseup', () => { pointer.active = false; });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (gameState !== 'PLAYING') return;
+      pointer.active = true;
+      updatePointerPos(e);
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (pointer.active) {
+        updatePointerPos(e);
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => { pointer.active = false; });
+
+    /* --------------------------------------------------------------------------
+       8. Anti-Gravity Direction Shift System
+       -------------------------------------------------------------------------- */
+    const GRAVITY_MODES = [
+      { mode: 'ZERO', name: 'ZERO-G', icon: '🪐', force: { x: 0, y: 0 }, desc: '평화로운 무중력 상태' },
+      { mode: 'UP', name: 'UP DRIFT', icon: '⬆️', force: { x: 0, y: -0.22 }, desc: '천장으로 둥둥 떠오릅니다!' },
+      { mode: 'DOWN', name: 'DOWN PULL', icon: '⬇️', force: { x: 0, y: 0.22 }, desc: '바닥으로 사뿐히 가라앉습니다!' },
+      { mode: 'LEFT', name: 'LEFT WIND', icon: '⬅️', force: { x: -0.22, y: 0 }, desc: '왼쪽으로 솔솔 날아갑니다!' },
+      { mode: 'RIGHT', name: 'RIGHT WIND', icon: '➡️', force: { x: 0.22, y: 0 }, desc: '오른쪽으로 스르륵 밀려납니다!' }
+    ];
+
+    const gravityBadge = document.getElementById('gravityBadge');
+    const gravityBadgeText = document.getElementById('gravityBadgeText');
+    const gravityAlertBanner = document.getElementById('gravityAlertBanner');
+    const alertIcon = document.getElementById('alertIcon');
+    const alertText = document.getElementById('alertText');
+    const comboBanner = document.getElementById('comboBanner');
+
+    function triggerGravityShift() {
+      // Pick next gravity mode different from current
+      const available = GRAVITY_MODES.filter(g => g.mode !== currentGravity);
+      const chosen = available[Math.floor(Math.random() * available.length)];
+
+      currentGravity = chosen.mode;
+      gravityForce = chosen.force;
+
+      // Update badge UI
+      gravityBadge.className = 'gravity-badge ' + chosen.mode.toLowerCase();
+      gravityBadge.firstElementChild.textContent = chosen.icon;
+      gravityBadgeText.textContent = chosen.name;
+
+      // Show banner
+      alertIcon.textContent = chosen.icon;
+      alertText.textContent = `ANTI-GRAVITY SHIFT! ${chosen.desc}`;
+      gravityAlertBanner.classList.add('show');
+      playGravityShiftSound();
+
+      setTimeout(() => {
+        gravityAlertBanner.classList.remove('show');
+      }, 2500);
+    }
+
+    /* --------------------------------------------------------------------------
+       9. Main Game Loop & Logic
+       -------------------------------------------------------------------------- */
+    const hudScore = document.getElementById('hudScore');
+    const hudToys = document.getElementById('hudToys');
+    const hudTime = document.getElementById('hudTime');
+
+    let lastTime = performance.now();
+
+    function gameLoop(timestamp) {
+      const dt = timestamp - lastTime;
+      lastTime = timestamp;
+
+      // Clear canvas with soft background pattern
+      ctx.clearRect(0, 0, width, height);
+      drawBackgroundDecor();
+
+      if (gameState === 'PLAYING') {
+        // Handle Anti-Gravity shift timer
+        gravityShiftTimer += dt;
+        if (gravityShiftTimer > nextShiftDelay) {
+          gravityShiftTimer = 0;
+          triggerGravityShift();
+        }
+
+        // Update player
+        player.update();
+
+        // Update & Collide toys
+        toys.forEach(toy => {
+          toy.update();
+
+          // Check collision with player
+          const dist = Math.hypot(toy.x - player.x, toy.y - player.y);
+          if (dist < toy.radius + player.radius) {
+            // Collect toy!
+            const now = Date.now();
+            if (now - lastCollectTime < 1800) {
+              comboCount++;
+            } else {
+              comboCount = 1;
+            }
+            lastCollectTime = now;
+
+            const comboBonus = Math.min(comboCount * 20, 100);
+            const totalAdd = toy.type.score + comboBonus;
+            score += totalAdd;
+            toysCount++;
+
+            hudScore.textContent = score;
+            hudToys.textContent = toysCount;
+
+            // Audio & Pop FX
+            playCollectSound(1 + (comboCount * 0.1));
+            addScorePop(toy.x, toy.y, `+${totalAdd}`, toy.type.color);
+
+            // Combo banner
+            if (comboCount >= 2) {
+              comboBanner.textContent = `COMBO x${comboCount}! 🔥`;
+              comboBanner.classList.add('pop');
+              setTimeout(() => { comboBanner.classList.remove('pop'); }, 600);
+            }
+
+            // Respawn toy
+            toy.reset();
+          }
+
+          toy.draw();
+        });
+
+        // Draw Player
+        player.draw();
+
+        // Update & draw particle effects
+        updateAndDrawFX();
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    // Soft toy store background pattern
+    function drawBackgroundDecor() {
+      // Subtle pastel grid
+      ctx.strokeStyle = 'rgba(213, 203, 255, 0.2)';
+      ctx.lineWidth = 1;
+      const gridSize = 36;
+      for (let x = 0; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Soft ambient circles
+      ctx.fillStyle = 'rgba(255, 236, 168, 0.15)';
+      ctx.beginPath();
+      ctx.arc(width * 0.2, height * 0.3, 100, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(213, 203, 255, 0.15)';
+      ctx.beginPath();
+      ctx.arc(width * 0.8, height * 0.7, 120, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* --------------------------------------------------------------------------
+       10. Game Control Functions & Overlays
+       -------------------------------------------------------------------------- */
+    const startScreen = document.getElementById('startScreen');
+    const pauseScreen = document.getElementById('pauseScreen');
+    const gameOverScreen = document.getElementById('gameOverScreen');
+    const finalScoreVal = document.getElementById('finalScoreVal');
+    const finalToysVal = document.getElementById('finalToysVal');
+    const bestScoreVal = document.getElementById('bestScoreVal');
+    const resultRankBadge = document.getElementById('resultRankBadge');
+
+    function startGame() {
+      initAudio();
+      gameState = 'PLAYING';
+      score = 0;
+      toysCount = 0;
+      timeLeft = 60;
+      comboCount = 0;
+      currentGravity = 'ZERO';
+      gravityForce = { x: 0, y: 0 };
+      gravityShiftTimer = 0;
+
+      hudScore.textContent = '0';
+      hudToys.textContent = '0';
+      hudTime.textContent = '60s';
+      hudTime.classList.remove('highlight');
+
+      gravityBadge.className = 'gravity-badge';
+      gravityBadge.firstElementChild.textContent = '🪐';
+      gravityBadgeText.textContent = 'ZERO-G';
+
+      startScreen.classList.add('hidden');
+      pauseScreen.classList.add('hidden');
+      gameOverScreen.classList.add('hidden');
+
+      player.reset();
+      toys.forEach(t => t.reset());
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (gameState === 'PLAYING') {
+          timeLeft--;
+          hudTime.textContent = `${timeLeft}s`;
+          if (timeLeft <= 10) {
+            hudTime.classList.add('highlight');
+          }
+          if (timeLeft <= 0) {
+            endGame();
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseGame() {
+      if (gameState !== 'PLAYING') return;
+      gameState = 'PAUSED';
+      pauseScreen.classList.remove('hidden');
+    }
+
+    function resumeGame() {
+      if (gameState !== 'PAUSED') return;
+      gameState = 'PLAYING';
+      pauseScreen.classList.add('hidden');
+      lastTime = performance.now();
+    }
+
+    function endGame() {
+      clearInterval(timerInterval);
+      gameState = 'GAMEOVER';
+      playGameOverSound();
+
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem('lulu_gravity_best', bestScore);
+      }
+
+      finalScoreVal.textContent = score.toLocaleString();
+      finalToysVal.textContent = `${toysCount} 개`;
+      bestScoreVal.textContent = bestScore.toLocaleString();
+
+      // Rank designation
+      if (score >= 4000) {
+        resultRankBadge.textContent = '🏆 룰루 마스터 우주 비행사 (SSS Tier)';
+      } else if (score >= 2500) {
+        resultRankBadge.textContent = '🌟 은하계 장난감 마스터 (S Tier)';
+      } else if (score >= 1200) {
+        resultRankBadge.textContent = '🚀 프로 토이 컬렉터 (A Tier)';
+      } else {
+        resultRankBadge.textContent = '🧸 귀여운 아기 우주곰 (B Tier)';
+      }
+
+      gameOverScreen.classList.remove('hidden');
+    }
+
+    // UI Event Listeners
+    document.getElementById('btnStartGame').addEventListener('click', startGame);
+    document.getElementById('btnPause').addEventListener('click', pauseGame);
+    document.getElementById('btnResume').addEventListener('click', resumeGame);
+    document.getElementById('btnRestartFromPause').addEventListener('click', startGame);
+    document.getElementById('btnPlayAgain').addEventListener('click', startGame);
+
+    const btnSoundToggle = document.getElementById('btnSoundToggle');
+    const soundToggleText = document.getElementById('soundToggleText');
+    btnSoundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundToggleText.textContent = soundEnabled ? '사운드: ON' : '사운드: OFF';
+    });
+
+    // Start render loop
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>

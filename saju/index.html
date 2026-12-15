@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정통 동양 명리학의 원리에 기반한 고정밀 사주팔자, 24절기 만세력, 오행, 십성, 십이운성, 대운, 세운 분석 전문 서비스">
+  <title>명리원(明理院) | 정통 사주 명리학 분석 서비스</title>
+  
+  <!-- 스타일시트 -->
+  <link rel="stylesheet" href="css/saju.css">
+  
+  <!-- 구글 폰트 (고급 명조 및 본고딕) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 헤더 네비게이션 -->
+  <header class="saju-header">
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <div class="brand-emblem">明</div>
+        <div class="brand-title">
+          <h1>명리원 <span>明理院</span></h1>
+          <p>정통 동양 명리학 고정밀 데이터 분석 서비스</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="../portfolio/index.html" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          통합 포트폴리오
+        </a>
+        <button type="button" class="btn-secondary" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 래퍼 -->
+  <main class="main-wrapper">
+
+    <!-- 히어로 인트로 -->
+    <section class="hero-section">
+      <div class="hero-badge">AUTHENTIC SAJU ENGINE</div>
+      <h2 class="hero-title">천문 절기와 명리 원칙에 근거한 <span>정통 사주 분석</span></h2>
+      <p class="hero-desc">
+        단순한 랜덤 운세가 아닌, 한국천문연구원 기준 24절기 절입 시각과 진태양시 경도 보정, 
+        월령 통근과 생극제화 원리를 엄밀하게 계산하여 사용자의 고유한 명(命)과 운(運)의 흐름을 밝힙니다.
+      </p>
+    </section>
+
+    <!-- 입력 폼 카드 -->
+    <section class="calc-card">
+      <form id="sajuForm">
+        <div class="form-grid">
+          
+          <!-- 생년월일 -->
+          <div class="form-group">
+            <label for="birthYear">생년월일 (년 / 월 / 일)</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="number" id="birthYear" class="input-control" value="1990" min="1900" max="2100" required placeholder="년(YYYY)" style="flex: 1.4;">
+              <input type="number" id="birthMonth" class="input-control" value="5" min="1" max="12" required placeholder="월" style="flex: 1;">
+              <input type="number" id="birthDay" class="input-control" value="20" min="1" max="31" required placeholder="일" style="flex: 1;">
+            </div>
+          </div>
+
+          <!-- 양력 / 음력 선택 -->
+          <div class="form-group">
+            <label>달력 구분</label>
+            <div class="radio-group">
+              <label class="radio-btn active" data-cal="solar">
+                <input type="radio" name="calendarType" value="solar" checked> 양력 (Solar)
+              </label>
+              <label class="radio-btn" data-cal="lunar">
+                <input type="radio" name="calendarType" value="lunar"> 음력 (Lunar)
+              </label>
+            </div>
+            <div id="leapMonthContainer" style="display: none; align-items: center; gap: 8px; margin-top: 6px;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="isLeapMonth"> 음력 윤달(閏月) 여부
+              </label>
+            </div>
+          </div>
+
+          <!-- 태어난 시간 -->
+          <div class="form-group">
+            <label for="birthHour">
+              태어난 시간
+              <label class="checkbox-label" style="font-weight: normal; font-size: 0.8rem;">
+                <input type="checkbox" id="isUnknownTime"> 시간 모름 (時柱 未詳)
+              </label>
+            </label>
+            <div style="display: flex; gap: 8px;">
+              <select id="birthHour" class="select-control" style="flex: 1;">
+                <option value="0">00시 (자시 전반)</option>
+                <option value="1">01시 (축시)</option>
+                <option value="2">02시 (축시)</option>
+                <option value="3">03시 (인시)</option>
+                <option value="4">04시 (인시)</option>
+                <option value="5">05시 (묘시)</option>
+                <option value="6">06시 (묘시)</option>
+                <option value="7">07시 (진시)</option>
+                <option value="8">08시 (진시)</option>
+                <option value="9">09시 (사시)</option>
+                <option value="10">10시 (사시)</option>
+                <option value="11">11시 (오시)</option>
+                <option value="12">12시 (오시)</option>
+                <option value="13">13시 (미시)</option>
+                <option value="14" selected>14시 (미시)</option>
+                <option value="15">15시 (신시)</option>
+                <option value="16">16시 (신시)</option>
+                <option value="17">17시 (유시)</option>
+                <option value="18">18시 (유시)</option>
+                <option value="19">19시 (술시)</option>
+                <option value="20">20시 (술시)</option>
+                <option value="21">21시 (해시)</option>
+                <option value="22">22시 (해시)</option>
+                <option value="23">23시 (자시/야자시)</option>
+              </select>
+              <select id="birthMinute" class="select-control" style="flex: 1;">
+                <option value="0">00분</option>
+                <option value="15">15분</option>
+                <option value="30" selected>30분</option>
+                <option value="45">45분</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 성별 및 지역 -->
+          <div class="form-group">
+            <label>성별 (대운 순행·역행 산출 기준)</label>
+            <div class="radio-group">
+              <label class="radio-btn active" data-gender="male">
+                <input type="radio" name="gender" value="male" checked> 남성 (乾命)
+              </label>
+              <label class="radio-btn" data-gender="female">
+                <input type="radio" name="gender" value="female"> 여성 (坤命)
+              </label>
+            </div>
+          </div>
+
+          <!-- 출생 지역 -->
+          <div class="form-group">
+            <label for="birthCity">출생 지역 (진태양시 경도 기준)</label>
+            <select id="birthCity" class="select-control">
+              <option value="seoul" selected>서울/경기 (동경 126.98° / -32분)</option>
+              <option value="busan">부산/경남 (동경 129.07° / -24분)</option>
+              <option value="daegu">대구/경북 (동경 128.60° / -26분)</option>
+              <option value="incheon">인천 (동경 126.70° / -33분)</option>
+              <option value="gwangju">광주/전남 (동경 126.85° / -33분)</option>
+              <option value="daejeon">대전/충청 (동경 127.38° / -30분)</option>
+              <option value="ulsan">울산 (동경 129.31° / -23분)</option>
+              <option value="jeju">제주 (동경 126.53° / -34분)</option>
+              <option value="gangneung">강릉/영동 (동경 128.89° / -24분)</option>
+              <option value="standard">표준시 적용 (보정 없음, 0분)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- 상세 천문 설정 토글 -->
+        <button type="button" id="advSettingsToggle" class="advanced-settings-toggle">
+          ▼ 상세 천문/보정 설정 (진태양시, 서머타임, 야자시)
+        </button>
+
+        <div id="advPanel" class="advanced-panel">
+          <div class="form-group">
+            <label>진태양시(眞太陽時) 보정</label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="useSolarTime" checked> 한국 표준시(135°E) 대비 지역 경도 시차 보정 적용
+            </label>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+              한국 표준시는 동경 135도 기준이나, 서울은 126.98도이므로 태양의 남중 시각이 약 32분 늦습니다.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="subNightHourType">자시(子時) 및 날짜 경계 처리</label>
+            <select id="subNightHourType" class="select-control">
+              <option value="night" selected>야자시(夜子時) 적용 - 23~24시는 당일 일진 유지</option>
+              <option value="standard">조자시(朝子時) 일원화 - 23시 이후는 다음날 일진 적용</option>
+            </select>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+              명리학파에 따른 자시 구분법을 설정에 맞추어 유연하게 계산합니다.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>서머타임(일광절약시간제) 감지</label>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              1948~1951, 1955~1960, 1987~1988 서머타임 실시 기간 출생자는 출생 시각에서 1시간(-60분)을 엔진이 자동 감지하여 정확하게 차감 보정합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 액션 버튼 및 프리셋 -->
+        <div class="calc-actions">
+          <div class="preset-buttons">
+            <span style="font-size: 0.82rem; color: var(--text-muted); margin-right: 4px;">예시 사주:</span>
+            <button type="button" class="preset-btn" data-preset="preset1">예시 1: 1990년생 경오 남성</button>
+            <button type="button" class="preset-btn" data-preset="preset2">예시 2: 1985년생 을축 여성(입춘)</button>
+            <button type="button" class="preset-btn" data-preset="preset3">예시 3: 1998년생 무인 시간미상</button>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            사주팔자 정밀 계산 및 분석
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 결과 컨테이너 -->
+    <div id="resultsContainer" class="results-container">
+      
+      <!-- 상단 요약 배지 -->
+      <div id="chartMetaBadge" class="chart-meta-badge"></div>
+
+      <!-- 탭 네비게이션 -->
+      <nav class="tab-navigation">
+        <button type="button" class="tab-btn active" data-tab="tabPillars">사주 원국표 (四柱 原局)</button>
+        <button type="button" class="tab-btn" data-tab="tabOverview">오행 및 격국·용신 (格局·用神)</button>
+        <button type="button" class="tab-btn" data-tab="tabDayun">대운 흐름 (大運 10年)</button>
+        <button type="button" class="tab-btn" data-tab="tabYearly">연도별 세운 (歲運 유년 분석)</button>
+        <button type="button" class="tab-btn" data-tab="tabReadings">6대 테마별 심층 풀이</button>
+        <button type="button" class="tab-btn" data-tab="tabAi">AI 심층 총평 리포트</button>
+      </nav>
+
+      <!-- 탭 1: 사주 원국표 -->
+      <div id="tabPillars" class="tab-pane active">
+        <div class="saju-table-card">
+          <div class="saju-grid">
+            <!-- 행 라벨 -->
+            <div class="grid-row-header" style="background:transparent; border:none;">구분</div>
+            <div class="grid-col-header">시주 (時柱)</div>
+            <div class="grid-col-header" style="border-color:var(--gold-primary);">일주 (日柱 / 본인)</div>
+            <div class="grid-col-header">월주 (月柱 / 월령)</div>
+            <div class="grid-col-header">년주 (年柱 / 근본)</div>
+
+            <!-- 천간 십성 -->
+            <div class="grid-row-header">천간 십성 (十星)</div>
+            <div class="pillar-cell"><span id="shishenGan_time" class="shishen-label">-</span></div>
+            <div class="pillar-cell"><span id="shishenGan_day" class="shishen-label" style="color:var(--gold-light); font-weight:700;">일원 (日元)</span></div>
+            <div class="pillar-cell"><span id="shishenGan_month" class="shishen-label">-</span></div>
+            <div class="pillar-cell"><span id="shishenGan_year" class="shishen-label">-</span></div>
+
+            <!-- 천간 글자 -->
+            <div class="grid-row-header">천간 (天干)</div>
+            <div class="pillar-cell"><div id="ganBadge_time" class="elem-badge unknown">時</div></div>
+            <div class="pillar-cell"><div id="ganBadge_day" class="elem-badge wood">甲</div></div>
+            <div class="pillar-cell"><div id="ganBadge_month" class="elem-badge fire">丙</div></div>
+            <div class="pillar-cell"><div id="ganBadge_year" class="elem-badge earth">戊</div></div>
+
+            <!-- 지지 글자 -->
+            <div class="grid-row-header">지지 (地支)</div>
+            <div class="pillar-cell"><div id="zhiBadge_time" class="elem-badge unknown">支</div></div>
+            <div class="pillar-cell"><div id="zhiBadge_day" class="elem-badge water">子</div></div>
+            <div class="pillar-cell"><div id="zhiBadge_month" class="elem-badge metal">申</div></div>
+            <div class="pillar-cell"><div id="zhiBadge_year" class="elem-badge wood">寅</div></div>
+
+            <!-- 지지 십성 -->
+            <div class="grid-row-header">지지 정기 십성</div>
+            <div class="pillar-cell"><span id="shishenZhi_time" class="shishen-label">-</span></div>
+            <div class="pillar-cell"><span id="shishenZhi_day" class="shishen-label">-</span></div>
+            <div class="pillar-cell"><span id="shishenZhi_month" class="shishen-label">-</span></div>
+            <div class="pillar-cell"><span id="shishenZhi_year" class="shishen-label">-</span></div>
+
+            <!-- 지장간 -->
+            <div class="grid-row-header">지장간 (地藏干)</div>
+            <div class="pillar-cell"><div id="hiddenGans_time" class="hidden-gans-box"></div></div>
+            <div class="pillar-cell"><div id="hiddenGans_day" class="hidden-gans-box"></div></div>
+            <div class="pillar-cell"><div id="hiddenGans_month" class="hidden-gans-box"></div></div>
+            <div class="pillar-cell"><div id="hiddenGans_year" class="hidden-gans-box"></div></div>
+
+            <!-- 12운성 -->
+            <div class="grid-row-header">십이운성 (12運星)</div>
+            <div class="pillar-cell"><span id="stage12_time" class="stage12-label">-</span></div>
+            <div class="pillar-cell"><span id="stage12_day" class="stage12-label">-</span></div>
+            <div class="pillar-cell"><span id="stage12_month" class="stage12-label">-</span></div>
+            <div class="pillar-cell"><span id="stage12_year" class="stage12-label">-</span></div>
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--text-muted); text-align:center;">
+          * 표 안의 각 천간, 지지, 지장간 및 12운성을 클릭하시면 상세한 명리학적 의미와 역할을 확인하실 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 탭 2: 오행 및 세력 분석 -->
+      <div id="tabOverview" class="tab-pane">
+        <div class="analysis-overview-grid">
+          
+          <!-- 오행 분포 바 차트 -->
+          <div class="info-card">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              오행 분포 및 세력 비중 (100점 만점 득령/득지 가중치)
+            </h3>
+            <div id="wuxingBars" class="wuxing-bars"></div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 14px;">
+              * 단순 글자 개수(25% 균등)가 아니라, 월령(30~35%), 일지(15~20%), 통근 유무를 엄밀히 반영한 가중치 점수입니다.
+            </p>
+          </div>
+
+          <!-- 신강/신약 판정 -->
+          <div class="info-card">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+              일간 강약(身强·身弱) 정밀 판정
+            </h3>
+            <div class="feature-list">
+              <div class="feature-box">
+                <div class="label">최종 강약 분류</div>
+                <div id="strengthVal" class="val">-</div>
+                <div id="strengthDesc" class="desc">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 격국 분석 -->
+          <div class="info-card">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              월령 격국 (格局)
+            </h3>
+            <div class="feature-list">
+              <div class="feature-box">
+                <div class="label">성격(成格) 명칭</div>
+                <div id="gyeokgukVal" class="val">-</div>
+                <div id="gyeokgukDesc" class="desc">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 용신 및 희신 분석 -->
+          <div class="info-card">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              용신(用神) 및 희신(喜神) 종합 판정
+            </h3>
+            <div class="feature-list">
+              <div class="feature-box">
+                <div class="label">억부 및 조후 용신</div>
+                <div id="yongsinVal" class="val">-</div>
+                <div id="yongsinDesc" class="desc">-</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 지지 관계 및 신살 박스 -->
+        <div class="analysis-overview-grid">
+          <div class="info-card">
+            <h3>원국 내 합·충·형·파·해·원진</h3>
+            <div id="relationsBox" class="feature-list"></div>
+          </div>
+          <div class="info-card">
+            <h3>주요 정통 신살 (천을귀인·문창·도화 등)</h3>
+            <div id="shinsalBox" class="feature-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 3: 대운 타임라인 -->
+      <div id="tabDayun" class="tab-pane">
+        <div class="dayun-timeline-card">
+          <div id="dayunMeta" class="dayun-meta"></div>
+          <div id="dayunList" class="dayun-scroll"></div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top: 14px;">
+            * 각 대운 카드를 클릭하시면 해당 10년의 상세 세운(10개 유년) 목록과 기운의 상호작용을 확인하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 탭 4: 연도별 세운 -->
+      <div id="tabYearly" class="tab-pane">
+        <div class="yearly-tool">
+          <div class="year-picker-bar">
+            <label for="yearlySelect">분석할 연도(세운) 선택:</label>
+            <select id="yearlySelect" class="year-select"></select>
+          </div>
+
+          <div class="yearly-result-card">
+            <div class="yearly-header">
+              <div id="yearlyGanzhiBadge" class="yearly-ganzhi-badge"></div>
+              <div id="yearlyOverallTone" style="font-size:0.95rem; color:var(--gold-light); font-weight:600;"></div>
+            </div>
+
+            <div style="margin-bottom: 18px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 6px;">
+              <strong style="color:var(--text-gold); font-size:0.85rem;">[원국과의 상호작용]: </strong>
+              <span id="yearlyInteractionsBox" style="font-size:0.85rem; color:var(--text-secondary);"></span>
+            </div>
+
+            <div class="yearly-grid">
+              <div class="yearly-theme-item">
+                <h4>💼 학업 및 커리어운</h4>
+                <p id="yearlyCareerText">-</p>
+              </div>
+              <div class="yearly-theme-item">
+                <h4>💰 재물 및 자산운</h4>
+                <p id="yearlyWealthText">-</p>
+              </div>
+              <div class="yearly-theme-item">
+                <h4>💌 연애 및 인간관계운</h4>
+                <p id="yearlyRelationText">-</p>
+              </div>
+              <div class="yearly-theme-item">
+                <h4>🧘 심신 안정 및 건강</h4>
+                <p id="yearlyHealthText">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 5: 6대 테마별 심층 풀이 -->
+      <div id="tabReadings" class="tab-pane">
+        <div class="thematic-grid">
+          <div id="themeCard_personality" class="theme-card"></div>
+          <div id="themeCard_romance" class="theme-card"></div>
+          <div id="themeCard_marriage" class="theme-card"></div>
+          <div id="themeCard_career" class="theme-card"></div>
+          <div id="themeCard_wealth" class="theme-card"></div>
+          <div id="themeCard_study" class="theme-card"></div>
+        </div>
+      </div>
+
+      <!-- 탭 6: AI 심층 상담 -->
+      <div id="tabAi" class="tab-pane">
+        <div class="ai-panel-card">
+          <div class="ai-header-badge">AI 명리학 심층 어드바이저</div>
+          <h3 style="font-family:var(--font-serif); font-size:1.35rem; color:var(--gold-light); margin-bottom:8px;">
+            계산 엔진 기반 1:1 맞춤형 AI 명리학 총평 보고서
+          </h3>
+          <p class="ai-disclaimer">
+            * <strong>엄격한 원칙</strong>: AI는 사주팔자 계산 자체를 임의로 조작하지 않으며, 
+            사주 계산 엔진이 산출한 정밀 데이터(원국, 오행 점수, 십성, 12운성, 신살, 격국, 용신)만을 근거로 자연스러운 해석을 작성합니다.
+            입력하신 API Key는 브라우저 외부의 어떤 서버에도 저장되지 않고 로컬 세션에만 머무릅니다.
+          </p>
+
+          <div class="ai-api-setup">
+            <select id="aiProviderSelect" class="select-control" style="width: 140px;">
+              <option value="gemini" selected>Google Gemini</option>
+              <option value="openai">OpenAI GPT</option>
+            </select>
+            <input type="password" id="aiApiKey" class="ai-key-input" placeholder="API Key 입력 (선택 사항, 없어도 기본 분석이 완전 출력됩니다)">
+            <button type="button" id="generateAiBtn" class="btn-primary">
+              AI 심층 리포트 생성하기
+            </button>
+          </div>
+
+          <div id="aiResultBox" class="ai-result-box">
+            사주팔자를 계산하면 규칙 엔진에 기반한 정밀 명리학 종합 보고서가 즉시 출력됩니다.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 상세 설명 모달 -->
+  <div id="detailModal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" id="modalCloseBtn" class="modal-close-btn">&times;</button>
+      <h3 id="modalTitle" class="modal-title">상세 설명</h3>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="saju-footer">
+    <div class="footer-links">
+      <a href="../portfolio/index.html">통합 포트폴리오</a>
+      <a href="#sajuForm">사주 계산기</a>
+      <a href="javascript:window.scrollTo(0,0)">상단으로 이동</a>
+    </div>
+    <p>© 2026 명리원(明理院) | 정통 동양 명리학 분석 서비스. 모든 권리 보유.</p>
+    <p style="margin-top: 6px; font-size: 0.78rem;">
+      본 서비스는 음양오행 및 절기 천문 계산 규칙에 따라 산출된 객관적 분석 데이터를 제공하며, 
+      운명 결정론이 아닌 자기 이해와 능동적인 삶의 개운(開運)을 위한 참고 자료로 활용됩니다.
+    </p>
+  </footer>
+
+  <!-- 스크립트 로드 (만세력 라이브러리 -> 코어 엔진 -> 분석 엔진 -> AI 모듈 -> UI 앱) -->
+  <script src="js/lib/lunar.js"></script>
+  <script src="js/engine/saju-core.js"></script>
+  <script src="js/engine/analysis-engine.js"></script>
+  <script src="js/engine/ai-consultant.js"></script>
+  <script src="js/ui/app.js"></script>
+
+</body>
+</html>

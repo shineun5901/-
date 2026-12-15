@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LULU GRAVITY (룰루 그래비티) | 안티 그래비티 장난감 가게 브랜드 포트폴리오</title>
+  <meta name="description" content="중력이 사라진 상상 속의 마법 같은 장난감 가게, LULU GRAVITY의 3D 브랜드 아이덴티티, 캐릭터 디자인, 패키지 및 쇼핑백 비주얼 포트폴리오">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. CSS DESIGN SYSTEM & TOKENS
+       ========================================================================== */
+    :root {
+      /* Brand Color Palette */
+      --color-lavender-light: #F4F1FE;
+      --color-lavender: #D5CBFF;
+      --color-lavender-deep: #A794FC;
+      --color-lavender-accent: #8768F8;
+      
+      --color-peach-light: #FFF1EC;
+      --color-peach: #FFD5C8;
+      --color-peach-dark: #FF9B82;
+      
+      --color-mint-light: #EBFBF7;
+      --color-mint: #C4F4E6;
+      --color-mint-dark: #6CE2C5;
+      
+      --color-butter-light: #FFFCEB;
+      --color-butter: #FFECA8;
+      --color-butter-dark: #FAD15C;
+      
+      --color-cream: #FDFBF7;
+      --color-cloud-white: #FFFFFF;
+      --color-dark-purple: #241C38;
+      --color-text-body: #4E4663;
+      --color-text-muted: #847C9C;
+      --color-border-light: rgba(167, 148, 252, 0.16);
+      
+      /* Glassmorphism */
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-hover: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-shadow: 0 16px 40px rgba(135, 104, 248, 0.08), 0 4px 12px rgba(36, 28, 56, 0.04);
+      --glass-shadow-hover: 0 24px 50px rgba(135, 104, 248, 0.16), 0 8px 24px rgba(36, 28, 56, 0.08);
+
+      /* Typography */
+      --font-display: 'Fredoka', 'Noto Sans KR', sans-serif;
+      --font-heading: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+
+      /* Transitions */
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #FAF8FE;
+      color: var(--color-text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(213, 203, 255, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 40%, rgba(255, 213, 200, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(196, 244, 230, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(255, 236, 168, 0.35) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Selection */
+    ::selection {
+      background-color: var(--color-lavender);
+      color: var(--color-dark-purple);
+    }
+
+    /* Floating Particles Background Canvas */
+    #zeroGravityCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Main Container */
+    .app-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       2. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      margin-top: 20px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 999px;
+      box-shadow: var(--glass-shadow);
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    .brand-logo-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--color-dark-purple);
+      cursor: pointer;
+    }
+
+    .brand-logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-lavender), var(--color-peach));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(135, 104, 248, 0.25);
+      animation: floatSlow 4s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .brand-logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #7A5AF8 0%, #E66A85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--color-text-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-lavender-accent);
+      transform: translateY(-2px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-gravity-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, #EAE5FF, #FFE8E1);
+      border: 1.5px solid var(--color-lavender);
+      border-radius: 999px;
+      color: var(--color-dark-purple);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(135, 104, 248, 0.15);
+      transition: all 0.3s var(--ease-bounce);
+    }
+
+    .btn-gravity-toggle:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(135, 104, 248, 0.28);
+    }
+
+    .gravity-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #10B981;
+      box-shadow: 0 0 10px #10B981;
+      animation: pulseGreen 2s infinite;
+    }
+
+    .gravity-indicator.off {
+      background-color: #F59E0B;
+      box-shadow: 0 0 10px #F59E0B;
+    }
+
+    /* Sound chime toggle */
+    .btn-audio-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border-light);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--color-lavender-accent);
+      transition: all 0.2s;
+    }
+    .btn-audio-toggle:hover {
+      background: var(--color-lavender-light);
+      transform: rotate(15deg);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION (INTERACTIVE ZERO-G SHOWCASE)
+       ========================================================================== */
+    .hero-section {
+      padding: 30px 0 70px 0;
+      text-align: center;
+    }
+
+    .badge-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-lavender-accent);
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(135, 104, 248, 0.1);
+      animation: floatBadge 3.5s ease-in-out infinite alternate;
+    }
+
+    .badge-icon {
+      font-size: 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--color-dark-purple);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #7A5AF8 0%, #FF85A1 50%, #FFB088 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      text-shadow: 0 10px 30px rgba(135, 104, 248, 0.15);
+    }
+
+    .hero-desc {
+      font-size: 1.25rem;
+      max-width: 760px;
+      margin: 0 auto 36px auto;
+      color: var(--color-text-body);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .hero-desc strong {
+      font-weight: 700;
+      color: var(--color-lavender-accent);
+    }
+
+    /* Grand Key Visual Window */
+    .key-visual-wrapper {
+      position: relative;
+      margin: 20px auto 50px auto;
+      border-radius: 36px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(235, 229, 255, 0.6));
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 30px 80px rgba(135, 104, 248, 0.18), 0 10px 30px rgba(36, 28, 56, 0.08);
+      max-width: 1200px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .key-visual-container {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .key-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s var(--ease-smooth);
+    }
+
+    .key-visual-wrapper:hover .key-visual-img {
+      transform: scale(1.025);
+    }
+
+    /* Hotspot Interactive Pins */
+    .hotspot {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 3px solid var(--color-lavender-accent);
+      box-shadow: 0 0 0 6px rgba(135, 104, 248, 0.3), 0 8px 20px rgba(0,0,0,0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      transition: all 0.3s var(--ease-bounce);
+      z-index: 10;
+    }
+
+    .hotspot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-lavender-accent);
+    }
+
+    .hotspot:hover {
+      transform: translate(-50%, -50%) scale(1.3);
+      background: white;
+    }
+
+    .hotspot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(36, 28, 56, 0.94);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.25s var(--ease-smooth);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .hotspot:hover .hotspot-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Key Visual Caption Overlay */
+    .key-visual-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(36, 28, 56, 0.1);
+    }
+
+    .caption-left {
+      text-align: left;
+    }
+
+    .caption-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+
+    .caption-sub {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .caption-tags {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--color-lavender-light);
+      color: var(--color-lavender-accent);
+    }
+
+    /* ==========================================================================
+       4. SECTION COMMON STYLES
+       ========================================================================== */
+    .section-block {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px auto;
+    }
+
+    .section-pill {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-lavender-accent);
+      background: rgba(135, 104, 248, 0.1);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    /* Cards & Grids */
+    .card-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--glass-shadow);
+      transition: all 0.4s var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-glass:hover {
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-6px);
+      border-color: rgba(135, 104, 248, 0.35);
+    }
+
+    /* ==========================================================================
+       5. BRAND IDENTITY & LOGO SYSTEM
+       ========================================================================== */
+    .brand-system-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .logo-showcase-box {
+      border-radius: 28px;
+      overflow: hidden;
+      background: white;
+      border: 2px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .logo-image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #F8F5FF;
+    }
+
+    .logo-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-smooth);
+    }
+
+    .logo-showcase-box:hover .logo-image-frame img {
+      transform: scale(1.04);
+    }
+
+    .logo-meta {
+      padding: 28px;
+      background: white;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .logo-meta-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      margin-bottom: 8px;
+    }
+
+    .logo-meta-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+
+    /* Brand Rules & Colors Details */
+    .brand-specs-card {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .spec-block {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      padding: 20px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .spec-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--color-lavender-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      margin-bottom: 6px;
+    }
+
+    .spec-text {
+      font-size: 0.92rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+
+    /* Color Swatches Grid */
+    .color-swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .color-chip {
+      background: white;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--color-border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-bounce);
+      position: relative;
+    }
+
+    .color-chip:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(135, 104, 248, 0.15);
+    }
+
+    .color-preview {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .color-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+
+    .color-hex {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      font-family: monospace;
+    }
+
+    /* ==========================================================================
+       6. ORIGINAL MASCOT CHARACTERS
+       ========================================================================== */
+    .mascot-hero-banner {
+      width: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      margin-bottom: 40px;
+      border: 2px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      background: #FFF;
+      position: relative;
+    }
+
+    .mascot-hero-banner img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-smooth);
+    }
+
+    .mascot-hero-banner:hover img {
+      transform: scale(1.02);
+    }
+
+    .character-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .char-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 32px;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: all 0.35s var(--ease-bounce);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .char-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+    }
+
+    .char-card.pomi::before { background: linear-gradient(90deg, #FFB088, #FFD5C8); }
+    .char-card.bibi::before { background: linear-gradient(90deg, #FF94B8, #FFC5D8); }
+    .char-card.kiko::before { background: linear-gradient(90deg, #FAD15C, #FFECA8); }
+
+    .char-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .char-avatar-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .char-card.pomi .char-avatar-badge { background: #FFF0EB; }
+    .char-card.bibi .char-avatar-badge { background: #FFEEF5; }
+    .char-card.kiko .char-avatar-badge { background: #FFF9E6; }
+
+    .char-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      margin-bottom: 4px;
+    }
+
+    .char-role {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-lavender-accent);
+      margin-bottom: 16px;
+    }
+
+    .char-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-body);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .char-features {
+      list-style: none;
+      border-top: 1px dashed var(--color-border-light);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .char-features li {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .char-features li span {
+      color: var(--color-lavender-accent);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       7. PACKAGING & MERCHANDISE SYSTEM
+       ========================================================================== */
+    .packaging-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .pack-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: all 0.4s var(--ease-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pack-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .pack-img-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #F4F1FE;
+      position: relative;
+    }
+
+    .pack-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-smooth);
+    }
+
+    .pack-card:hover .pack-img-frame img {
+      transform: scale(1.05);
+    }
+
+    .pack-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--color-lavender-accent);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .pack-content {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-grow: 1;
+      background: white;
+    }
+
+    .pack-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+
+    .pack-desc {
+      font-size: 0.96rem;
+      color: var(--color-text-body);
+      line-height: 1.65;
+    }
+
+    .pack-specs-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--color-lavender-light);
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .pack-spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pack-spec-k {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .pack-spec-v {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+
+    /* ==========================================================================
+       8. ZERO-G INTERACTIVE PLAYGROUND (MINI EXPERIENCE)
+       ========================================================================== */
+    .playground-box {
+      margin-top: 40px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #F0EBFF 0%, #FFEBE6 50%, #E6FAF4 100%);
+      border: 2px solid white;
+      box-shadow: var(--glass-shadow);
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .playground-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      margin-bottom: 10px;
+    }
+
+    .playground-desc {
+      font-size: 1rem;
+      color: var(--color-text-body);
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+    }
+
+    .interactive-floating-items {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      min-height: 160px;
+      padding: 20px;
+    }
+
+    .float-toy-pill {
+      background: white;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      box-shadow: 0 10px 24px rgba(135, 104, 248, 0.15);
+      cursor: grab;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .float-toy-pill:active {
+      cursor: grabbing;
+      transform: scale(0.95);
+    }
+
+    .float-toy-pill:nth-child(1) { animation: floatSlow 3.8s ease-in-out infinite; }
+    .float-toy-pill:nth-child(2) { animation: floatSlow 4.5s ease-in-out infinite 0.7s; }
+    .float-toy-pill:nth-child(3) { animation: floatSlow 4.0s ease-in-out infinite 1.4s; }
+    .float-toy-pill:nth-child(4) { animation: floatSlow 4.8s ease-in-out infinite 0.2s; }
+    .float-toy-pill:nth-child(5) { animation: floatSlow 3.5s ease-in-out infinite 1.1s; }
+
+    /* ==========================================================================
+       9. FOOTER & BRAND STATEMENT
+       ========================================================================== */
+    .footer {
+      margin-top: 100px;
+      padding: 60px 0 80px 0;
+      border-top: 1px solid var(--color-border-light);
+      text-align: center;
+      position: relative;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .footer-brand-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+
+    .footer-tagline {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      margin-bottom: 30px;
+    }
+
+    .footer-copyright {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Modal for Image Zoom */
+    .image-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(20, 15, 35, 0.85);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .image-modal.active {
+      display: flex;
+    }
+
+    .modal-content-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 85vh;
+      display: block;
+      object-fit: contain;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(0,0,0,0.9);
+    }
+
+    /* ==========================================================================
+       10. KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-12px) rotate(2deg);
+      }
+    }
+
+    @keyframes floatBadge {
+      0% {
+        transform: translateY(0px);
+      }
+      100% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% {
+        box-shadow: 0 0 4px #10B981;
+      }
+      50% {
+        box-shadow: 0 0 14px #10B981;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-title { font-size: 2.8rem; }
+      .brand-system-grid { grid-template-columns: 1fr; }
+      .character-cards-grid { grid-template-columns: 1fr; }
+      .packaging-grid { grid-template-columns: 1fr; }
+      .color-swatches-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Zero Gravity Canvas -->
+  <canvas id="zeroGravityCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="mainNav">
+      <a href="#hero" class="brand-logo-nav">
+        <div class="brand-logo-icon">
+          <img src="assets/brand/logo_emblem.jpg" alt="Lulu Gravity Logo">
+        </div>
+        <div class="brand-name-group">
+          <span class="brand-title">LULU GRAVITY</span>
+          <span class="brand-sub">The Anti-Gravity Toy Store</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#concept">스토리</a></li>
+        <li><a href="#identity">브랜드 로고</a></li>
+        <li><a href="#characters">캐릭터 세계관</a></li>
+        <li><a href="#packaging">패키지 & 굿즈</a></li>
+        <li><a href="#playground">플레이그라운드</a></li>
+        <li><a href="game.html" style="color: #7A5AF8; font-weight: 800;">🎮 미니게임</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Direct Play Game Button -->
+        <a href="game.html" class="btn-gravity-toggle" style="background: linear-gradient(135deg, #7A5AF8, #FF85A1); color: white; text-decoration: none;" title="무중력 캐주얼 게임 실행">
+          <span>🎮 GAME PLAY</span>
+        </a>
+        <!-- Gravity Toggle Button -->
+        <button class="btn-gravity-toggle" id="gravityToggleBtn" title="무중력 물리 모드 전환">
+          <span class="gravity-indicator" id="gravityIndicator"></span>
+          <span id="gravityToggleText">ZERO-G: ON</span>
+        </button>
+        <!-- Cute audio chime toggle -->
+        <button class="btn-audio-toggle" id="audioToggleBtn" title="우주 챠임 효과음 켜기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-section" id="hero">
+      <div class="badge-capsule">
+        <span class="badge-icon">✨</span>
+        <span>WHERE TOYS LEARN TO FLY • ZERO-G TOY HAVEN</span>
+      </div>
+      <h1 class="hero-title">
+        중력이 멈춘 상상 속의 놀이터,<br>
+        <span class="gradient-text">LULU GRAVITY TOY STORE</span>
+      </h1>
+      <p class="hero-desc">
+        매장에 들어서는 순간, 발밑의 중력이 사라지고 인형과 장난감들이 마법처럼 둥둥 떠오릅니다.<br>
+        달콤한 파스텔톤 우주 속에서 귀여운 동물 우주비행사들과 함께 자유롭게 유영하는 <strong>안티 그래비티 키덜트 & 토이 브랜드</strong>입니다.
+      </p>
+
+      <!-- Key Visual Showcase -->
+      <div class="key-visual-wrapper" id="keyVisualWrap" onclick="openModal('assets/brand/store_interior.jpg')">
+        <div class="key-visual-container">
+          <img src="assets/brand/store_interior.jpg" alt="Lulu Gravity Store Interior Key Visual" class="key-visual-img" id="heroVisualImg">
+          
+          <!-- Hotspot 1: Bear Astronaut -->
+          <div class="hotspot" style="top: 55%; left: 32%;" onclick="event.stopPropagation();">
+            <div class="hotspot-tooltip">포미(Pomi) — 꼬마 곰 우주비행사</div>
+          </div>
+          <!-- Hotspot 2: Floating Bunny -->
+          <div class="hotspot" style="top: 58%; left: 53%;" onclick="event.stopPropagation();">
+            <div class="hotspot-tooltip">비비(Bibi) — 로켓을 든 솜사탕 토끼</div>
+          </div>
+          <!-- Hotspot 3: Floating Toy Cars & Blocks -->
+          <div class="hotspot" style="top: 32%; left: 42%;" onclick="event.stopPropagation();">
+            <div class="hotspot-tooltip">반중력 플로팅 토이 & 캔디 드리프트</div>
+          </div>
+          <!-- Hotspot 4: Store Counter Cat -->
+          <div class="hotspot" style="top: 60%; left: 72%;" onclick="event.stopPropagation();">
+            <div class="hotspot-tooltip">루루(Lulu) — 카운터를 지키는 냥이 크루</div>
+          </div>
+        </div>
+
+        <div class="key-visual-caption">
+          <div class="caption-left">
+            <div class="caption-title">3D Brand Key Visual • Store Panoramic View</div>
+            <div class="caption-sub">매장 전경: 파스텔 민트 & 라벤더 아치 구조와 공중 유영 디스플레이</div>
+          </div>
+          <div class="caption-tags">
+            <span class="tag-pill">Stylized 3D Clay</span>
+            <span class="tag-pill">Zero-Gravity Architecture</span>
+            <span class="tag-pill">Soft Pastel Tone</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: BRAND CONCEPT & IDENTITY -->
+    <section class="section-block" id="concept">
+      <div class="section-header">
+        <span class="section-pill">Brand Identity & Philosophy</span>
+        <h2 class="section-title">동심의 무게마저 0g이 되는 마법</h2>
+        <p class="section-subtitle">
+          '룰루 그래비티(LULU GRAVITY)'는 어른과 아이 모두에게 일상의 무게를 벗어던지고,<br>
+          무한한 상상과 포근한 온기 속으로 둥실 떠오르는 특별한 치유의 경험을 선물합니다.
+        </p>
+      </div>
+
+      <div class="brand-system-grid" id="identity">
+        <!-- Logo Emblem Showcase -->
+        <div class="logo-showcase-box" onclick="openModal('assets/brand/logo_emblem.jpg')">
+          <div class="logo-image-frame">
+            <img src="assets/brand/logo_emblem.jpg" alt="Lulu Gravity 3D Brand Logo Emblem">
+          </div>
+          <div class="logo-meta">
+            <div class="logo-meta-title">3D Planetary Cloud Emblem & Custom Typography</div>
+            <div class="logo-meta-desc">
+              부드러운 마시멜로 구름과 토성의 궤도 링, 그 안에 각인된 곰돌이 실루엣은 장난감이 자유롭게 비행하는 세계관의 심볼입니다.
+              폭신한 쿠션 질감의 엠보스 레터링으로 친근함과 프리미엄 감성을 동시에 구현했습니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Specifications & Color System -->
+        <div class="brand-specs-card">
+          <div class="spec-block">
+            <div class="spec-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+              Core Brand Motif
+            </div>
+            <div class="spec-title">둥근 형태와 무중력 볼륨감 (Soft & Weightless)</div>
+            <div class="spec-text">
+              모든 시각 요소는 각진 모서리를 완전히 배제하고 둥글고 말랑말랑한 3D 클레이 질감을 적용합니다.
+              손으로 쥐었을 때의 부드러움과 공중에 뜬 듯한 가벼운 볼륨을 전달합니다.
+            </div>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+              Harmonious Color Palette
+            </div>
+            <div class="spec-title">안티 그래비티 파스텔 컬러 토큰</div>
+            <div class="color-swatches-grid">
+              <div class="color-chip" onclick="copyColor('#D5CBFF', this)">
+                <div class="color-preview" style="background-color: #D5CBFF;"></div>
+                <span class="color-name">Lavender</span>
+                <span class="color-hex">#D5CBFF</span>
+              </div>
+              <div class="color-chip" onclick="copyColor('#FFD5C8', this)">
+                <div class="color-preview" style="background-color: #FFD5C8;"></div>
+                <span class="color-name">Peach Bloom</span>
+                <span class="color-hex">#FFD5C8</span>
+              </div>
+              <div class="color-chip" onclick="copyColor('#C4F4E6', this)">
+                <div class="color-preview" style="background-color: #C4F4E6;"></div>
+                <span class="color-name">Cosmic Mint</span>
+                <span class="color-hex">#C4F4E6</span>
+              </div>
+              <div class="color-chip" onclick="copyColor('#FFECA8', this)">
+                <div class="color-preview" style="background-color: #FFECA8;"></div>
+                <span class="color-name">Star Butter</span>
+                <span class="color-hex">#FFECA8</span>
+              </div>
+              <div class="color-chip" onclick="copyColor('#FFFFFF', this)">
+                <div class="color-preview" style="background-color: #FFFFFF; border: 1px solid #DDD;"></div>
+                <span class="color-name">Cloud White</span>
+                <span class="color-hex">#FFFFFF</span>
+              </div>
+              <div class="color-chip" onclick="copyColor('#241C38', this)">
+                <div class="color-preview" style="background-color: #241C38;"></div>
+                <span class="color-name">Deep Nebula</span>
+                <span class="color-hex">#241C38</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-block">
+            <div class="spec-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+              Typographic System
+            </div>
+            <div class="spec-title">Display: Fredoka / Body: Pretendard & Plus Jakarta</div>
+            <div class="spec-text">
+              제목 서체는 둥글고 장난기 넘치는 라운드 산세리프(Fredoka)를 사용하고, 브랜드 설명 및 본문은 가독성과 고급스러운 정돈감을 주는 산세리프를 배합하여 균형 잡힌 포트폴리오를 완성했습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ORIGINAL CHARACTERS -->
+    <section class="section-block" id="characters">
+      <div class="section-header">
+        <span class="section-pill">Original Mascots & Story</span>
+        <h2 class="section-title">무중력 세계를 유영하는 친구들</h2>
+        <p class="section-subtitle">
+          공중을 떠다니며 장난감을 탐험하고 모으는 룰루 그래비티만의 3인방 마스코트입니다.
+        </p>
+      </div>
+
+      <!-- Mascot Showcase Banner -->
+      <div class="mascot-hero-banner" onclick="openModal('assets/brand/mascots.jpg')">
+        <img src="assets/brand/mascots.jpg" alt="Lulu Gravity Mascot Characters 3D Showcase">
+      </div>
+
+      <!-- Character Trio Cards -->
+      <div class="character-cards-grid">
+        <!-- Pomi -->
+        <div class="char-card pomi">
+          <div class="char-avatar-badge">🧸</div>
+          <h3 class="char-name">포미 (Pomi)</h3>
+          <span class="char-role">수석 별빛 탐험가 (Lead Explorer)</span>
+          <p class="char-desc">
+            투명한 버블 헬멧을 쓰고 별빛 에너지를 품은 곰돌이. 매장 천장 가장 높은 곳에 떠다니는 비밀 장난감들을 찾아 친구들에게 건네주는 따뜻한 대장입니다.
+          </p>
+          <ul class="char-features">
+            <li><span>시그니처:</span> 반짝이는 네온 스타 라이트</li>
+            <li><span>성향:</span> 다정함, 호기심, 든든한 길잡이</li>
+            <li><span>특기:</span> 공중 360도 텀블링 유영</li>
+          </ul>
+        </div>
+
+        <!-- Bibi -->
+        <div class="char-card bibi">
+          <div class="char-avatar-badge">🐰</div>
+          <h3 class="char-name">비비 (Bibi)</h3>
+          <span class="char-role">로켓 비행사 토끼 (Rocket Pilot)</span>
+          <p class="char-desc">
+            달콤한 딸기우유빛 털과 쫑긋한 귀를 가진 솜사탕 토끼. 장난감 로켓을 타고 둥둥 떠다니며 공중에 흩어진 파스텔 블록들을 요리조리 조립합니다.
+          </p>
+          <ul class="char-features">
+            <li><span>시그니처:</span> 빈티지 토이 미니 로켓</li>
+            <li><span>성향:</span> 발랄함, 활력, 블록 쌓기 마스터</li>
+            <li><span>특기:</span> 귀로 공기 방향 조절하기</li>
+          </ul>
+        </div>
+
+        <!-- Kiko -->
+        <div class="char-card kiko">
+          <div class="char-avatar-badge">🐥</div>
+          <h3 class="char-name">키코 (Kiko)</h3>
+          <span class="char-role">버블 UFO 캡슐러 (Orb Rider)</span>
+          <p class="char-desc">
+            작고 둥근 버블 우주선을 타고 둥실 떠다니는 아기 병아리. 중력이 없어 둥둥 떠오른 행성 사탕과 젤리를 쏙쏙 모으는 달콤한 수집가입니다.
+          </p>
+          <ul class="char-features">
+            <li><span>시그니처:</span> 투명 비눗방울 반중력 돔</li>
+            <li><span>성향:</span> 느긋함, 순수함, 스위트 수집벽</li>
+            <li><span>특기:</span> 무중력 상태에서 잠들기</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PACKAGING & MERCHANDISE SYSTEM -->
+    <section class="section-block" id="packaging">
+      <div class="section-header">
+        <span class="section-pill">Packaging & Merchandise Architecture</span>
+        <h2 class="section-title">공중에 뜬 채로 완성되는 패키지</h2>
+        <p class="section-subtitle">
+          상품을 개봉하기 전부터 무중력의 신비로움을 체감할 수 있도록 설계된 독창적인 3D 패키징 및 쇼핑백 시스템입니다.
+        </p>
+      </div>
+
+      <div class="packaging-grid">
+        <!-- Packaging Box Card -->
+        <div class="pack-card" onclick="openModal('assets/brand/toy_packaging.jpg')">
+          <div class="pack-img-frame">
+            <span class="pack-badge">COLLECTIBLE PKG</span>
+            <img src="assets/brand/toy_packaging.jpg" alt="Lulu Gravity Toy Packaging Box Mockup">
+          </div>
+          <div class="pack-content">
+            <h3 class="pack-title">Zero-G Collectible Toy Box (시리즈 No. 01)</h3>
+            <p class="pack-desc">
+              투명 반중력 디스플레이 챔버를 적용하여 인형이 바닥에 닿지 않고 공중에 둥둥 뜬 채로 보관 및 전시되는 혁신적인 패키지입니다. 
+              홀로그램 은박 스타 패턴과 파스텔 투톤 배색으로 콜렉터의 소장 가치를 극대화했습니다.
+            </p>
+            <div class="pack-specs-list">
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Material</span>
+                <span class="pack-spec-v">FSC 친환경 지류 + PET 윈도우</span>
+              </div>
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Finishing</span>
+                <span class="pack-spec-v">홀로그램 핫스탬핑 & 소프트터치 코팅</span>
+              </div>
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Dimensions</span>
+                <span class="pack-spec-v">140 × 160 × 90 mm</span>
+              </div>
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Feature</span>
+                <span class="pack-spec-v">자석식 히든 플로팅 지지대</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shopping Bag Card -->
+        <div class="pack-card" onclick="openModal('assets/brand/shopping_bag.jpg')">
+          <div class="pack-img-frame">
+            <span class="pack-badge">STORE IDENTITY</span>
+            <img src="assets/brand/shopping_bag.jpg" alt="Lulu Gravity Branded Shopping Bag Mockup">
+          </div>
+          <div class="pack-content">
+            <h3 class="pack-title">Signature Paper Shopping Bag & Goods</h3>
+            <p class="pack-desc">
+              매장에서 장난감을 구매한 고객에게 제공되는 프리미엄 쇼핑백입니다. 
+              라벤더 펄 지류에 골드 엠보싱 엠블럼과 꼬임 실크 로프 손잡이를 결합하여 들고 걷는 것만으로도 브랜드의 설렘을 확장합니다.
+            </p>
+            <div class="pack-specs-list">
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Material</span>
+                <span class="pack-spec-v">230g 코튼 매트 펄 페이퍼</span>
+              </div>
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Handle</span>
+                <span class="pack-spec-v">소프트 라일락 트위스트 사틴 코드</span>
+              </div>
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">In-Box Merch</span>
+                <span class="pack-spec-v">홀로그램 스티커, 행성 뱃지, 마블 티슈</span>
+              </div>
+              <div class="pack-spec-item">
+                <span class="pack-spec-k">Embossing</span>
+                <span class="pack-spec-v">정밀 형압 & 메탈릭 골드 포일</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE ZERO-G PLAYGROUND -->
+    <section class="section-block" id="playground">
+      <div class="playground-box">
+        <h3 class="playground-title">무중력 토이 터치 플레이존</h3>
+        <p class="playground-desc">
+          공중에 둥둥 떠있는 오브젝트를 마우스로 톡 건드려 보세요! 무중력 반발력으로 통통 튕겨나갑니다.
+        </p>
+
+        <div class="interactive-floating-items" id="floatingToyContainer">
+          <div class="float-toy-pill" data-friction="0.95">🧸 포미 아스트로 베어</div>
+          <div class="float-toy-pill" data-friction="0.92">🚀 솜사탕 핑크 로켓</div>
+          <div class="float-toy-pill" data-friction="0.97">🪐 마카롱 행성 링</div>
+          <div class="float-toy-pill" data-friction="0.94">🍭 레인보우 스월 팝</div>
+          <div class="float-toy-pill" data-friction="0.96">⭐ 발광 스타 캔디</div>
+        </div>
+
+        <!-- Game Launch Banner -->
+        <div style="margin-top: 36px; padding: 28px 32px; background: rgba(255, 255, 255, 0.9); border-radius: 26px; border: 2px solid rgba(135, 104, 248, 0.25); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; box-shadow: 0 12px 36px rgba(135, 104, 248, 0.14);">
+          <div style="text-align: left; max-width: 520px;">
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #F4F1FE; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;">
+              <span style="font-size: 0.75rem; font-weight: 800; color: #7A5AF8; text-transform: uppercase;">🎮 Playable Casual Arcade</span>
+            </div>
+            <h4 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--color-dark-purple); margin-bottom: 6px;">LULU GRAVITY: 무중력 장난감 헌터</h4>
+            <p style="font-size: 0.95rem; color: var(--color-text-body); line-height: 1.6;">
+              중력이 불시에 요동치는 장난감 가게에서 곰돌이 포미와 함께 떠다니는 장난감들을 모으세요! 실제 모바일 게임 스타일의 플레이 가능한 캐주얼 아케이드 게임입니다.
+            </p>
+          </div>
+          <a href="game.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: linear-gradient(135deg, #7A5AF8, #FF85A1); color: white; text-decoration: none; border-radius: 999px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; box-shadow: 0 10px 28px rgba(122, 90, 248, 0.38); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);">
+            <span>지금 게임 플레이하기</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <a href="#hero" class="footer-logo">
+        <div class="brand-logo-icon">
+          <img src="assets/brand/logo_emblem.jpg" alt="Lulu Gravity Logo">
+        </div>
+        <span class="footer-brand-title">LULU GRAVITY</span>
+      </a>
+      <p class="footer-tagline">Where Toys Learn to Fly • Premium Anti-Gravity Brand Identity Portfolio</p>
+      <p class="footer-copyright">
+        © 2026 LULU GRAVITY Design Studio. All 3D Illustration & Brand Systems Rights Reserved.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div class="image-modal" id="imageModal" onclick="closeModal()">
+    <div class="modal-content-wrap" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeModal()" title="닫기">&times;</button>
+      <img src="" alt="Enlarged view" class="modal-img" id="modalImg">
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: ZERO-GRAVITY PHYSICS & AUDIO SYSTEM
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. Zero Gravity Background Floating Particles (Canvas)
+       -------------------------------------------------------------------------- */
+    const canvas = document.getElementById('zeroGravityCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let gravityEnabled = true;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Floating particle types: stars, pastel bubbles, small toy blocks
+    const particles = [];
+    const colors = [
+      'rgba(213, 203, 255, 0.45)', // Lavender
+      'rgba(255, 213, 200, 0.45)', // Peach
+      'rgba(196, 244, 230, 0.45)', // Mint
+      'rgba(255, 236, 168, 0.50)', // Butter
+      'rgba(255, 180, 200, 0.40)'  // Soft Pink
+    ];
+
+    class FloatingItem {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(init = false) {
+        this.x = Math.random() * width;
+        this.y = init ? Math.random() * height : height + 20;
+        this.size = Math.random() * 14 + 6;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = -(Math.random() * 0.6 + 0.3); // Upward float
+        this.rotation = Math.random() * Math.PI * 2;
+        this.vRot = (Math.random() - 0.5) * 0.02;
+        this.type = Math.floor(Math.random() * 3); // 0: circle/bubble, 1: star, 2: rounded block
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.wobblePhase = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = Math.random() * 0.02 + 0.01;
+      }
+
+      update() {
+        this.wobblePhase += this.wobbleSpeed;
+        const wobbleX = Math.sin(this.wobblePhase) * 0.4;
+
+        if (gravityEnabled) {
+          // Zero-G floating upward gently
+          this.x += this.vx + wobbleX;
+          this.y += this.vy;
+          this.rotation += this.vRot;
+
+          // Recycle
+          if (this.y < -30) {
+            this.reset(false);
+          }
+        } else {
+          // Normal gravity: slowly settle downward
+          this.vy += 0.05;
+          this.y += this.vy;
+          this.x += this.vx;
+          if (this.y > height - this.size) {
+            this.y = height - this.size;
+            this.vy = -this.vy * 0.4;
+          }
+        }
+
+        if (this.x < -30) this.x = width + 20;
+        if (this.x > width + 30) this.x = -20;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.fillStyle = this.color;
+
+        if (this.type === 0) {
+          // Soft glowing bubble
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          // Highlight
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+          ctx.beginPath();
+          ctx.arc(-this.size * 0.3, -this.size * 0.3, this.size * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (this.type === 1) {
+          // 4-pointed star
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            ctx.rotate(Math.PI / 2);
+            ctx.lineTo(this.size * 1.2, 0);
+            ctx.lineTo(this.size * 0.3, this.size * 0.3);
+          }
+          ctx.fill();
+        } else {
+          // Rounded square toy block
+          ctx.beginPath();
+          const s = this.size;
+          ctx.roundRect(-s / 2, -s / 2, s, s, s * 0.3);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    // Initialize 45 floating items
+    for (let i = 0; i < 45; i++) {
+      particles.push(new FloatingItem());
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    /* --------------------------------------------------------------------------
+       2. Gravity Switch Toggle
+       -------------------------------------------------------------------------- */
+    const gravityToggleBtn = document.getElementById('gravityToggleBtn');
+    const gravityIndicator = document.getElementById('gravityIndicator');
+    const gravityToggleText = document.getElementById('gravityToggleText');
+
+    gravityToggleBtn.addEventListener('click', () => {
+      gravityEnabled = !gravityEnabled;
+      playCuteChime(gravityEnabled ? 520 : 330);
+
+      if (gravityEnabled) {
+        gravityIndicator.classList.remove('off');
+        gravityToggleText.textContent = 'ZERO-G: ON';
+        particles.forEach(p => { p.vy = -(Math.random() * 0.6 + 0.3); });
+      } else {
+        gravityIndicator.classList.add('off');
+        gravityToggleText.textContent = 'GRAVITY: 1G';
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       3. Interactive Sound Effects (Web Audio API Synthesizer)
+       -------------------------------------------------------------------------- */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playCuteChime(freq = 660) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.15);
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.45);
+      } catch (e) {
+        console.warn('Audio not allowed yet:', e);
+      }
+    }
+
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    audioToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      audioToggleBtn.style.opacity = soundEnabled ? '1' : '0.4';
+      if (soundEnabled) playCuteChime(880);
+    });
+
+    /* --------------------------------------------------------------------------
+       4. Interactive Touch/Bounce Playground for Floating Pills
+       -------------------------------------------------------------------------- */
+    const toyPills = document.querySelectorAll('.float-toy-pill');
+    toyPills.forEach(pill => {
+      let isInteracting = false;
+      let startX, startY;
+      let curX = 0, curY = 0;
+
+      pill.addEventListener('mouseenter', () => {
+        playCuteChime(500 + Math.random() * 400);
+        const randomX = (Math.random() - 0.5) * 30;
+        const randomY = -(Math.random() * 25 + 10);
+        pill.style.transform = `translate(${randomX}px, ${randomY}px) scale(1.12)`;
+      });
+
+      pill.addEventListener('mouseleave', () => {
+        setTimeout(() => {
+          pill.style.transform = '';
+        }, 300);
+      });
+
+      pill.addEventListener('click', () => {
+        playCuteChime(780);
+        pill.style.transform = 'scale(1.25) rotate(' + ((Math.random() - 0.5) * 20) + 'deg)';
+        setTimeout(() => {
+          pill.style.transform = '';
+        }, 400);
+      });
+    });
+
+    /* --------------------------------------------------------------------------
+       5. Color Swatch Click to Copy
+       -------------------------------------------------------------------------- */
+    function copyColor(hex, el) {
+      navigator.clipboard.writeText(hex).then(() => {
+        playCuteChime(900);
+        const origText = el.querySelector('.color-hex').textContent;
+        el.querySelector('.color-hex').textContent = 'COPIED!';
+        el.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+          el.querySelector('.color-hex').textContent = origText;
+          el.style.transform = '';
+        }, 1200);
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       6. Image Zoom Modal
+       -------------------------------------------------------------------------- */
+    const imageModal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+
+    function openModal(src) {
+      modalImg.src = src;
+      imageModal.classList.add('active');
+      playCuteChime(580);
+    }
+
+    function closeModal() {
+      imageModal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && imageModal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

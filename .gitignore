@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+__pycache__/
+.DS_Store
+desktop.ini
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+.21st/
+.tools/
+/.agents/
+/.memory/
+/install_agent_skills.py
+/doki-doki-world/vite.config.js
+/doki-doki-world/vite.config.d.ts
+/*.zip
+/스크린샷 *.png
+/2023014113 신가은/

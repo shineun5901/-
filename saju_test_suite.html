@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="saju/js/lib/lunar.js"></script>
+  <script src="saju/js/engine/saju-core.js"></script>
+  <script src="saju/js/engine/analysis-engine.js"></script>
+</head>
+<body>
+<div id="testResults"></div>
+<script>
+  const results = [];
+
+  function assert(title, condition, detail) {
+    results.push({
+      title: title,
+      passed: !!condition,
+      detail: detail
+    });
+  }
+
+  try {
+    // 1. 서로 다른 생년월일 입력 시 결과 변경 검증
+    const s1 = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, birthHour: 14, birthMinute: 30, gender: 'male', cityKey: 'seoul', useSolarTime: true });
+    const s2 = SajuCore.calculateSaju({ birthYear: 1995, birthMonth: 10, birthDay: 15, birthHour: 9, birthMinute: 10, gender: 'female', cityKey: 'seoul', useSolarTime: true });
+    assert("1. 서로 다른 생년월일 결과 변경", s1.pillars.year.ganZhi !== s2.pillars.year.ganZhi && s1.pillars.day.ganZhi !== s2.pillars.day.ganZhi, `${s1.pillars.day.ganZhi} vs ${s2.pillars.day.ganZhi}`);
+
+    // 2. 동일한 정보 재입력 시 결정론적 일치 검증
+    const s1_repeat = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, birthHour: 14, birthMinute: 30, gender: 'male', cityKey: 'seoul', useSolarTime: true });
+    assert("2. 동일 정보 재입력 결정론적 일치", s1.pillars.day.ganZhi === s1_repeat.pillars.day.ganZhi && s1.daYun.startAge === s1_repeat.daYun.startAge, `일치: ${s1.pillars.day.ganZhi}`);
+
+    // 3. 입춘 전후 연주 경계 검증 (1985년 입춘은 2월 4일 05:11:47)
+    // 2월 4일 03:00(입춘 전) -> 甲子년 (쥐띠), 2월 4일 10:00(입춘 후) -> 乙丑년 (소띠)
+    const beforeIpchun = SajuCore.calculateSaju({ birthYear: 1985, birthMonth: 2, birthDay: 4, birthHour: 3, birthMinute: 0, gender: 'male', cityKey: 'standard', useSolarTime: false });
+    const afterIpchun = SajuCore.calculateSaju({ birthYear: 1985, birthMonth: 2, birthDay: 4, birthHour: 10, birthMinute: 0, gender: 'male', cityKey: 'standard', useSolarTime: false });
+    assert("3. 입춘 전후 연주 경계 올바른 분기", beforeIpchun.pillars.year.ganZhi === '甲子' && afterIpchun.pillars.year.ganZhi === '乙丑', `입춘전: ${beforeIpchun.pillars.year.ganZhi}, 입춘후: ${afterIpchun.pillars.year.ganZhi}`);
+
+    // 4. 절기 경계의 월주 검증 (입춘 후는 寅월, 그 전은 丑월)
+    assert("4. 절기 경계 월주 산출", beforeIpchun.pillars.month.zhi === '丑' && afterIpchun.pillars.month.zhi === '寅', `입춘전 월지: ${beforeIpchun.pillars.month.zhi}, 입춘후 월지: ${afterIpchun.pillars.month.zhi}`);
+
+    // 5. 자시 및 날짜 경계 (야자시 옵션: 당일 일진 유지 여부)
+    const nightSaju = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, birthHour: 23, birthMinute: 15, gender: 'male', cityKey: 'standard', useSolarTime: false, subNightHourType: 'night' });
+    const daySaju = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, birthHour: 12, birthMinute: 0, gender: 'male', cityKey: 'standard', useSolarTime: false });
+    assert("5. 야자시 당일 일진 유지", nightSaju.pillars.day.ganZhi === daySaju.pillars.day.ganZhi, `12시: ${daySaju.pillars.day.ganZhi}, 23시: ${nightSaju.pillars.day.ganZhi}`);
+
+    // 6. 음력 변환 및 윤달 처리 검증 (2020년 윤4월 15일)
+    const leapSaju = SajuCore.calculateSaju({ birthYear: 2020, birthMonth: 4, birthDay: 15, birthHour: 12, birthMinute: 0, isLunar: true, isLeapMonth: true, gender: 'female' });
+    const normalSaju = SajuCore.calculateSaju({ birthYear: 2020, birthMonth: 4, birthDay: 15, birthHour: 12, birthMinute: 0, isLunar: true, isLeapMonth: false, gender: 'female' });
+    assert("6. 음력 윤달 처리 정상 분기", leapSaju.solar.month !== normalSaju.solar.month, `평달 양력: ${normalSaju.solar.month}월, 윤달 양력: ${leapSaju.solar.month}월`);
+
+    // 7. 태어난 시간 미상 시 시주 미상(null) 안전 처리 검증
+    const unknownTimeSaju = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, isUnknownTime: true, gender: 'male' });
+    assert("7. 시간 미상 시 시주 미상 처리", unknownTimeSaju.pillars.time.unknown === true && unknownTimeSaju.pillars.time.gan === null, `시주: ${unknownTimeSaju.pillars.time.unknown}`);
+
+    // 8. 대운 순행/역행 및 대운수 검증
+    // 1990년 庚午년(양간) -> 남성은 순행(isForward: true), 여성은 역행(isForward: false)
+    const male90 = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, birthHour: 12, birthMinute: 0, gender: 'male' });
+    const female90 = SajuCore.calculateSaju({ birthYear: 1990, birthMonth: 5, birthDay: 20, birthHour: 12, birthMinute: 0, gender: 'female' });
+    assert("8. 대운 순행/역행 성별 규칙 준수", male90.daYun.isForward === true && female90.daYun.isForward === false, `남성: ${male90.daYun.isForward}, 여성: ${female90.daYun.isForward}`);
+
+    // 9. 격국 및 용신 분석 검증
+    const analysis90 = AnalysisEngine.analyzeStrengthAndYongsin(male90);
+    assert("9. 격국 및 용신 도출 검증", !!analysis90.gyeokguk.name && !!analysis90.yongsin.primary, `격국: ${analysis90.gyeokguk.name}, 용신: ${analysis90.yongsin.primaryKr}`);
+
+    document.getElementById('testResults').textContent = JSON.stringify(results, null, 2);
+  } catch (e) {
+    document.getElementById('testResults').textContent = 'ERROR: ' + e.message + '\n' + e.stack;
+  }
+</script>
+</body>
+</html>

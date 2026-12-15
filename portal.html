@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRAVITY UNIVERSE | 프로젝트 올인원 런처 포털</title>
+  <meta name="description" content="지금까지 제작된 무중력 인터랙티브 웹사이트 4종을 한곳에서 쉽고 빠르게 열어보고 체험하는 통합 허브">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #0F0C20;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --bg-card-hover: rgba(255, 255, 255, 0.12);
+      --border-card: rgba(255, 255, 255, 0.12);
+      --border-glow: rgba(167, 148, 252, 0.4);
+      --text-white: #FFFFFF;
+      --text-muted: #A8A0C2;
+      --accent-purple: #8B5CF6;
+      --accent-pink: #EC4899;
+      --accent-amber: #F59E0B;
+      --accent-emerald: #10B981;
+      --accent-blue: #3B82F6;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-full: 9999px;
+      --font-display: 'Outfit', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+
+    /* Ambient Zero-G Stars Canvas */
+    #starsCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Content Layout */
+    .portal-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header */
+    .portal-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .badge-universe {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      color: #D8B4FE;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
+    }
+
+    .portal-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #FFFFFF 30%, #E9D5FF 70%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .portal-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 24px 50px rgba(139, 92, 246, 0.22);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-icon-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .icon-cafe {
+      background: linear-gradient(135deg, #FF8DA1, #F8C847);
+    }
+
+    .icon-brand {
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    }
+
+    .icon-game {
+      background: linear-gradient(135deg, #10B981, #06B6D4);
+    }
+
+    .icon-dressup {
+      background: linear-gradient(135deg, #EC4899, #F472B6);
+    }
+
+    .tag-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .card-filename {
+      font-size: 12px;
+      font-family: monospace;
+      color: #C084FC;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .card-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+    }
+
+    .card-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-launch-preview {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-launch-preview:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-launch-direct {
+      background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-launch-direct:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Live Preview Modal Overlay */
+    .preview-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 8, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto 12px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+    }
+
+    .modal-project-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-modal-action {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-modal-action:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-modal-close {
+      background: #EF4444;
+      border-color: #DC2626;
+    }
+
+    .btn-modal-close:hover {
+      background: #DC2626;
+    }
+
+    .preview-iframe-wrapper {
+      flex: 1;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      background: #000;
+      position: relative;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* Floating Guide Footer */
+    .portal-footer-tip {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      padding: 16px;
+      border-radius: 16px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient Zero-G Canvas -->
+  <canvas id="starsCanvas"></canvas>
+
+  <div class="portal-wrap">
+
+    <!-- Header -->
+    <header class="portal-header">
+      <div class="badge-universe">🪐 ALL-IN-ONE PROJECT HUB</div>
+      <h1 class="portal-title">GRAVITY UNIVERSE PORTAL</h1>
+      <p class="portal-subtitle">
+        지금까지 완성된 4개의 무중력 인터랙티브 사이트를 클릭 한 번으로 미리보기하거나 전체화면으로 실행해보세요.
+      </p>
+    </header>
+
+    <!-- Projects Grid -->
+    <main class="projects-grid">
+
+      <!-- 0. LUMI'S DREAM TOWN (FLAGSHIP MEGA GAME) -->
+      <article class="project-card" style="border: 2px solid #FF7096; background: rgba(255, 112, 150, 0.08);">
+        <div class="card-top-row">
+          <div class="card-icon-avatar" style="background: linear-gradient(135deg, #FF7096, #FFC038);">🎀</div>
+          <span class="tag-status"
+            style="background: rgba(255, 112, 150, 0.25); color: #FF7096; border-color: #FF7096;">대형 미니게임 월드</span>
+        </div>
+        <div class="card-filename" style="color: #FF7096;">📄 minigame_world.html</div>
+        <h2 class="card-title">루미의 드림 타운 (Lumi's Town)</h2>
+        <p class="card-desc">
+          오리지널 캐릭터 루미와 함께하는 2000년대 감성 6종 대형 미니게임 (카페, 베이킹, 메이크업, 코디, 청소, 장보기) + 6대 능력치 육성, 코인 상점, 옷장, 방꾸미기, 5개 스테이지 해금!
+        </p>
+        <div class="card-tags-list">
+          <span class="mini-tag">6종 미니게임</span>
+          <span class="mini-tag">캐릭터 육성</span>
+          <span class="mini-tag">상점/옷장</span>
+          <span class="mini-tag">방꾸미기</span>
+          <span class="mini-tag">난이도 4단계</span>
+        </div>
+        <div class="card-buttons-row">
+          <button class="btn-launch-preview" onclick="openLivePreview('minigame_world.html', '🎀 루미의 드림 타운 (대형 미니게임)')">
+            📱 여기서 보기
+          </button>
+          <a class="btn-launch-direct" href="minigame_world.html" target="_blank"
+            style="background: linear-gradient(135deg, #FF7096, #FF527F);">
+            🚀 바로 열기
+          </a>
+        </div>
+      </article>
+
+      <!-- 1. GRAVITY CAFE -->
+      <article class="project-card">
+        <div class="card-top-row">
+          <div class="card-icon-avatar icon-cafe">☕</div>
+          <span class="tag-status">인터랙티브 카페</span>
+        </div>
+        <div class="card-filename">📄 cafe.html</div>
+        <h2 class="card-title">GRAVITY CAFE</h2>
+        <p class="card-desc">
+          중력이 사라진 감성 카페 주문 서비스! 날씨 기반 음료 추천, 둥둥 떠다니는 재료를 컵에 드래그해 만드는 인터랙티브 음료 제작, 통합 장바구니와 실시간 4단계 제조 상태 추적.
+        </p>
+        <div class="card-tags-list">
+          <span class="mini-tag">날씨 추천</span>
+          <span class="mini-tag">음료 제작 게임</span>
+          <span class="mini-tag">모의 결제</span>
+          <span class="mini-tag">포인트 도감</span>
+        </div>
+        <div class="card-buttons-row">
+          <button class="btn-launch-preview" onclick="openLivePreview('cafe.html', '☕ GRAVITY CAFE')">
+            📱 여기서 보기
+          </button>
+          <a class="btn-launch-direct" href="cafe.html" target="_blank">
+            🚀 바로 열기
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. LULU GRAVITY SHOWCASE -->
+      <article class="project-card">
+        <div class="card-top-row">
+          <div class="card-icon-avatar icon-brand">🪐</div>
+          <span class="tag-status">브랜드 쇼케이스</span>
+        </div>
+        <div class="card-filename">📄 index.html</div>
+        <h2 class="card-title">LULU GRAVITY</h2>
+        <p class="card-desc">
+          중력이 사라진 상상 속의 마법 같은 3D 장난감 가게! 매장 인테리어, 3D 엠블럼, 패키지 박스, 쇼핑백, 마스코트 3인방 전시 및 ZERO-G 캔버스 물리 시뮬레이션.
+        </p>
+        <div class="card-tags-list">
+          <span class="mini-tag">3D 브랜드 비주얼</span>
+          <span class="mini-tag">무중력 캔버스</span>
+          <span class="mini-tag">핫스팟 핀</span>
+          <span class="mini-tag">사운드 효과</span>
+        </div>
+        <div class="card-buttons-row">
+          <button class="btn-launch-preview" onclick="openLivePreview('index.html', '🪐 LULU GRAVITY 브랜드 쇼케이스')">
+            📱 여기서 보기
+          </button>
+          <a class="btn-launch-direct" href="index.html" target="_blank">
+            🚀 바로 열기
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. TOY HUNTER GAME -->
+      <article class="project-card">
+        <div class="card-top-row">
+          <div class="card-icon-avatar icon-game">🎮</div>
+          <span class="tag-status">아케이드 게임</span>
+        </div>
+        <div class="card-filename">📄 game.html</div>
+        <h2 class="card-title">TOY HUNTER</h2>
+        <p class="card-desc">
+          스마트폰 프레임 안에서 즐기는 모바일 스타일 무중력 토이 수집 아케이드 게임! 우주 곰돌이 포미를 조작하여 둥둥 떠다니는 장난감을 수집하고 콤보 점수를 획득하세요.
+        </p>
+        <div class="card-tags-list">
+          <span class="mini-tag">모바일 게임 프레임</span>
+          <span class="mini-tag">중력 방향 전환</span>
+          <span class="mini-tag">콤보 스코어</span>
+          <span class="mini-tag">랭킹 저장</span>
+        </div>
+        <div class="card-buttons-row">
+          <button class="btn-launch-preview" onclick="openLivePreview('game.html', '🎮 LULU GRAVITY: TOY HUNTER')">
+            📱 여기서 보기
+          </button>
+          <a class="btn-launch-direct" href="game.html" target="_blank">
+            🚀 바로 열기
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. ANTI-GRAVITY DRESS UP -->
+      <article class="project-card">
+        <div class="card-top-row">
+          <div class="card-icon-avatar icon-dressup">👗</div>
+          <span class="tag-status">옷 입히기</span>
+        </div>
+        <div class="card-filename">📄 dressup.html</div>
+        <h2 class="card-title">DRESS UP GAME</h2>
+        <p class="card-desc">
+          귀여운 파스텔 세계에서 즐기는 3D 스타일 무중력 모바일 옷 입히기! 둥둥 떠다니는 헤어, 의상, 신발, 액세서리를 자유롭게 코디하고 나만의 캐릭터 포토카드를 완성해보세요.
+        </p>
+        <div class="card-tags-list">
+          <span class="mini-tag">캐릭터 코스튬</span>
+          <span class="mini-tag">서랍장 드로어</span>
+          <span class="mini-tag">파스텔 테마</span>
+          <span class="mini-tag">스냅샷</span>
+        </div>
+        <div class="card-buttons-row">
+          <button class="btn-launch-preview" onclick="openLivePreview('dressup.html', '👗 ANTI GRAVITY DRESS UP')">
+            📱 여기서 보기
+          </button>
+          <a class="btn-launch-direct" href="dressup.html" target="_blank">
+            🚀 바로 열기
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Footer Tip -->
+    <footer class="portal-footer-tip">
+      💡 <strong>팁:</strong> 각 카드의 <strong>[📱 여기서 보기]</strong> 버튼을 누르면 이 화면에서 바로 사이트를 체험할 수 있고, <strong>[🚀 바로
+        열기]</strong>를 누르면 새 창 전체화면으로 실행됩니다.
+    </footer>
+
+  </div>
+
+  <!-- Live Preview Modal -->
+  <div class="preview-modal-overlay" id="previewModal">
+    <div class="modal-top-bar">
+      <div class="modal-project-title" id="modalTitle">
+        <span>☕ GRAVITY CAFE</span>
+      </div>
+      <div class="modal-controls">
+        <a class="btn-modal-action" id="modalDirectLink" href="#" target="_blank">
+          ↗ 새 탭 전체화면으로 열기
+        </a>
+        <button class="btn-modal-action btn-modal-close" onclick="closeLivePreview()">
+          ✕ 닫기
+        </button>
+      </div>
+    </div>
+    <div class="preview-iframe-wrapper">
+      <iframe class="preview-iframe" id="previewFrame" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <!-- Stars Background Script -->
+  <script>
+    const canvas = document.getElementById('starsCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function initStars() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = [];
+      const count = Math.floor(window.innerWidth / 20);
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5 + 0.5,
+          speedY: -(Math.random() * 0.4 + 0.1),
+          alpha: Math.random() * 0.7 + 0.2
+        });
+      }
+      renderStars();
+    }
+
+    function renderStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#FFFFFF';
+      for (let s of stars) {
+        s.y += s.speedY;
+        if (s.y < 0) {
+          s.y = canvas.height;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.globalAlpha = s.alpha;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(renderStars);
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    initStars();
+
+    // Modal Live Preview Functions
+    function openLivePreview(url, title) {
+      document.getElementById('modalTitle').innerHTML = `<span>${title}</span> <span style="font-size:12px; color:#A8A0C2;">(${url})</span>`;
+      document.getElementById('modalDirectLink').href = url;
+      document.getElementById('previewFrame').src = url;
+      document.getElementById('previewModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLivePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+      document.getElementById('previewFrame').src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLivePreview();
+      }
+    });
+  </script>
+</body>
+
+</html>

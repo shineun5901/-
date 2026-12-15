@@ -1,0 +1,4908 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GANI CAFE | 무중력 감성 인터랙티브 카페</title>
+  <meta name="description" content="중력이 사라진 공간에서 카페를 경험하는 인터랙티브 주문 서비스, GANI CAFE. 오늘의 음료를 가볍게 즐겨보세요.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS DESIGN SYSTEM & TOKENS (Cute + Modern + Café + Floating)
+       ========================================================================== */
+    :root {
+      /* Cafe Color Palette */
+      --bg-cream: #FAF6F0;
+      --bg-surface: #FFFFFF;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --bg-card-hover: rgba(255, 255, 255, 0.95);
+      --bg-overlay: rgba(43, 31, 23, 0.45);
+
+      /* Brand Accent Colors */
+      --color-mocha: #4A3525;
+      --color-mocha-light: #7A5C43;
+      --color-latte: #C89F77;
+      --color-latte-soft: #F2E4D4;
+      --color-strawberry: #FF7B95;
+      --color-strawberry-soft: #FFE6EC;
+      --color-matcha: #689B74;
+      --color-matcha-soft: #E5F2E8;
+      --color-lemon: #F7BA2A;
+      --color-lemon-soft: #FEF6D8;
+      --color-lavender: #9D84B7;
+      --color-lavender-soft: #F0EAF8;
+      --color-peach: #FF9B71;
+      --color-peach-soft: #FFEFE8;
+      --color-chocolate: #5C3826;
+      --color-blueberry: #5B61B9;
+      --color-blueberry-soft: #EBEFFE;
+
+      /* UI Tokens */
+      --text-main: #2D2118;
+      --text-sub: #786657;
+      --text-muted: #A8988A;
+      --text-light: #FAF6F0;
+      --border-soft: rgba(200, 159, 119, 0.2);
+      --border-accent: rgba(255, 123, 149, 0.35);
+
+      /* Glassmorphism & Shadow Tokens */
+      --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 14px 34px rgba(74, 53, 37, 0.08), 0 4px 12px rgba(74, 53, 37, 0.03);
+      --glass-shadow-floating: 0 20px 42px rgba(74, 53, 37, 0.12), 0 6px 16px rgba(74, 53, 37, 0.06);
+      --glass-shadow-glow: 0 10px 30px rgba(255, 123, 149, 0.25);
+
+      /* Typography */
+      --font-display: 'Outfit', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+      /* Radius */
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-full: 9999px;
+
+      /* Transitions */
+      --ease-float: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255, 230, 236, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(229, 242, 232, 0.5) 0%, transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(254, 246, 216, 0.5) 0%, transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(240, 234, 248, 0.6) 0%, transparent 30%);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Background Zero-G Dust Particles */
+    #ambientCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* App Shell Container (Responsive Desktop & Mobile Frame) */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 0 60px rgba(74, 53, 37, 0.1);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 24px;
+      }
+
+      .app-container {
+        height: 92vh;
+        max-height: 940px;
+        border-radius: 40px;
+        border: 4px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 24px 60px rgba(74, 53, 37, 0.15), 0 0 0 1px rgba(200, 159, 119, 0.2);
+      }
+    }
+
+    /* ==========================================================================
+       2. APP HEADER & ZERO-G STATUS BAR
+       ========================================================================== */
+    .app-header {
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-icon-float {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #FFE6EC, #FFF6D8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(255, 123, 149, 0.25);
+      animation: floatMascot 3.6s ease-in-out infinite;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--color-mocha);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--color-strawberry);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .point-pill {
+      background: #FFF9E6;
+      border: 1px solid rgba(247, 186, 42, 0.4);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94690A;
+      box-shadow: 0 2px 8px rgba(247, 186, 42, 0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .point-pill:hover {
+      transform: scale(1.05);
+    }
+
+    .sound-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--color-mocha);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      background: #FFF;
+      transform: scale(1.08);
+    }
+
+    /* ==========================================================================
+       3. VIEW CONTAINER & NAVIGATION
+       ========================================================================== */
+    .view-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      scroll-behavior: smooth;
+      padding-bottom: 90px;
+      /* space for bottom nav */
+    }
+
+    /* Custom Scrollbar */
+    .view-container::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .view-container::-webkit-scrollbar-thumb {
+      background: rgba(200, 159, 119, 0.3);
+      border-radius: 4px;
+    }
+
+    /* View Sections */
+    .view-section {
+      display: none;
+      animation: viewFadeIn 0.35s var(--ease-smooth) forwards;
+      padding: 16px 18px 24px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       4. HOME VIEW STYLES
+       ========================================================================== */
+    /* Floating Hero Section */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(145deg, #FFF9F4 0%, #FFF0F4 60%, #F5F0FF 100%);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--glass-shadow);
+      border: var(--glass-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Decorative Floating Stars & Planets */
+    .hero-decor {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .hero-decor-1 {
+      top: 12px;
+      left: 16px;
+      font-size: 16px;
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .hero-decor-2 {
+      top: 22px;
+      right: 20px;
+      font-size: 20px;
+      animation: floatSlow 5s ease-in-out infinite 1s;
+    }
+
+    .hero-decor-3 {
+      bottom: 16px;
+      left: 24px;
+      font-size: 14px;
+      animation: floatSlow 3.8s ease-in-out infinite 0.5s;
+    }
+
+    .hero-decor-4 {
+      bottom: 20px;
+      right: 18px;
+      font-size: 18px;
+      animation: floatSlow 4.5s ease-in-out infinite 1.5s;
+    }
+
+    /* Mascot Interactive Canvas / Illustration */
+    .mascot-stage {
+      width: 140px;
+      height: 140px;
+      margin: 4px 0 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mascot-avatar {
+      width: 120px;
+      height: 120px;
+      position: relative;
+      animation: floatMascot 4s ease-in-out infinite;
+      cursor: pointer;
+      filter: drop-shadow(0 14px 20px rgba(74, 53, 37, 0.12));
+      transition: transform 0.25s var(--ease-float);
+    }
+
+    .mascot-avatar:hover {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .mascot-bubble {
+      position: absolute;
+      top: -6px;
+      right: -14px;
+      background: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-strawberry);
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.08);
+      border: 1px solid rgba(255, 123, 149, 0.3);
+      white-space: nowrap;
+      animation: bubblePop 2.5s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-main-copy {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-strawberry);
+      margin-bottom: 6px;
+    }
+
+    .hero-sub-copy {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    /* Weather & Today's Pick Section */
+    .weather-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--glass-shadow);
+      border: 1px solid rgba(200, 159, 119, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .weather-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .weather-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--color-lemon-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    .weather-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-mocha);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .weather-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Weather Simulator Switcher Dropdown */
+    .weather-switcher-btn {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-mocha);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .weather-switcher-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--color-latte);
+    }
+
+    /* Weather Pills Bar */
+    .weather-pills-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .weather-pills-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .weather-pill {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-cream);
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .weather-pill.active {
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(74, 53, 37, 0.2);
+    }
+
+    /* Today's Pick Highlight Box */
+    .todays-pick-box {
+      background: linear-gradient(135deg, #FFF9FA 0%, #FFF3EC 100%);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px dashed rgba(255, 123, 149, 0.4);
+      position: relative;
+    }
+
+    .pick-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--color-strawberry);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(255, 123, 149, 0.3);
+    }
+
+    .pick-drink-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .pick-drink-icon {
+      width: 56px;
+      height: 56px;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 6px 16px rgba(74, 53, 37, 0.08);
+      animation: floatSlow 3.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .pick-drink-details h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 3px;
+    }
+
+    .pick-drink-details p {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .pick-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-quick-pick {
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .btn-quick-pick:hover {
+      background: #3B2A1E;
+      transform: translateY(-1px);
+    }
+
+    .btn-make-pick {
+      background: #FFFFFF;
+      color: var(--color-mocha);
+      border: 1.5px solid var(--color-latte);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-make-pick:hover {
+      background: var(--bg-cream);
+      border-color: var(--color-mocha);
+      transform: translateY(-1px);
+    }
+
+    /* Core Mode Big Cards (QUICK ORDER vs MAKE YOUR DRINK) */
+    .mode-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .mode-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.28s var(--ease-float);
+    }
+
+    .mode-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glass-shadow-floating);
+    }
+
+    .mode-card.quick-mode {
+      background: linear-gradient(160deg, #FFFFFF 0%, #FFF7F2 100%);
+      border: 1.5px solid rgba(200, 159, 119, 0.25);
+    }
+
+    .mode-card.make-mode {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F5F1FD 100%);
+      border: 1.5px solid rgba(157, 132, 183, 0.3);
+    }
+
+    .mode-icon-float {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 12px;
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .quick-mode .mode-icon-float {
+      background: #FFF0E6;
+      box-shadow: 0 4px 12px rgba(255, 155, 113, 0.25);
+    }
+
+    .make-mode .mode-icon-float {
+      background: #F0EAF8;
+      box-shadow: 0 4px 12px rgba(157, 132, 183, 0.25);
+      animation-delay: 0.8s;
+    }
+
+    .mode-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mode-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .mode-cta-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      margin-top: auto;
+    }
+
+    .quick-mode .mode-cta-tag {
+      background: #FFE8DF;
+      color: #D35400;
+    }
+
+    .make-mode .mode-cta-tag {
+      background: #EAE2F7;
+      color: #6C3483;
+    }
+
+    /* Popular Menu Section */
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-latte);
+      cursor: pointer;
+    }
+
+    .popular-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mini-menu-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(200, 159, 119, 0.15);
+      box-shadow: 0 4px 14px rgba(74, 53, 37, 0.04);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glass-shadow);
+      border-color: var(--color-latte);
+    }
+
+    .mini-card-icon {
+      font-size: 26px;
+      width: 40px;
+      height: 40px;
+      background: var(--bg-cream);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-card-info h5 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-mocha);
+    }
+
+    .mini-card-info span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-strawberry);
+    }
+
+    /* ==========================================================================
+       5. QUICK ORDER (MENU) VIEW STYLES
+       ========================================================================== */
+    .menu-header-bar {
+      margin-bottom: 16px;
+    }
+
+    .menu-header-bar h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+    }
+
+    .menu-header-bar p {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Category Navigation Tabs */
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-full);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(74, 53, 37, 0.04);
+    }
+
+    .category-btn.active {
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border-color: var(--color-mocha);
+      box-shadow: 0 6px 14px rgba(74, 53, 37, 0.2);
+    }
+
+    /* Drink List Grid */
+    .drink-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .drink-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid rgba(200, 159, 119, 0.16);
+      box-shadow: var(--glass-shadow);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s var(--ease-float);
+    }
+
+    .drink-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: var(--glass-shadow-floating);
+      border-color: var(--color-latte);
+    }
+
+    .drink-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #FFF6EE 0%, #FFEFEA 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.06);
+    }
+
+    .drink-card:hover .drink-thumb {
+      animation: floatSlow 2s ease-in-out infinite;
+    }
+
+    .drink-badge-temp {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .drink-badge-temp.ice {
+      background: #E1F5FE;
+      color: #0288D1;
+      border: 1px solid #B3E5FC;
+    }
+
+    .drink-badge-temp.hot {
+      background: #FFEBEE;
+      color: #E53935;
+      border: 1px solid #FFCDD2;
+    }
+
+    .drink-meta {
+      flex: 1;
+    }
+
+    .drink-meta h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 3px;
+    }
+
+    .drink-meta p {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .drink-meta .price {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-strawberry);
+    }
+
+    .drink-add-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--color-mocha);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .drink-card:hover .drink-add-btn {
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    /* ==========================================================================
+       6. MAKE YOUR DRINK (ZERO-G LAB) VIEW STYLES
+       ========================================================================== */
+    .lab-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .lab-header h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .lab-header p {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Zero-G Interactive Arena */
+    .zerog-arena {
+      background: linear-gradient(180deg, #F8F5FF 0%, #FFF5F7 50%, #FFFBF5 100%);
+      border-radius: 32px;
+      padding: 20px 16px;
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 30px rgba(157, 132, 183, 0.08), var(--glass-shadow-floating);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    /* Ambient Zero-G Wave Background inside Arena */
+    .zerog-aurora {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 123, 149, 0.08) 0%, rgba(157, 132, 183, 0.08) 40%, transparent 70%);
+      animation: auroraSpin 20s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Floating Central Glass Cup */
+    .floating-cup-wrapper {
+      position: relative;
+      width: 140px;
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 10;
+      animation: floatCup 4s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    /* Cup Magnet Ring when dragging ingredient */
+    .cup-magnet-ring {
+      position: absolute;
+      width: 170px;
+      height: 220px;
+      border-radius: 40px;
+      border: 2px dashed rgba(255, 123, 149, 0);
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .cup-magnet-ring.drag-over {
+      border-color: var(--color-strawberry);
+      background: rgba(255, 123, 149, 0.08);
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255, 123, 149, 0.3);
+    }
+
+    /* Glass Cup Body */
+    .glass-cup {
+      width: 110px;
+      height: 150px;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 6px 6px 28px 28px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 16px 36px rgba(74, 53, 37, 0.12), inset 0 2px 10px rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+      /* liquid fills from bottom */
+      cursor: pointer;
+    }
+
+    .cup-straw {
+      position: absolute;
+      top: -24px;
+      right: 28px;
+      width: 8px;
+      height: 60px;
+      background: repeating-linear-gradient(45deg, #FF7B95, #FF7B95 8px, #FFF 8px, #FFF 16px);
+      border-radius: 4px;
+      transform: rotate(14deg);
+      z-index: 12;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .cup-rim-highlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+      border-radius: 4px 4px 0 0;
+      z-index: 20;
+    }
+
+    /* Liquid Inside Cup */
+    .cup-liquid-container {
+      width: 100%;
+      height: 0%;
+      transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .liquid-layer {
+      width: 100%;
+      transition: all 0.5s ease;
+      position: relative;
+    }
+
+    /* Floating Ice & Bubbles Inside Liquid */
+    .cup-particles-wrap {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .cup-floating-item {
+      position: absolute;
+      font-size: 14px;
+      animation: floatInsideCup 3s ease-in-out infinite;
+    }
+
+    /* Floating Zero-G Ingredients Cluster */
+    .zerog-ingredients-shelf {
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .shelf-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .ingredient-orb {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(200, 159, 119, 0.2);
+      box-shadow: 0 4px 10px rgba(74, 53, 37, 0.05);
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      animation: floatIngredient 4s ease-in-out infinite;
+    }
+
+    .ingredient-orb:active {
+      cursor: grabbing;
+      transform: scale(1.15) !important;
+      z-index: 100;
+      box-shadow: var(--glass-shadow-glow);
+    }
+
+    .ingredient-orb:hover {
+      transform: translateY(-4px) scale(1.05);
+      border-color: var(--color-strawberry);
+    }
+
+    /* Locked Ingredient */
+    .ingredient-orb.locked {
+      background: rgba(240, 238, 235, 0.6);
+      border-style: dashed;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .ingredient-orb.locked:hover {
+      opacity: 1;
+    }
+
+    .lock-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--color-mocha);
+      color: #FFF;
+      font-size: 9px;
+      padding: 2px 4px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .orb-icon {
+      font-size: 24px;
+      margin-bottom: 3px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+
+    .orb-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-mocha);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Added Ingredients Tracker Tray */
+    .added-tray {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .tray-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .tray-header h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-mocha);
+    }
+
+    .btn-clear-tray {
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .btn-clear-tray:hover {
+      color: var(--color-strawberry);
+    }
+
+    .added-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 32px;
+      align-items: center;
+    }
+
+    .added-pill {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-mocha);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      animation: popPill 0.3s var(--ease-float);
+    }
+
+    .added-pill .btn-remove-pill {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-left: 2px;
+    }
+
+    .added-pill .btn-remove-pill:hover {
+      color: var(--color-strawberry);
+    }
+
+    .empty-tray-tip {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Finish Crafting Button */
+    .btn-finish-craft {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-mocha) 0%, #684832 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(74, 53, 37, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .btn-finish-craft:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(74, 53, 37, 0.28);
+    }
+
+    .btn-finish-craft:disabled {
+      background: #D9D2CB;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       7. CRAFTED DRINK RESULT VIEW / MODAL (YOUR DRINK)
+       ========================================================================== */
+    .crafted-result-card {
+      background: #FFFFFF;
+      border-radius: 32px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--glass-shadow-floating);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFF0F4;
+      color: var(--color-strawberry);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+    }
+
+    .result-drink-preview {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, #FFF5EA 0%, #FFEBEF 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      box-shadow: 0 10px 30px rgba(74, 53, 37, 0.1);
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    .drink-name-input-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .drink-title-input {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      text-align: center;
+      border: 1.5px dashed transparent;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      width: 80%;
+      transition: all 0.2s ease;
+    }
+
+    .drink-title-input:hover,
+    .drink-title-input:focus {
+      background: #FAF6F0;
+      border-color: var(--color-latte);
+      outline: none;
+    }
+
+    .result-ingredients-summary {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .result-tags-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .result-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-cream);
+      color: var(--color-mocha);
+    }
+
+    .result-price-tag {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-strawberry);
+      margin-bottom: 18px;
+    }
+
+    .result-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .btn-craft-again {
+      background: #FFFFFF;
+      color: var(--color-mocha);
+      border: 1.5px solid var(--border-soft);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-craft-again:hover {
+      background: var(--bg-cream);
+    }
+
+    .btn-craft-add-cart {
+      background: var(--color-latte-soft);
+      color: var(--color-mocha);
+      border: 1.5px solid var(--color-latte);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-craft-add-cart:hover {
+      background: #FFE9D6;
+    }
+
+    .btn-craft-order-now {
+      width: 100%;
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(74, 53, 37, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-craft-order-now:hover {
+      background: #3B2A1E;
+    }
+
+    /* ==========================================================================
+       8. CART VIEW STYLES
+       ========================================================================== */
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cart-header h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-clear-cart {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cart-item-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(200, 159, 119, 0.16);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+    }
+
+    .cart-item-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-type-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    .type-quick {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .type-handmade {
+      background: #F3E5F5;
+      color: #7B1FA2;
+    }
+
+    .cart-item-info h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 2px;
+    }
+
+    .cart-item-info p {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-price {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-strawberry);
+    }
+
+    .cart-qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-full);
+      padding: 3px 8px;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-mocha);
+      min-width: 14px;
+      text-align: center;
+    }
+
+    .btn-delete-cart-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+      margin-left: 4px;
+    }
+
+    .btn-delete-cart-item:hover {
+      color: var(--color-strawberry);
+    }
+
+    /* Cart Price Summary Box */
+    .cart-summary-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .summary-row.total-row {
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 12px;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-mocha);
+    }
+
+    .summary-row.total-row .total-price {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--color-strawberry);
+    }
+
+    .btn-checkout-start {
+      width: 100%;
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border: none;
+      padding: 15px;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(74, 53, 37, 0.2);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-checkout-start:hover {
+      background: #3B2A1E;
+      transform: translateY(-2px);
+    }
+
+    /* Empty Cart State */
+    .empty-cart-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .empty-cart-icon {
+      font-size: 54px;
+      margin-bottom: 12px;
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .empty-cart-state h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 6px;
+    }
+
+    .empty-cart-state p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       9. CHECKOUT & PAYMENT MODAL / VIEW
+       ========================================================================== */
+    .checkout-step-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .checkout-step-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Order Method Toggle (Pick Up vs Take Out) */
+    .order-method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .method-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg-cream);
+      transition: all 0.2s ease;
+    }
+
+    .method-card.active {
+      border-color: var(--color-mocha);
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.12);
+    }
+
+    .method-card .method-icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .method-card h5 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-mocha);
+    }
+
+    .method-card p {
+      font-size: 10px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .store-info-box {
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .store-info-box .store-name {
+      font-weight: 700;
+      color: var(--color-mocha);
+    }
+
+    .store-info-box .prep-time {
+      color: var(--color-strawberry);
+      font-weight: 700;
+    }
+
+    /* Payment Methods */
+    .pay-methods-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-mocha);
+    }
+
+    .pay-option.active {
+      border-color: var(--color-mocha);
+      background: #FFFBF7;
+    }
+
+    .pay-radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #C89F77;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pay-option.active .pay-radio-dot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--color-mocha);
+      border-radius: 50%;
+    }
+
+    /* ==========================================================================
+       10. ORDER COMPLETE & REALTIME STATUS VIEW
+       ========================================================================== */
+    .complete-card {
+      background: #FFFFFF;
+      border-radius: 36px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--glass-shadow-floating);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .complete-celebration-bubble {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #FFE6EC 0%, #FFF6D8 100%);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 10px 26px rgba(255, 123, 149, 0.25);
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    .complete-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+    }
+
+    .complete-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .order-number-badge {
+      display: inline-block;
+      background: var(--bg-cream);
+      border: 1.5px dashed var(--color-latte);
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 16px;
+    }
+
+    .eta-timer-box {
+      background: #FFF4E5;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(247, 186, 42, 0.3);
+    }
+
+    .eta-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94690A;
+      margin-bottom: 2px;
+    }
+
+    .eta-time {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: #B25E00;
+    }
+
+    /* Step Timeline Status */
+    .status-timeline {
+      text-align: left;
+      margin: 20px 10px;
+      position: relative;
+    }
+
+    .timeline-track {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 17px;
+      width: 2px;
+      background: #E8E2D9;
+      z-index: 1;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      top: 14px;
+      left: 17px;
+      width: 2px;
+      background: var(--color-matcha);
+      transition: height 0.6s ease;
+      z-index: 2;
+    }
+
+    .status-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .step-marker {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #D9D2CB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .status-step-item.active .step-marker {
+      border-color: var(--color-matcha);
+      background: #E8F5E9;
+      color: var(--color-matcha);
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(104, 155, 116, 0.35);
+    }
+
+    .status-step-item.completed .step-marker {
+      border-color: var(--color-matcha);
+      background: var(--color-matcha);
+      color: #FFFFFF;
+    }
+
+    .step-info h5 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 2px;
+    }
+
+    .step-info p {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    /* Simulation Control Buttons */
+    .sim-ctrl-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-sim-step {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-mocha);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sim-step:hover {
+      background: #FFFFFF;
+      border-color: var(--color-mocha);
+    }
+
+    /* ==========================================================================
+       11. MY PAGE & RECIPE BOOK STYLES
+       ========================================================================== */
+    .mypage-hero-card {
+      background: linear-gradient(145deg, #FFF9F4 0%, #F5F0FF 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--glass-shadow);
+      border: var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mypage-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 6px 16px rgba(74, 53, 37, 0.08);
+      animation: floatSlow 4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .mypage-profile-info h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 2px;
+    }
+
+    .mypage-profile-info p {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .point-balance-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(247, 186, 42, 0.3);
+      font-size: 12px;
+      font-weight: 800;
+      color: #94690A;
+    }
+
+    /* Recipe Book (도감) */
+    .recipe-book-section {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .recipe-book-section h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .recipe-book-section .subtext {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .recipe-card {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(200, 159, 119, 0.15);
+      position: relative;
+    }
+
+    .recipe-card.discovered {
+      background: #FFFFFF;
+      border-color: rgba(255, 123, 149, 0.3);
+      box-shadow: 0 4px 12px rgba(255, 123, 149, 0.08);
+    }
+
+    .recipe-card.locked-recipe {
+      opacity: 0.65;
+      background: #F4EFEB;
+    }
+
+    .recipe-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .recipe-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 2px;
+    }
+
+    .recipe-ingredients-hint {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Ingredient Shop / Unlock Showcase */
+    .shop-section {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .shop-items-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .shop-item-card {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid var(--border-soft);
+    }
+
+    .shop-item-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .shop-item-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 2px;
+    }
+
+    .shop-item-cost {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94690A;
+      margin-bottom: 10px;
+    }
+
+    .btn-unlock-ingredient {
+      width: 100%;
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 0;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-unlock-ingredient.unlocked {
+      background: #E8F5E9;
+      color: #2E7D32;
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       12. OPTION CUSTOMIZE MODAL
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-drawer {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: #FFFFFF;
+      border-radius: 36px 36px 0 0;
+      padding: 20px 20px 32px;
+      overflow-y: auto;
+      box-shadow: 0 -16px 40px rgba(74, 53, 37, 0.2);
+      transform: translateY(100%);
+      transition: transform 0.35s var(--ease-float);
+    }
+
+    .modal-overlay.open .modal-drawer {
+      transform: translateY(0);
+    }
+
+    .drawer-handle-bar {
+      width: 44px;
+      height: 5px;
+      background: #E0D9D2;
+      border-radius: 4px;
+      margin: 0 auto 16px;
+      cursor: pointer;
+    }
+
+    .modal-hero-drink {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-drink-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      animation: floatSlow 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .modal-drink-info h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+    }
+
+    .modal-drink-info p {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .modal-drink-base-price {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-strawberry);
+    }
+
+    /* Option Group Sections */
+    .option-group {
+      margin-bottom: 18px;
+    }
+
+    .option-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .option-pill-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .opt-pill {
+      flex: 1;
+      min-width: 60px;
+      padding: 9px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1.5px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .opt-pill.active {
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border-color: var(--color-mocha);
+      box-shadow: 0 4px 10px rgba(74, 53, 37, 0.15);
+    }
+
+    .opt-checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .opt-checkbox-row.checked {
+      background: #FFF9F5;
+      border-color: var(--color-latte);
+    }
+
+    .opt-check-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-mocha);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-check-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-strawberry);
+    }
+
+    .modal-bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-modal-cart {
+      background: var(--color-latte-soft);
+      color: var(--color-mocha);
+      border: 1.5px solid var(--color-latte);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-modal-cart:hover {
+      background: #FFEAD4;
+    }
+
+    .btn-modal-order {
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(74, 53, 37, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .btn-modal-order:hover {
+      background: #3B2A1E;
+    }
+
+    /* ==========================================================================
+       13. CELEBRATION DISCOVERY POPUP MODAL
+       ========================================================================== */
+    .popup-dialog-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(43, 31, 23, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .popup-dialog-overlay.open {
+      display: flex;
+    }
+
+    .popup-dialog {
+      background: #FFFFFF;
+      border-radius: 32px;
+      padding: 28px 22px;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      animation: dialogPop 0.4s var(--ease-float);
+      position: relative;
+    }
+
+    .dialog-stars-halo {
+      font-size: 40px;
+      margin-bottom: 8px;
+      animation: pulseStars 2s infinite ease-in-out;
+    }
+
+    .dialog-headline {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-strawberry);
+      margin-bottom: 6px;
+    }
+
+    .dialog-subtext {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .dialog-drink-box {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px dashed var(--color-latte);
+    }
+
+    .dialog-drink-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-mocha);
+      margin-bottom: 4px;
+    }
+
+    .dialog-points-gain {
+      font-size: 12px;
+      font-weight: 800;
+      color: #B25E00;
+    }
+
+    .btn-dialog-close {
+      width: 100%;
+      background: var(--color-mocha);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       14. BOTTOM FLOATING NAVIGATION BAR
+       ========================================================================== */
+    .bottom-nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 12px;
+      z-index: 90;
+      box-shadow: 0 -4px 20px rgba(74, 53, 37, 0.06);
+    }
+
+    .nav-tab-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      padding: 8px 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab-btn.active {
+      color: var(--color-mocha);
+      transform: translateY(-2px);
+    }
+
+    .nav-icon {
+      font-size: 22px;
+      transition: transform 0.2s var(--ease-float);
+    }
+
+    .nav-tab-btn.active .nav-icon {
+      transform: scale(1.15);
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Cart Badge Indicator */
+    .cart-badge-count {
+      position: absolute;
+      top: 4px;
+      right: 12px;
+      background: var(--color-strawberry);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(255, 123, 149, 0.4);
+      animation: popPill 0.3s ease;
+    }
+
+    /* Center Highlight for MAKE Tab */
+    .nav-tab-btn.make-tab-highlight .nav-icon {
+      font-size: 24px;
+      filter: drop-shadow(0 2px 6px rgba(157, 132, 183, 0.3));
+    }
+
+    /* ==========================================================================
+       15. KEYFRAMES & ZERO-G ANIMATIONS
+       ========================================================================== */
+    @keyframes floatMascot {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes floatCup {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(-1deg);
+      }
+    }
+
+    @keyframes floatIngredient {
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1);
+      }
+
+      50% {
+        transform: translateY(-5px) scale(1.02);
+      }
+    }
+
+    @keyframes floatInsideCup {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-6px) rotate(10deg);
+      }
+    }
+
+    @keyframes bubblePop {
+
+      0%,
+      100% {
+        transform: scale(1) translateY(0);
+      }
+
+      50% {
+        transform: scale(1.06) translateY(-3px);
+      }
+    }
+
+    @keyframes popPill {
+      0% {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes dialogPop {
+      0% {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulseStars {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15) rotate(5deg);
+      }
+    }
+
+    @keyframes auroraSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Floating Celebration Particles in Complete Screen */
+    .zero-g-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpward 4s linear forwards;
+    }
+
+    @keyframes floatUpward {
+      0% {
+        transform: translateY(100px) rotate(0deg) scale(0.6);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-400px) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(43, 31, 23, 0.9);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-float);
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient Zero-G Background Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- App Main Container -->
+  <div class="app-container" id="app">
+
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="brand-logo-wrap" onclick="navTo('home')">
+        <div class="brand-icon-float" id="headerMascotIcon">☕</div>
+        <div class="brand-title">
+          GANI CAFE
+          <span class="brand-badge">Zero-G Café</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="point-pill" onclick="navTo('my')" title="내 포인트 확인 및 재료 해금">
+          <span>⭐</span>
+          <span id="userPointsText">120P</span>
+        </div>
+        <button class="sound-toggle-btn" id="soundToggleBtn" title="효과음 켜기/끄기">
+          🔔
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable View Container -->
+    <main class="view-container">
+
+      <!-- ===================================================================
+           VIEW 1: HOME SCREEN
+           =================================================================== -->
+      <section class="view-section active" id="viewHome">
+
+        <!-- Hero Banner with Floating Barista Mascot -->
+        <div class="hero-banner">
+          <div class="hero-decor hero-decor-1">✨</div>
+          <div class="hero-decor hero-decor-2">🪐</div>
+          <div class="hero-decor hero-decor-3">☕</div>
+          <div class="hero-decor hero-decor-4">🍓</div>
+
+          <div class="mascot-stage">
+            <!-- Animated SVG Mascot: Gani the Zero-G Barista Bear -->
+            <div class="mascot-avatar" id="heroMascotAvatar">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <defs>
+                  <radialGradient id="bearGrad" cx="40%" cy="35%" r="60%">
+                    <stop offset="0%" stop-color="#FFF2E0" />
+                    <stop offset="85%" stop-color="#EAD5BE" />
+                    <stop offset="100%" stop-color="#D7BA9D" />
+                  </radialGradient>
+                  <radialGradient id="earInner" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFD1DC" />
+                    <stop offset="100%" stop-color="#FFB3C6" />
+                  </radialGradient>
+                  <linearGradient id="apronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6E4D36" />
+                    <stop offset="100%" stop-color="#4A3525" />
+                  </linearGradient>
+                </defs>
+                <!-- Ears -->
+                <circle cx="34" cy="30" r="16" fill="url(#bearGrad)" />
+                <circle cx="34" cy="30" r="10" fill="url(#earInner)" />
+                <circle cx="86" cy="30" r="16" fill="url(#bearGrad)" />
+                <circle cx="86" cy="30" r="10" fill="url(#earInner)" />
+                <!-- Body & Apron -->
+                <ellipse cx="60" cy="85" rx="34" ry="28" fill="url(#bearGrad)" />
+                <!-- Apron -->
+                <path d="M42 75 L78 75 L74 105 L46 105 Z" fill="url(#apronGrad)" />
+                <circle cx="60" cy="90" r="4" fill="#C59B67" />
+                <!-- Head -->
+                <ellipse cx="60" cy="54" rx="38" ry="34" fill="url(#bearGrad)" />
+                <!-- Cheeks -->
+                <circle cx="38" cy="62" r="7" fill="#FFAEC0" opacity="0.6" />
+                <circle cx="82" cy="62" r="7" fill="#FFAEC0" opacity="0.6" />
+                <!-- Eyes with soft blink -->
+                <ellipse cx="46" cy="52" rx="4" ry="5.5" fill="#3B2A1E" />
+                <circle cx="44.5" cy="50" r="1.8" fill="#FFF" />
+                <ellipse cx="74" cy="52" rx="4" ry="5.5" fill="#3B2A1E" />
+                <circle cx="72.5" cy="50" r="1.8" fill="#FFF" />
+                <!-- Snout & Nose -->
+                <ellipse cx="60" cy="60" rx="12" ry="8" fill="#FFF9F2" />
+                <path d="M56 57 Q60 55 64 57 Q60 62 56 57" fill="#3B2A1E" />
+                <path d="M60 60 Q60 65 60 65" stroke="#3B2A1E" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M57 65 Q60 67 63 65" stroke="#3B2A1E" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <!-- Floating Mini Coffee Cup Held in Zero-G -->
+                <g transform="translate(74, 68)">
+                  <rect x="0" y="0" width="18" height="24" rx="4" fill="#FFFFFF" stroke="#C59B67" stroke-width="1.5" />
+                  <rect x="2" y="6" width="14" height="14" rx="2" fill="#D48B55" />
+                  <!-- Floating steam -->
+                  <path d="M6 -4 Q9 -8 6 -12" stroke="#FF7B95" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+            <div class="mascot-bubble">Zero-G Barista Gani ✨</div>
+          </div>
+
+          <h1 class="hero-title">GANI CAFE</h1>
+          <p class="hero-main-copy">“오늘의 음료를, 가볍게 즐겨보세요.”</p>
+          <p class="hero-sub-copy">“빠르게 주문하거나, 직접 만들어보세요.”</p>
+        </div>
+
+        <!-- Weather Based Drink Recommendation Card -->
+        <div class="weather-card">
+          <div class="weather-header">
+            <div class="weather-info">
+              <div class="weather-icon-badge" id="weatherIconBadge">☀️</div>
+              <div class="weather-text">
+                <h4 id="weatherTempTitle">28°C 맑음</h4>
+                <p id="weatherSubDesc">현재 성수동 무중력 라운지 날씨</p>
+              </div>
+            </div>
+            <button class="weather-switcher-btn" id="btnToggleWeatherList" onclick="toggleWeatherPills()">
+              <span>날씨 변경</span> ▾
+            </button>
+          </div>
+
+          <!-- Weather Switcher Selector Pills -->
+          <div class="weather-pills-bar" id="weatherPillsBar">
+            <div class="weather-pill active" onclick="setWeather('hot')">☀️ 더운 날 (28°C)</div>
+            <div class="weather-pill" onclick="setWeather('rainy')">🌧️ 비 오는 날 (18°C)</div>
+            <div class="weather-pill" onclick="setWeather('cold')">❄️ 추운 날 (3°C)</div>
+            <div class="weather-pill" onclick="setWeather('cloudy')">☁️ 흐린 날 (21°C)</div>
+            <div class="weather-pill" onclick="setWeather('warm')">🌸 따뜻한 날 (24°C)</div>
+          </div>
+
+          <!-- Today's Pick Drink Box -->
+          <div class="todays-pick-box" id="todaysPickBox">
+            <div class="pick-tag">✨ TODAY'S PICK</div>
+            <div class="pick-drink-content">
+              <div class="pick-drink-icon" id="pickDrinkIcon">🍋</div>
+              <div class="pick-drink-details">
+                <h3 id="pickDrinkTitle">레몬 아이스티</h3>
+                <p id="pickDrinkReason">“오늘처럼 더운 날에는 상큼하고 시원한 레몬 아이스티를 추천해요!”</p>
+              </div>
+            </div>
+            <div class="pick-actions-row">
+              <button class="btn-quick-pick" onclick="orderRecommendedDrink()">
+                <span>⚡ 바로 주문하기</span>
+              </button>
+              <button class="btn-make-pick" onclick="makeRecommendedDrink()">
+                <span>✨ 직접 만들어보기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Core Navigation Cards: Quick Order vs Make Your Drink -->
+        <div class="mode-cards-grid">
+          <!-- Quick Order Card -->
+          <div class="mode-card quick-mode" onclick="navTo('menu')">
+            <div class="mode-icon-float">⚡</div>
+            <h3 class="mode-title">QUICK ORDER</h3>
+            <p class="mode-desc">메뉴를 바로 선택하고 옵션을 설정해 빠르게 주문해요.</p>
+            <span class="mode-cta-tag">메뉴 바로가기 →</span>
+          </div>
+
+          <!-- Make Your Drink Card -->
+          <div class="mode-card make-mode" onclick="navTo('make')">
+            <div class="mode-icon-float">✨</div>
+            <h3 class="mode-title">MAKE DRINK</h3>
+            <p class="mode-desc">공중에 떠있는 컵에 재료를 드래그해 나만의 음료를 조합해요.</p>
+            <span class="mode-cta-tag">음료 제작하기 →</span>
+          </div>
+        </div>
+
+        <!-- Popular Menu Showcase -->
+        <div class="section-title-row">
+          <h4 class="section-title">🔥 인기 시그니처</h4>
+          <span class="section-link" onclick="navTo('menu')">전체보기</span>
+        </div>
+        <div class="popular-grid">
+          <div class="mini-menu-card" onclick="openDrinkCustomModal('strawberry_latte')">
+            <div class="mini-card-icon">🍓</div>
+            <div class="mini-card-info">
+              <h5>딸기라떼</h5>
+              <span>₩4,800</span>
+            </div>
+          </div>
+          <div class="mini-menu-card" onclick="openDrinkCustomModal('cafe_latte')">
+            <div class="mini-card-icon">☕</div>
+            <div class="mini-card-info">
+              <h5>카페라떼</h5>
+              <span>₩4,200</span>
+            </div>
+          </div>
+          <div class="mini-menu-card" onclick="openDrinkCustomModal('matcha_latte')">
+            <div class="mini-card-icon">🍵</div>
+            <div class="mini-card-info">
+              <h5>말차라떼</h5>
+              <span>₩4,800</span>
+            </div>
+          </div>
+          <div class="mini-menu-card" onclick="openDrinkCustomModal('lemon_ade')">
+            <div class="mini-card-icon">🍋</div>
+            <div class="mini-card-info">
+              <h5>레몬에이드</h5>
+              <span>₩4,500</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           VIEW 2: QUICK ORDER (MENU) VIEW
+           =================================================================== -->
+      <section class="view-section" id="viewMenu">
+        <div class="menu-header-bar">
+          <h2>QUICK ORDER</h2>
+          <p>원하는 음료를 터치하여 맞춤 옵션을 선택해보세요.</p>
+        </div>
+
+        <!-- Categories Tabs -->
+        <div class="category-tabs">
+          <button class="category-btn active" onclick="filterMenu('coffee')">☕ COFFEE</button>
+          <button class="category-btn" onclick="filterMenu('non_coffee')">🍓 NON-COFFEE</button>
+          <button class="category-btn" onclick="filterMenu('ade_tea')">🍋 ADE & TEA</button>
+        </div>
+
+        <!-- Drink Grid Container -->
+        <div class="drink-grid" id="menuDrinkList">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 3: MAKE YOUR DRINK (ZERO-G LAB) VIEW
+           =================================================================== -->
+      <section class="view-section" id="viewMake">
+        <div class="lab-header">
+          <h2>✨ MAKE YOUR DRINK</h2>
+          <p>둥둥 떠다니는 재료를 컵 안으로 드래그하거나 터치해 넣어보세요!</p>
+        </div>
+
+        <!-- Zero-G Central Arena -->
+        <div class="zerog-arena" id="zeroGArena">
+          <div class="zerog-aurora"></div>
+
+          <!-- Magnet Ring Target for Drop -->
+          <div class="cup-magnet-ring" id="cupMagnetRing"></div>
+
+          <!-- Floating Cup Component -->
+          <div class="floating-cup-wrapper" id="floatingCupWrapper">
+            <div class="cup-straw"></div>
+            <div class="glass-cup" id="glassCupTarget" onclick="playCupTapSound()">
+              <div class="cup-rim-highlight"></div>
+
+              <!-- Floating ice & bubbles inside the drink -->
+              <div class="cup-particles-wrap" id="cupParticlesWrap"></div>
+
+              <!-- Rising Liquid Fill -->
+              <div class="cup-liquid-container" id="cupLiquidContainer">
+                <!-- Stacked color layers inserted via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Ingredients Shelf -->
+        <div class="zerog-ingredients-shelf">
+          <div class="shelf-title">
+            <span>무중력 재료 선택 (터치 또는 드래그)</span>
+            <span id="shelfPointHint" style="color: #94690A; font-size: 11px;">포인트로 재료 해금 가능</span>
+          </div>
+
+          <div class="ingredients-grid" id="ingredientsShelf">
+            <!-- Dynamically populated via JS with locked/unlocked state -->
+          </div>
+        </div>
+
+        <!-- Added Ingredients Tracker Tray -->
+        <div class="added-tray">
+          <div class="tray-header">
+            <h4>담긴 재료 (<span id="addedCountText">0</span>개)</h4>
+            <button class="btn-clear-tray" onclick="resetCupIngredients()">비우기 ↺</button>
+          </div>
+          <div class="added-pills-wrap" id="addedPillsWrap">
+            <span class="empty-tray-tip">컵 안으로 재료를 넣어 나만의 레시피를 만들어보세요!</span>
+          </div>
+        </div>
+
+        <!-- Finish Crafting Button -->
+        <button class="btn-finish-craft" id="btnFinishCraft" onclick="finishCraftingDrink()" disabled>
+          <span>✨ 음료 완성하기 (+10 POINT)</span>
+        </button>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 4: CRAFTED DRINK RESULT (YOUR DRINK)
+           =================================================================== -->
+      <section class="view-section" id="viewCraftedResult">
+        <div class="crafted-result-card">
+          <div class="result-badge">YOUR DRINK</div>
+          <div class="result-drink-preview" id="resultDrinkIcon">🍓</div>
+
+          <div class="drink-name-input-wrap">
+            <input type="text" class="drink-title-input" id="resultDrinkNameInput" value="가니의 딸기초코라떼"
+              title="음료 이름을 원하는 대로 수정해보세요!">
+            <span style="font-size: 14px; cursor: pointer;" title="이름 수정">✏️</span>
+          </div>
+
+          <p class="result-ingredients-summary" id="resultIngredientsText">딸기 · 초콜릿 · 우유 · 얼음</p>
+
+          <div class="result-tags-row">
+            <span class="result-tag">ICE</span>
+            <span class="result-tag">REGULAR</span>
+            <span class="result-tag">HANDMADE</span>
+          </div>
+
+          <div class="result-price-tag" id="resultPriceTag">₩5,500</div>
+
+          <div class="result-actions-grid">
+            <button class="btn-craft-again" onclick="navTo('make')">🔄 다시 만들기</button>
+            <button class="btn-craft-add-cart" onclick="addCraftedDrinkToCart(false)">🛒 장바구니 담기</button>
+          </div>
+          <button class="btn-craft-order-now" onclick="addCraftedDrinkToCart(true)">⚡ 바로 주문하기</button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 5: CART (MY CART)
+           =================================================================== -->
+      <section class="view-section" id="viewCart">
+        <div class="cart-header">
+          <h2>🛒 MY CART</h2>
+          <button class="btn-clear-cart" onclick="clearCart()">전체 삭제</button>
+        </div>
+
+        <!-- Items Container -->
+        <div class="cart-items-list" id="cartItemsList">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Price Summary Box -->
+        <div class="cart-summary-box" id="cartSummaryBox">
+          <div class="summary-row">
+            <span>주문 음료 금액</span>
+            <span id="cartSubtotalText">₩0</span>
+          </div>
+          <div class="summary-row">
+            <span>무중력 웰컴 할인</span>
+            <span style="color: var(--color-strawberry);" id="cartDiscountText">-₩0</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>총 결제금액</span>
+            <span class="total-price" id="cartTotalText">₩0</span>
+          </div>
+        </div>
+
+        <!-- Checkout Action Button -->
+        <button class="btn-checkout-start" id="btnGoCheckout" onclick="startCheckoutProcess()">
+          <span>주문하기</span>
+        </button>
+
+        <!-- Empty Cart State -->
+        <div class="empty-cart-state" id="emptyCartState" style="display: none;">
+          <div class="empty-cart-icon">🪐</div>
+          <h3>장바구니가 비어있어요</h3>
+          <p>빠른 주문이나 나만의 음료를 만들어 가볍게 담아보세요!</p>
+          <button class="btn-quick-pick" style="margin: 0 auto;" onclick="navTo('menu')">메뉴 구경하러 가기</button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 6: ORDER METHOD & PAYMENT
+           =================================================================== -->
+      <section class="view-section" id="viewPayment">
+        <div class="menu-header-bar">
+          <h2>PAYMENT</h2>
+          <p>수령 방식과 결제 수단을 확인해주세요.</p>
+        </div>
+
+        <!-- Step 1: Order Method -->
+        <div class="checkout-step-card">
+          <h3>HOW DO YOU WANT YOUR ORDER?</h3>
+          <div class="order-method-grid">
+            <div class="method-card active" id="methodPickup" onclick="selectOrderMethod('pickup')">
+              <div class="method-icon">🏃</div>
+              <h5>PICK UP</h5>
+              <p>매장에서 직접 픽업</p>
+            </div>
+            <div class="method-card" id="methodTakeout" onclick="selectOrderMethod('takeout')">
+              <div class="method-icon">📦</div>
+              <h5>TAKE OUT</h5>
+              <p>포장해서 가져가기</p>
+            </div>
+          </div>
+          <div class="store-info-box">
+            <span class="store-name">📍 GANI CAFE MAIN STORE</span>
+            <span class="prep-time">⏱️ 약 10분 소요</span>
+          </div>
+        </div>
+
+        <!-- Step 2: Order Items Recap -->
+        <div class="checkout-step-card">
+          <h3>주문 상품 확인</h3>
+          <div id="paymentOrderItemsRecap" style="font-size: 13px; color: var(--text-sub); line-height: 1.6;">
+            <!-- Summarized items -->
+          </div>
+        </div>
+
+        <!-- Step 3: Payment Options -->
+        <div class="checkout-step-card">
+          <h3>결제 방법</h3>
+          <div class="pay-methods-list">
+            <div class="pay-option active" onclick="selectPayOption(this, 'card')">
+              <div class="pay-radio-dot"></div>
+              <span>💳 신용 / 체크카드</span>
+            </div>
+            <div class="pay-option" onclick="selectPayOption(this, 'kakao')">
+              <div class="pay-radio-dot"></div>
+              <span>🟡 카카오페이</span>
+            </div>
+            <div class="pay-option" onclick="selectPayOption(this, 'naver')">
+              <div class="pay-radio-dot"></div>
+              <span>🟢 네이버페이</span>
+            </div>
+            <div class="pay-option" onclick="selectPayOption(this, 'toss')">
+              <div class="pay-radio-dot"></div>
+              <span>🔵 토스페이</span>
+            </div>
+            <div class="pay-option" onclick="selectPayOption(this, 'simple')">
+              <div class="pay-radio-dot"></div>
+              <span>⚡ 간편 결제</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Pay CTA Button -->
+        <button class="btn-checkout-start" id="btnExecutePayment" onclick="executeTestPayment()">
+          <span id="btnPayAmountText">₩9,000 결제하기</span>
+        </button>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 7: ORDER COMPLETE & REALTIME STATUS
+           =================================================================== -->
+      <section class="view-section" id="viewOrderComplete">
+        <div class="complete-card" id="completeCelebrationBox">
+          <div class="complete-celebration-bubble">🎉</div>
+          <h2 class="complete-title">ORDER COMPLETE!</h2>
+          <p class="complete-sub">주문이 성공적으로 접수되었습니다.</p>
+
+          <div class="order-number-badge" id="orderBadgeNum">ORDER #1024</div>
+
+          <div class="eta-timer-box">
+            <div class="eta-label">예상 준비 시간</div>
+            <div class="eta-time" id="orderCountdownText">10 MIN</div>
+          </div>
+
+          <!-- Realtime Status Timeline -->
+          <div class="status-timeline">
+            <div class="timeline-track"></div>
+            <div class="timeline-fill" id="timelineFillBar" style="height: 15%;"></div>
+
+            <!-- Step 1: 주문 접수 -->
+            <div class="status-step-item active" id="stepItem1">
+              <div class="step-marker">🟢</div>
+              <div class="step-info">
+                <h5>주문 접수</h5>
+                <p>매장에서 주문을 확인하고 준비 중입니다.</p>
+              </div>
+            </div>
+
+            <!-- Step 2: 음료 제조 중 -->
+            <div class="status-step-item" id="stepItem2">
+              <div class="step-marker">⚪</div>
+              <div class="step-info">
+                <h5>음료 제조 중</h5>
+                <p>바리스타가 무중력 컵에 정성껏 블렌딩 중입니다.</p>
+              </div>
+            </div>
+
+            <!-- Step 3: 제조 완료 -->
+            <div class="status-step-item" id="stepItem3">
+              <div class="step-marker">⚪</div>
+              <div class="step-info">
+                <h5>제조 완료</h5>
+                <p>음료가 완벽한 온도로 완성되었습니다.</p>
+              </div>
+            </div>
+
+            <!-- Step 4: 픽업 가능 -->
+            <div class="status-step-item" id="stepItem4">
+              <div class="step-marker">⚪</div>
+              <div class="step-info">
+                <h5>픽업 가능</h5>
+                <p>픽업대에서 주문 번호를 보여주세요!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Next Step Button -->
+          <div class="sim-ctrl-bar">
+            <button class="btn-sim-step" onclick="advanceOrderStatusSimulation()">
+              ⚡ 다음 제조 상태로 넘겨보기
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-craft-order-now" onclick="navTo('home')">
+          🏠 홈으로 돌아가기
+        </button>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 8: MY PAGE & RECIPE BOOK
+           =================================================================== -->
+      <section class="view-section" id="viewMy">
+        <!-- Profile Card -->
+        <div class="mypage-hero-card">
+          <div class="mypage-avatar">🪐</div>
+          <div class="mypage-profile-info">
+            <h3>우주 바리스타 회원님</h3>
+            <p>GANI CAFE VIP EXPLORER</p>
+            <div class="point-balance-card">
+              <span>⭐</span>
+              <span id="myPagePointsText">120 POINT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recipe Book (도감) -->
+        <div class="recipe-book-section">
+          <h3>📖 발견한 레시피 도감</h3>
+          <p class="subtext">직접 새로운 재료를 조합해 미지의 레시피를 발견해보세요!</p>
+          <div class="recipe-grid" id="recipeBookGrid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Unlocked & Shop Ingredients -->
+        <div class="shop-section">
+          <div class="section-title-row">
+            <h3 class="section-title">🔓 특별 재료 해금 상점</h3>
+          </div>
+          <div class="shop-items-grid" id="shopIngredientsGrid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Order History List -->
+        <div class="recipe-book-section">
+          <h3>📋 최근 주문 내역</h3>
+          <div id="orderHistoryList" style="margin-top: 10px; font-size: 13px; color: var(--text-sub);">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Bar -->
+    <nav class="bottom-nav-bar">
+      <button class="nav-tab-btn active" id="navBtnHome" onclick="navTo('home')">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">HOME</span>
+      </button>
+      <button class="nav-tab-btn" id="navBtnMenu" onclick="navTo('menu')">
+        <span class="nav-icon">☕</span>
+        <span class="nav-label">MENU</span>
+      </button>
+      <button class="nav-tab-btn make-tab-highlight" id="navBtnMake" onclick="navTo('make')">
+        <span class="nav-icon">✨</span>
+        <span class="nav-label">MAKE</span>
+      </button>
+      <button class="nav-tab-btn" id="navBtnCart" onclick="navTo('cart')">
+        <span class="nav-icon">🛒</span>
+        <span class="nav-label">CART</span>
+        <span class="cart-badge-count" id="navCartBadge" style="display: none;">0</span>
+      </button>
+      <button class="nav-tab-btn" id="navBtnMy" onclick="navTo('my')">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">MY</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         OPTION CUSTOMIZE MODAL DRAWER (FOR QUICK ORDER)
+         =================================================================== -->
+    <div class="modal-overlay" id="optionModalOverlay" onclick="closeDrinkModalOnOutside(event)">
+      <div class="modal-drawer" id="optionModalDrawer">
+        <div class="drawer-handle-bar" onclick="closeDrinkModal()"></div>
+
+        <!-- Modal Drink Hero Header -->
+        <div class="modal-hero-drink">
+          <div class="modal-drink-icon" id="modalDrinkIcon">🍓</div>
+          <div class="modal-drink-info">
+            <h3 id="modalDrinkName">딸기라떼</h3>
+            <p id="modalDrinkDesc">신선한 생딸기 청과 부드러운 우유가 조화로운 시그니처</p>
+            <div class="modal-drink-base-price" id="modalDrinkPriceDisplay">₩4,800</div>
+          </div>
+        </div>
+
+        <!-- Option 1: HOT / ICE -->
+        <div class="option-group">
+          <div class="option-title">온도 (HOT / ICE)</div>
+          <div class="option-pill-selector">
+            <div class="opt-pill active" id="optTempIce" onclick="selectTempOption('ICE')">🧊 ICE (추천)</div>
+            <div class="opt-pill" id="optTempHot" onclick="selectTempOption('HOT')">♨️ HOT</div>
+          </div>
+        </div>
+
+        <!-- Option 2: SIZE -->
+        <div class="option-group">
+          <div class="option-title">사이즈 (SIZE)</div>
+          <div class="option-pill-selector">
+            <div class="opt-pill" onclick="selectSizeOption('Small', -500)">Small (-500)</div>
+            <div class="opt-pill active" onclick="selectSizeOption('Regular', 0)">Regular (기본)</div>
+            <div class="opt-pill" onclick="selectSizeOption('Large', 700)">Large (+700)</div>
+          </div>
+        </div>
+
+        <!-- Option 3: 얼음 양 -->
+        <div class="option-group">
+          <div class="option-title">얼음 양</div>
+          <div class="option-pill-selector">
+            <div class="opt-pill" onclick="selectIceOption('없음')">없음</div>
+            <div class="opt-pill" onclick="selectIceOption('적게')">적게</div>
+            <div class="opt-pill active" onclick="selectIceOption('보통')">보통</div>
+            <div class="opt-pill" onclick="selectIceOption('많이')">많이</div>
+          </div>
+        </div>
+
+        <!-- Option 4: 당도 -->
+        <div class="option-group">
+          <div class="option-title">당도</div>
+          <div class="option-pill-selector">
+            <div class="opt-pill" onclick="selectSweetOption('0%')">0%</div>
+            <div class="opt-pill" onclick="selectSweetOption('30%')">30%</div>
+            <div class="opt-pill active" onclick="selectSweetOption('50%')">50% (기본)</div>
+            <div class="opt-pill" onclick="selectSweetOption('70%')">70%</div>
+            <div class="opt-pill" onclick="selectSweetOption('100%')">100%</div>
+          </div>
+        </div>
+
+        <!-- Option 5: 추가 토핑 및 샷 -->
+        <div class="option-group">
+          <div class="option-title">추가 옵션</div>
+
+          <div class="opt-checkbox-row" id="chkExtraShot" onclick="toggleExtraOption('shot', 500)">
+            <span class="opt-check-label">☕ 에스프레소 샷 추가</span>
+            <span class="opt-check-price">+₩500</span>
+          </div>
+
+          <div class="opt-checkbox-row" id="chkExtraSyrup" onclick="toggleExtraOption('syrup', 500)">
+            <span class="opt-check-label">🍯 바닐라 시럽 추가</span>
+            <span class="opt-check-price">+₩500</span>
+          </div>
+
+          <div class="opt-checkbox-row" id="chkExtraWhip" onclick="toggleExtraOption('whip', 500)">
+            <span class="opt-check-label">🍦 부드러운 휘핑크림</span>
+            <span class="opt-check-price">+₩500</span>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="modal-bottom-actions">
+          <button class="btn-modal-cart" onclick="addModalDrinkToCart(false)">
+            🛒 장바구니 담기
+          </button>
+          <button class="btn-modal-order" onclick="addModalDrinkToCart(true)">
+            ⚡ 바로 주문하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         CELEBRATION POPUP (NEW RECIPE DISCOVERED!)
+         =================================================================== -->
+    <div class="popup-dialog-overlay" id="newRecipePopupOverlay">
+      <div class="popup-dialog">
+        <div class="dialog-stars-halo">✨🪐✨</div>
+        <h2 class="dialog-headline">NEW RECIPE DISCOVERED!</h2>
+        <p class="dialog-subtext">새로운 무중력 비밀 레시피를 발견하셨습니다!</p>
+
+        <div class="dialog-drink-box">
+          <div class="dialog-drink-name" id="popupRecipeName">🍓🍫 딸기초코라떼</div>
+          <div class="dialog-points-gain">보너스 +30 POINT 지급 완료!</div>
+        </div>
+
+        <button class="btn-dialog-close" onclick="closeNewRecipePopup()">
+          기분 좋게 확인하기
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div class="toast-msg" id="toastMsg">음료가 장바구니에 담겼습니다!</div>
+
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. GLOBAL STATE & DATA DEFINITIONS
+       ========================================================================== */
+    const STATE = {
+      currentView: 'home',
+      soundEnabled: true,
+      points: 120,
+      orderType: 'pickup', // pickup | takeout
+      orderNumber: 1024,
+      orderStatusStep: 1, // 1 to 4
+      orderTimerInterval: null,
+      weather: 'hot', // hot, rainy, cold, cloudy, warm
+
+      // Cart
+      cart: [],
+
+      // Make Your Drink Workspace
+      craftedIngredients: [], // list of keys
+      unlockedIngredients: ['espresso', 'milk', 'strawberry', 'matcha', 'chocolate', 'ice', 'vanilla', 'caramel', 'lemon', 'peach'],
+
+      // Known discovered recipes
+      discoveredRecipes: ['strawberry_latte', 'cafe_latte'],
+
+      // Active Customize Modal Drink
+      modalDrink: null,
+      modalOptions: {
+        temp: 'ICE',
+        size: 'Regular',
+        sizeDelta: 0,
+        ice: '보통',
+        sweet: '50%',
+        extras: {
+          shot: false,
+          syrup: false,
+          whip: false
+        }
+      },
+
+      // Recent Orders History
+      orderHistory: [
+        {
+          id: '#1021',
+          date: '2026-10-05',
+          name: '아이스 아메리카노 외 1건',
+          amount: 7000,
+          status: '수령 완료'
+        }
+      ]
+    };
+
+    /* Menu Catalog */
+    const MENU_CATALOG = {
+      // COFFEE
+      americano: {
+        id: 'americano',
+        category: 'coffee',
+        name: '아메리카노',
+        desc: '고소하고 깊은 풍미의 시그니처 에스프레소 블렌드',
+        price: 3500,
+        icon: '☕',
+        defaultTemp: 'ICE'
+      },
+      cafe_latte: {
+        id: 'cafe_latte',
+        category: 'coffee',
+        name: '카페라떼',
+        desc: '부드러운 스팀 밀크와 진한 에스프레소의 조화',
+        price: 4200,
+        icon: '☕',
+        defaultTemp: 'HOT'
+      },
+      vanilla_latte: {
+        id: 'vanilla_latte',
+        category: 'coffee',
+        name: '바닐라라떼',
+        desc: '프랑스산 마다가스카르 바닐라 빈의 은은한 달콤함',
+        price: 4600,
+        icon: '🍯',
+        defaultTemp: 'ICE'
+      },
+      caramel_macchiato: {
+        id: 'caramel_macchiato',
+        category: 'coffee',
+        name: '카라멜마끼아또',
+        desc: '달콤한 카라멜 드리즐과 벨벳 우유 거품',
+        price: 4800,
+        icon: '🍮',
+        defaultTemp: 'ICE'
+      },
+
+      // NON-COFFEE
+      strawberry_latte: {
+        id: 'strawberry_latte',
+        category: 'non_coffee',
+        name: '딸기라떼',
+        desc: '국내산 생딸기 청과 신선한 우유의 달콤한 만남',
+        price: 4800,
+        icon: '🍓',
+        defaultTemp: 'ICE'
+      },
+      choco_latte: {
+        id: 'choco_latte',
+        category: 'non_coffee',
+        name: '초코라떼',
+        desc: '벨기에산 진한 다크 초콜릿의 부드럽고 진한 풍미',
+        price: 4600,
+        icon: '🍫',
+        defaultTemp: 'HOT'
+      },
+      matcha_latte: {
+        id: 'matcha_latte',
+        category: 'non_coffee',
+        name: '말차라떼',
+        desc: '제주 유기농 말차 잎을 곱게 갈아 넣은 쌉싸름한 라떼',
+        price: 4800,
+        icon: '🍵',
+        defaultTemp: 'ICE'
+      },
+
+      // ADE & TEA
+      lemon_ade: {
+        id: 'lemon_ade',
+        category: 'ade_tea',
+        name: '레몬에이드',
+        desc: '생레몬을 통째로 착즙하여 청량감이 살아있는 탄산 에이드',
+        price: 4500,
+        icon: '🍋',
+        defaultTemp: 'ICE'
+      },
+      peach_ice_tea: {
+        id: 'peach_ice_tea',
+        category: 'ade_tea',
+        name: '복숭아 아이스티',
+        desc: '향긋한 홍차와 달콤한 백도 복숭아 과육의 시원한 청량감',
+        price: 4000,
+        icon: '🍑',
+        defaultTemp: 'ICE'
+      },
+      grapefruit_ade: {
+        id: 'grapefruit_ade',
+        category: 'ade_tea',
+        name: '자몽에이드',
+        desc: '붉은 자몽 알갱이가 톡톡 터지는 상큼 쌉싸름한 에이드',
+        price: 4800,
+        icon: '🍊',
+        defaultTemp: 'ICE'
+      }
+    };
+
+    /* Zero-G Ingredients Catalog */
+    const INGREDIENTS_CATALOG = {
+      espresso: { id: 'espresso', name: '에스프레소', icon: '☕', color: '#5C3826', price: 1000 },
+      milk: { id: 'milk', name: '우유', icon: '🥛', color: '#FFF8F0', price: 800 },
+      strawberry: { id: 'strawberry', name: '딸기', icon: '🍓', color: '#FF7B95', price: 1000 },
+      matcha: { id: 'matcha', name: '말차', icon: '🍵', color: '#689B74', price: 1000 },
+      chocolate: { id: 'chocolate', name: '초콜릿', icon: '🍫', color: '#4A2C1D', price: 1000 },
+      ice: { id: 'ice', name: '얼음', icon: '🧊', color: '#E1F5FE', price: 400 },
+      vanilla: { id: 'vanilla', name: '바닐라 시럽', icon: '🍯', color: '#F9E4B7', price: 600 },
+      caramel: { id: 'caramel', name: '카라멜 시럽', icon: '🍯', color: '#D48B47', price: 600 },
+      lemon: { id: 'lemon', name: '레몬', icon: '🍋', color: '#F7BA2A', price: 800 },
+      peach: { id: 'peach', name: '복숭아', icon: '🍑', color: '#FF9B71', price: 800 },
+
+      // Lockable Shop Ingredients
+      blueberry: { id: 'blueberry', name: '블루베리', icon: '🫐', color: '#5B61B9', price: 1000, unlockCost: 50 },
+      lavender: { id: 'lavender', name: '라벤더 시럽', icon: '🪻', color: '#9D84B7', price: 800, unlockCost: 80 },
+      cheesefoam: { id: 'cheesefoam', name: '크림치즈폼', icon: '🧀', color: '#FFF3D0', price: 1000, unlockCost: 100 },
+      coconut: { id: 'coconut', name: '코코넛', icon: '🥥', color: '#F5EBE6', price: 1000, unlockCost: 120 }
+    };
+
+    /* Recipes Matrix */
+    const RECIPE_RULES = [
+      {
+        id: 'strawberry_latte',
+        name: '딸기라떼',
+        icon: '🍓',
+        required: ['milk', 'strawberry', 'ice'],
+        desc: '우유 + 딸기 + 얼음 조합의 스테디셀러'
+      },
+      {
+        id: 'cafe_latte',
+        name: '아이스 카페라떼',
+        icon: '☕',
+        required: ['espresso', 'milk', 'ice'],
+        desc: '에스프레소 + 우유 + 얼음'
+      },
+      {
+        id: 'matcha_latte',
+        name: '아이스 말차라떼',
+        icon: '🍵',
+        required: ['matcha', 'milk', 'ice'],
+        desc: '말차 + 우유 + 얼음'
+      },
+      {
+        id: 'strawberry_choco',
+        name: '딸기초코라떼',
+        icon: '🍓🍫',
+        required: ['strawberry', 'chocolate', 'milk'],
+        desc: '딸기 + 초콜릿 + 우유의 환상적 디저트 조합'
+      },
+      {
+        id: 'lemon_ade',
+        name: '시원한 레몬에이드',
+        icon: '🍋',
+        required: ['lemon', 'ice'],
+        desc: '레몬 + 얼음의 상큼한 청량감'
+      },
+      {
+        id: 'peach_tea',
+        name: '복숭아 아이스티',
+        icon: '🍑',
+        required: ['peach', 'ice'],
+        desc: '달콤한 복숭아 + 얼음'
+      },
+      {
+        id: 'vanilla_creaml_latte',
+        name: '바닐라 크림 라떼',
+        icon: '🍯☕',
+        required: ['espresso', 'vanilla', 'milk', 'ice'],
+        desc: '에스프레소 + 바닐라 + 우유 + 얼음'
+      },
+      {
+        id: 'blueberry_latte',
+        name: '블루베리 라떼',
+        icon: '🫐',
+        required: ['blueberry', 'milk', 'ice'],
+        desc: '상큼한 블루베리 + 우유 + 얼음'
+      }
+    ];
+
+    /* Weather Recommendation Profiles */
+    const WEATHER_PROFILES = {
+      hot: {
+        badge: '☀️',
+        title: '28°C 맑음',
+        sub: '태양이 눈부시고 무더운 날씨',
+        pickId: 'lemon_ice_tea',
+        pickIcon: '🍋',
+        pickTitle: '레몬 아이스티',
+        pickDesc: '“오늘처럼 더운 날에는 상큼하고 시원한 레몬 아이스티를 추천해요!”',
+        menuKey: 'lemon_ade',
+        craftPresets: ['lemon', 'ice']
+      },
+      rainy: {
+        badge: '🌧️',
+        title: '18°C 촉촉한 비',
+        sub: '빗소리가 잔잔하게 퍼지는 날씨',
+        pickId: 'cafe_latte',
+        pickIcon: '☕',
+        pickTitle: '따뜻한 카페라떼',
+        pickDesc: '“비 오는 날에는 은은하고 따뜻한 카페라떼로 훈훈하게 쉬어가세요.”',
+        menuKey: 'cafe_latte',
+        craftPresets: ['espresso', 'milk']
+      },
+      cold: {
+        badge: '❄️',
+        title: '3°C 쌀쌀한 날',
+        sub: '따스한 온기가 그리워지는 날씨',
+        pickId: 'choco_latte',
+        pickIcon: '🍫',
+        pickTitle: '달콤한 핫초코',
+        pickDesc: '“쌀쌀한 날씨에는 달콤한 초코라떼로 몸과 마음을 녹여보세요!”',
+        menuKey: 'choco_latte',
+        craftPresets: ['chocolate', 'milk']
+      },
+      cloudy: {
+        badge: '☁️',
+        title: '21°C 구름 많음',
+        sub: '차분하고 몽환적인 무중력 날씨',
+        pickId: 'vanilla_latte',
+        pickIcon: '🍯',
+        pickTitle: '바닐라라떼',
+        pickDesc: '“나른한 구름 낀 날에는 부드럽고 달콤한 바닐라라떼가 딱이에요.”',
+        menuKey: 'vanilla_latte',
+        craftPresets: ['espresso', 'vanilla', 'milk', 'ice']
+      },
+      warm: {
+        badge: '🌸',
+        title: '24°C 산뜻한 봄바람',
+        sub: '기분 좋은 산들바람이 부는 날씨',
+        pickId: 'strawberry_latte',
+        pickIcon: '🍓',
+        pickTitle: '딸기 에이드 & 라떼',
+        pickDesc: '“포근하고 싱그러운 날에는 상큼 달콤한 딸기 음료를 추천해요!”',
+        menuKey: 'strawberry_latte',
+        craftPresets: ['strawberry', 'milk', 'ice']
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB AUDIO API SYNTHESIZER (SOUND EFFECTS)
+       ========================================================================== */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!STATE.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'pop') {
+          // Cute bubble drop pop
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.12);
+          gain.gain.setValueAtTime(0.3, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'chime') {
+          // Sparkling victory chord
+          const freqs = [523.25, 659.25, 783.99, 1046.50];
+          freqs.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.45);
+          });
+        } else if (type === 'tap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (e) {
+        console.warn('Audio not allowed yet:', e);
+      }
+    }
+
+    function playCupTapSound() {
+      playSound('pop');
+    }
+
+    /* ==========================================================================
+       3. AMBIENT ZERO-G DUST PARTICLES (CANVAS)
+       ========================================================================== */
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initAmbientCanvas() {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      particles = [];
+      const count = window.innerWidth < 600 ? 24 : 45;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2.2 + 0.8,
+          speedY: -(Math.random() * 0.4 + 0.15), // float UPWARD in Zero-G
+          speedX: (Math.random() - 0.5) * 0.3,
+          color: ['rgba(255, 123, 149, 0.45)', 'rgba(200, 159, 119, 0.35)', 'rgba(104, 155, 116, 0.4)', 'rgba(157, 132, 183, 0.4)'][Math.floor(Math.random() * 4)],
+          pulse: Math.random() * Math.PI
+        });
+      }
+      requestAnimationFrame(renderAmbientCanvas);
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function renderAmbientCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.pulse += 0.02;
+
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.beginPath();
+        const r = p.radius + Math.sin(p.pulse) * 0.5;
+        ctx.arc(p.x, p.y, Math.max(0.5, r), 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(renderAmbientCanvas);
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION & VIEW SWITCHING
+       ========================================================================== */
+    function navTo(viewName) {
+      playSound('tap');
+      STATE.currentView = viewName;
+
+      // Update View Sections
+      const viewMap = {
+        home: 'viewHome',
+        menu: 'viewMenu',
+        make: 'viewMake',
+        craftedResult: 'viewCraftedResult',
+        cart: 'viewCart',
+        payment: 'viewPayment',
+        orderComplete: 'viewOrderComplete',
+        my: 'viewMy'
+      };
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const activeSecId = viewMap[viewName] || 'viewHome';
+      const targetSec = document.getElementById(activeSecId);
+      if (targetSec) {
+        targetSec.classList.add('active');
+      }
+
+      // Scroll container to top
+      document.querySelector('.view-container').scrollTop = 0;
+
+      // Update Bottom Nav active state
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (viewName === 'home') document.getElementById('navBtnHome').classList.add('active');
+      if (viewName === 'menu') document.getElementById('navBtnMenu').classList.add('active');
+      if (viewName === 'make' || viewName === 'craftedResult') document.getElementById('navBtnMake').classList.add('active');
+      if (viewName === 'cart' || viewName === 'payment') document.getElementById('navBtnCart').classList.add('active');
+      if (viewName === 'my') document.getElementById('navBtnMy').classList.add('active');
+
+      // Specific view render hooks
+      if (viewName === 'menu') renderMenuCatalog('coffee');
+      if (viewName === 'make') renderMakeView();
+      if (viewName === 'cart') renderCartView();
+      if (viewName === 'my') renderMyPage();
+    }
+
+    /* ==========================================================================
+       5. WEATHER & RECOMMENDATIONS LOGIC
+       ========================================================================== */
+    function setWeather(weatherKey) {
+      playSound('tap');
+      STATE.weather = weatherKey;
+      const profile = WEATHER_PROFILES[weatherKey];
+      if (!profile) return;
+
+      // Update weather badges and headlines
+      document.getElementById('weatherIconBadge').textContent = profile.badge;
+      document.getElementById('weatherTempTitle').textContent = profile.title;
+      document.getElementById('weatherSubDesc').textContent = profile.sub;
+
+      // Update pills active state
+      document.querySelectorAll('.weather-pill').forEach(pill => pill.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      // Update Today's Pick Box
+      document.getElementById('pickDrinkIcon').textContent = profile.pickIcon;
+      document.getElementById('pickDrinkTitle').textContent = profile.pickTitle;
+      document.getElementById('pickDrinkReason').textContent = profile.pickDesc;
+
+      // Floating animation effect on pick card
+      const pickBox = document.getElementById('todaysPickBox');
+      pickBox.style.animation = 'none';
+      pickBox.offsetHeight; // trigger reflow
+      pickBox.style.animation = 'popPill 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    }
+
+    function toggleWeatherPills() {
+      const pills = document.getElementById('weatherPillsBar');
+      pills.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function orderRecommendedDrink() {
+      const profile = WEATHER_PROFILES[STATE.weather];
+      openDrinkCustomModal(profile.menuKey);
+    }
+
+    function makeRecommendedDrink() {
+      const profile = WEATHER_PROFILES[STATE.weather];
+      navTo('make');
+      resetCupIngredients();
+      // Preset craft items
+      profile.craftPresets.forEach(ingId => {
+        addIngredientToCup(ingId, false);
+      });
+      showToast(`${profile.pickTitle} 추천 재료가 컵에 준비되었습니다! ✨`);
+    }
+
+    /* ==========================================================================
+       6. QUICK ORDER (MENU) & OPTIONS MODAL LOGIC
+       ========================================================================== */
+    let currentMenuCategory = 'coffee';
+
+    function filterMenu(categoryKey) {
+      playSound('tap');
+      currentMenuCategory = categoryKey;
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      renderMenuCatalog(categoryKey);
+    }
+
+    function renderMenuCatalog(categoryKey) {
+      const listEl = document.getElementById('menuDrinkList');
+      listEl.innerHTML = '';
+
+      Object.values(MENU_CATALOG)
+        .filter(item => item.category === categoryKey)
+        .forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'drink-card';
+          card.onclick = () => openDrinkCustomModal(item.id);
+
+          const tempBadgeClass = item.defaultTemp === 'ICE' ? 'ice' : 'hot';
+
+          card.innerHTML = `
+            <div class="drink-thumb">
+              <span>${item.icon}</span>
+              <span class="drink-badge-temp ${tempBadgeClass}">${item.defaultTemp}</span>
+            </div>
+            <div class="drink-meta">
+              <h4>${item.name}</h4>
+              <p>${item.desc}</p>
+              <div class="price">₩${item.price.toLocaleString()}</div>
+            </div>
+            <button class="drink-add-btn" title="옵션 선택 및 담기">+</button>
+          `;
+          listEl.appendChild(card);
+        });
+    }
+
+    function openDrinkCustomModal(drinkId) {
+      playSound('tap');
+      const drink = MENU_CATALOG[drinkId];
+      if (!drink) return;
+
+      STATE.modalDrink = drink;
+      STATE.modalOptions = {
+        temp: drink.defaultTemp,
+        size: 'Regular',
+        sizeDelta: 0,
+        ice: '보통',
+        sweet: '50%',
+        extras: {
+          shot: false,
+          syrup: false,
+          whip: false
+        }
+      };
+
+      // Populate Modal Content
+      document.getElementById('modalDrinkIcon').textContent = drink.icon;
+      document.getElementById('modalDrinkName').textContent = drink.name;
+      document.getElementById('modalDrinkDesc').textContent = drink.desc;
+
+      // Reset options visual
+      updateModalOptionPills();
+      updateModalPriceDisplay();
+
+      // Open Modal Drawer
+      document.getElementById('optionModalOverlay').classList.add('open');
+    }
+
+    function closeDrinkModal() {
+      document.getElementById('optionModalOverlay').classList.remove('open');
+    }
+
+    function closeDrinkModalOnOutside(e) {
+      if (e.target.id === 'optionModalOverlay') {
+        closeDrinkModal();
+      }
+    }
+
+    function selectTempOption(temp) {
+      playSound('tap');
+      STATE.modalOptions.temp = temp;
+      updateModalOptionPills();
+    }
+
+    function selectSizeOption(size, delta) {
+      playSound('tap');
+      STATE.modalOptions.size = size;
+      STATE.modalOptions.sizeDelta = delta;
+      updateModalOptionPills();
+      updateModalPriceDisplay();
+    }
+
+    function selectIceOption(iceLevel) {
+      playSound('tap');
+      STATE.modalOptions.ice = iceLevel;
+      updateModalOptionPills();
+    }
+
+    function selectSweetOption(sweet) {
+      playSound('tap');
+      STATE.modalOptions.sweet = sweet;
+      updateModalOptionPills();
+    }
+
+    function toggleExtraOption(type, price) {
+      playSound('tap');
+      STATE.modalOptions.extras[type] = !STATE.modalOptions.extras[type];
+      const el = document.getElementById(type === 'shot' ? 'chkExtraShot' : type === 'syrup' ? 'chkExtraSyrup' : 'chkExtraWhip');
+      if (el) el.classList.toggle('checked', STATE.modalOptions.extras[type]);
+      updateModalPriceDisplay();
+    }
+
+    function updateModalOptionPills() {
+      // Temp
+      document.getElementById('optTempIce').classList.toggle('active', STATE.modalOptions.temp === 'ICE');
+      document.getElementById('optTempHot').classList.toggle('active', STATE.modalOptions.temp === 'HOT');
+
+      // Extras checked state
+      document.getElementById('chkExtraShot').classList.toggle('checked', STATE.modalOptions.extras.shot);
+      document.getElementById('chkExtraSyrup').classList.toggle('checked', STATE.modalOptions.extras.syrup);
+      document.getElementById('chkExtraWhip').classList.toggle('checked', STATE.modalOptions.extras.whip);
+    }
+
+    function calculateModalDrinkPrice() {
+      if (!STATE.modalDrink) return 0;
+      let total = STATE.modalDrink.price + STATE.modalOptions.sizeDelta;
+      if (STATE.modalOptions.extras.shot) total += 500;
+      if (STATE.modalOptions.extras.syrup) total += 500;
+      if (STATE.modalOptions.extras.whip) total += 500;
+      return total;
+    }
+
+    function updateModalPriceDisplay() {
+      const price = calculateModalDrinkPrice();
+      document.getElementById('modalDrinkPriceDisplay').textContent = `₩${price.toLocaleString()}`;
+    }
+
+    function addModalDrinkToCart(goToCheckoutImmediately = false) {
+      playSound('chime');
+      const item = {
+        cartId: 'item_' + Date.now(),
+        type: 'quick',
+        drinkId: STATE.modalDrink.id,
+        name: `${STATE.modalOptions.temp === 'ICE' ? '아이스 ' : '따뜻한 '}${STATE.modalDrink.name}`,
+        icon: STATE.modalDrink.icon,
+        optionsDesc: `${STATE.modalOptions.size} · 얼음 ${STATE.modalOptions.ice} · 당도 ${STATE.modalOptions.sweet}${getExtrasDesc()}`,
+        unitPrice: calculateModalDrinkPrice(),
+        quantity: 1
+      };
+
+      STATE.cart.push(item);
+      updateCartBadge();
+      closeDrinkModal();
+      showToast(`${item.name}이(가) 장바구니에 담겼습니다! 🛒`);
+
+      if (goToCheckoutImmediately) {
+        navTo('cart');
+      }
+    }
+
+    function getExtrasDesc() {
+      const list = [];
+      if (STATE.modalOptions.extras.shot) list.push('샷추가');
+      if (STATE.modalOptions.extras.syrup) list.push('시럽추가');
+      if (STATE.modalOptions.extras.whip) list.push('휘핑');
+      return list.length ? ` · ${list.join('/')}` : '';
+    }
+
+    /* ==========================================================================
+       7. MAKE YOUR DRINK (ZERO-G LAB) LOGIC & DRAG & DROP
+       ========================================================================== */
+    function renderMakeView() {
+      renderIngredientsShelf();
+      updateCupLiquidVisual();
+    }
+
+    function renderIngredientsShelf() {
+      const shelf = document.getElementById('ingredientsShelf');
+      shelf.innerHTML = '';
+
+      Object.values(INGREDIENTS_CATALOG).forEach((ing, idx) => {
+        const isUnlocked = STATE.unlockedIngredients.includes(ing.id);
+        const orb = document.createElement('div');
+        orb.className = `ingredient-orb ${isUnlocked ? '' : 'locked'}`;
+        orb.setAttribute('draggable', isUnlocked ? 'true' : 'false');
+        orb.style.animationDelay = `${(idx % 5) * 0.3}s`;
+
+        orb.innerHTML = `
+          ${!isUnlocked ? `<span class="lock-badge">🔒 ${ing.unlockCost}P</span>` : ''}
+          <div class="orb-icon">${ing.icon}</div>
+          <div class="orb-name">${ing.name}</div>
+        `;
+
+        if (isUnlocked) {
+          // One-click / tap to add
+          orb.onclick = () => addIngredientToCup(ing.id, true);
+
+          // Drag Events
+          orb.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', ing.id);
+            highlightCupDropZone(true);
+          });
+          orb.addEventListener('dragend', () => {
+            highlightCupDropZone(false);
+          });
+
+          // Touch Drag Support
+          orb.addEventListener('touchstart', (e) => handleTouchDragStart(e, ing.id), { passive: true });
+        } else {
+          // Locked: click to offer unlock
+          orb.onclick = () => offerUnlockIngredient(ing);
+        }
+
+        shelf.appendChild(orb);
+      });
+    }
+
+    // Touch Drag Handler
+    let touchDraggingId = null;
+    let touchGhostEl = null;
+
+    function handleTouchDragStart(e, ingId) {
+      touchDraggingId = ingId;
+      highlightCupDropZone(true);
+
+      const touch = e.touches[0];
+      touchGhostEl = document.createElement('div');
+      touchGhostEl.textContent = INGREDIENTS_CATALOG[ingId].icon;
+      touchGhostEl.style.position = 'fixed';
+      touchGhostEl.style.fontSize = '32px';
+      touchGhostEl.style.pointerEvents = 'none';
+      touchGhostEl.style.zIndex = '9999';
+      touchGhostEl.style.left = `${touch.clientX - 16}px`;
+      touchGhostEl.style.top = `${touch.clientY - 16}px`;
+      document.body.appendChild(touchGhostEl);
+
+      const onTouchMove = (ev) => {
+        const t = ev.touches[0];
+        if (touchGhostEl) {
+          touchGhostEl.style.left = `${t.clientX - 16}px`;
+          touchGhostEl.style.top = `${t.clientY - 16}px`;
+        }
+      };
+
+      const onTouchEnd = (ev) => {
+        window.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('touchend', onTouchEnd);
+        if (touchGhostEl) {
+          touchGhostEl.remove();
+          touchGhostEl = null;
+        }
+        highlightCupDropZone(false);
+
+        // Check if dropped near cup
+        const cupRect = document.getElementById('floatingCupWrapper').getBoundingClientRect();
+        const lastTouch = ev.changedTouches[0];
+        if (
+          lastTouch.clientX >= cupRect.left - 20 &&
+          lastTouch.clientX <= cupRect.right + 20 &&
+          lastTouch.clientY >= cupRect.top - 20 &&
+          lastTouch.clientY <= cupRect.bottom + 20
+        ) {
+          addIngredientToCup(touchDraggingId, true);
+        }
+        touchDraggingId = null;
+      };
+
+      window.addEventListener('touchmove', onTouchMove, { passive: true });
+      window.addEventListener('touchend', onTouchEnd);
+    }
+
+    // Setup Cup Drop Zone for Desktop Drag & Drop
+    const arenaEl = document.getElementById('zeroGArena');
+    arenaEl.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      highlightCupDropZone(true);
+    });
+    arenaEl.addEventListener('dragleave', () => {
+      highlightCupDropZone(false);
+    });
+    arenaEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      highlightCupDropZone(false);
+      const ingId = e.dataTransfer.getData('text/plain');
+      if (ingId && INGREDIENTS_CATALOG[ingId]) {
+        addIngredientToCup(ingId, true);
+      }
+    });
+
+    function highlightCupDropZone(active) {
+      const ring = document.getElementById('cupMagnetRing');
+      if (ring) {
+        ring.classList.toggle('drag-over', active);
+      }
+    }
+
+    function addIngredientToCup(ingId, triggerFeedback = true) {
+      if (STATE.craftedIngredients.length >= 6) {
+        showToast('컵이 가득 찼어요! 이제 음료를 완성해보세요 🪐');
+        return;
+      }
+
+      STATE.craftedIngredients.push(ingId);
+      if (triggerFeedback) {
+        playSound('pop');
+        animateCupBob();
+        createSplashParticles();
+      }
+
+      updateCupLiquidVisual();
+      renderAddedTray();
+
+      // Enable Finish button if at least 2 ingredients
+      document.getElementById('btnFinishCraft').disabled = STATE.craftedIngredients.length < 2;
+    }
+
+    function removeIngredientFromCup(index) {
+      playSound('tap');
+      STATE.craftedIngredients.splice(index, 1);
+      updateCupLiquidVisual();
+      renderAddedTray();
+      document.getElementById('btnFinishCraft').disabled = STATE.craftedIngredients.length < 2;
+    }
+
+    function resetCupIngredients() {
+      playSound('tap');
+      STATE.craftedIngredients = [];
+      updateCupLiquidVisual();
+      renderAddedTray();
+      document.getElementById('btnFinishCraft').disabled = true;
+    }
+
+    function updateCupLiquidVisual() {
+      const container = document.getElementById('cupLiquidContainer');
+      const particlesWrap = document.getElementById('cupParticlesWrap');
+      container.innerHTML = '';
+      particlesWrap.innerHTML = '';
+
+      const count = STATE.craftedIngredients.length;
+      if (count === 0) {
+        container.style.height = '0%';
+        return;
+      }
+
+      // Height increases: 20% to 85%
+      const targetHeight = Math.min(88, count * 15 + 15);
+      container.style.height = `${targetHeight}%`;
+
+      // Render Layered liquids with soft gradients
+      STATE.craftedIngredients.forEach((ingId) => {
+        const ing = INGREDIENTS_CATALOG[ingId];
+        const layer = document.createElement('div');
+        layer.className = 'liquid-layer';
+        layer.style.height = `${100 / count}%`;
+        layer.style.backgroundColor = ing.color;
+        layer.style.opacity = '0.88';
+        container.appendChild(layer);
+
+        // Add floating bubble/icon inside cup
+        const floatItem = document.createElement('div');
+        floatItem.className = 'cup-floating-item';
+        floatItem.textContent = ing.icon;
+        floatItem.style.left = `${Math.random() * 55 + 20}px`;
+        floatItem.style.bottom = `${Math.random() * 60 + 20}px`;
+        floatItem.style.animationDelay = `${Math.random() * 2}s`;
+        particlesWrap.appendChild(floatItem);
+      });
+    }
+
+    function animateCupBob() {
+      const cup = document.getElementById('floatingCupWrapper');
+      cup.style.transform = 'translateY(15px) scale(1.05)';
+      setTimeout(() => {
+        cup.style.transform = '';
+      }, 250);
+    }
+
+    function createSplashParticles() {
+      const arena = document.getElementById('zeroGArena');
+      for (let i = 0; i < 5; i++) {
+        const star = document.createElement('div');
+        star.textContent = ['✨', '🫧', '💫', '💧'][Math.floor(Math.random() * 4)];
+        star.style.position = 'absolute';
+        star.style.left = '50%';
+        star.style.top = '48%';
+        star.style.fontSize = '18px';
+        star.style.pointerEvents = 'none';
+        star.style.transform = `translate(${(Math.random() - 0.5) * 80}px, ${(Math.random() - 0.5) * 80}px)`;
+        star.style.transition = 'all 0.6s ease';
+        star.style.opacity = '1';
+        arena.appendChild(star);
+
+        setTimeout(() => {
+          star.style.opacity = '0';
+          star.style.transform += ' translateY(-30px) scale(1.4)';
+        }, 30);
+        setTimeout(() => star.remove(), 700);
+      }
+    }
+
+    function renderAddedTray() {
+      const wrap = document.getElementById('addedPillsWrap');
+      document.getElementById('addedCountText').textContent = STATE.craftedIngredients.length;
+      wrap.innerHTML = '';
+
+      if (STATE.craftedIngredients.length === 0) {
+        wrap.innerHTML = `<span class="empty-tray-tip">컵 안으로 재료를 넣어 나만의 레시피를 만들어보세요!</span>`;
+        return;
+      }
+
+      STATE.craftedIngredients.forEach((ingId, idx) => {
+        const ing = INGREDIENTS_CATALOG[ingId];
+        const pill = document.createElement('div');
+        pill.className = 'added-pill';
+        pill.innerHTML = `
+          <span>${ing.icon}</span>
+          <span>${ing.name}</span>
+          <span class="btn-remove-pill" onclick="removeIngredientFromCup(${idx})" title="재료 빼기">✕</span>
+        `;
+        wrap.appendChild(pill);
+      });
+    }
+
+    /* ==========================================================================
+       8. RECIPE RECOGNITION & CRAFT COMPLETION
+       ========================================================================== */
+    function finishCraftingDrink() {
+      playSound('chime');
+      addPoints(10, '음료 제작 완료');
+
+      // Check recipe match
+      const matched = checkRecipeMatch(STATE.craftedIngredients);
+      let drinkName = '';
+      let drinkIcon = '🍹';
+      let isNewDiscovery = false;
+
+      if (matched) {
+        drinkName = matched.name;
+        drinkIcon = matched.icon;
+        if (!STATE.discoveredRecipes.includes(matched.id)) {
+          STATE.discoveredRecipes.push(matched.id);
+          isNewDiscovery = true;
+          addPoints(30, '새로운 레시피 발견');
+        }
+      } else {
+        // Derive custom cute drink name from ingredients
+        const names = STATE.craftedIngredients.map(id => INGREDIENTS_CATALOG[id].name);
+        drinkName = `가니의 ${names.slice(0, 2).join(' ')} 드링크`;
+        drinkIcon = INGREDIENTS_CATALOG[STATE.craftedIngredients[0]].icon;
+      }
+
+      // Calculate crafted drink price
+      let calculatedPrice = 3500;
+      STATE.craftedIngredients.forEach(id => {
+        calculatedPrice += (INGREDIENTS_CATALOG[id].price * 0.5); // 500w avg
+      });
+      calculatedPrice = Math.round(calculatedPrice / 100) * 100;
+
+      // Populate Result Screen
+      document.getElementById('resultDrinkIcon').textContent = drinkIcon;
+      document.getElementById('resultDrinkNameInput').value = drinkName;
+      document.getElementById('resultIngredientsText').textContent = STATE.craftedIngredients.map(id => INGREDIENTS_CATALOG[id].name).join(' · ');
+      document.getElementById('resultPriceTag').textContent = `₩${calculatedPrice.toLocaleString()}`;
+
+      // Save to temporary crafted draft
+      STATE.currentCraftedDrink = {
+        name: drinkName,
+        icon: drinkIcon,
+        ingredients: [...STATE.craftedIngredients],
+        price: calculatedPrice
+      };
+
+      if (isNewDiscovery) {
+        showNewRecipePopup(drinkName);
+      } else {
+        navTo('craftedResult');
+      }
+    }
+
+    function checkRecipeMatch(ingredients) {
+      for (const recipe of RECIPE_RULES) {
+        const hasAll = recipe.required.every(req => ingredients.includes(req));
+        if (hasAll) {
+          return recipe;
+        }
+      }
+      return null;
+    }
+
+    function showNewRecipePopup(name) {
+      document.getElementById('popupRecipeName').textContent = name;
+      document.getElementById('newRecipePopupOverlay').classList.add('open');
+      createCelebrationParticles();
+    }
+
+    function closeNewRecipePopup() {
+      document.getElementById('newRecipePopupOverlay').classList.remove('open');
+      navTo('craftedResult');
+    }
+
+    function addCraftedDrinkToCart(goToCheckoutImmediately = false) {
+      playSound('chime');
+      const customName = document.getElementById('resultDrinkNameInput').value || STATE.currentCraftedDrink.name;
+
+      const item = {
+        cartId: 'item_' + Date.now(),
+        type: 'handmade',
+        name: customName,
+        icon: STATE.currentCraftedDrink.icon,
+        optionsDesc: `ICE · REGULAR · ${STATE.currentCraftedDrink.ingredients.map(id => INGREDIENTS_CATALOG[id].name).join(', ')}`,
+        unitPrice: STATE.currentCraftedDrink.price,
+        quantity: 1
+      };
+
+      STATE.cart.push(item);
+      updateCartBadge();
+      showToast(`${customName}이(가) 장바구니에 담겼습니다! 🛒`);
+
+      if (goToCheckoutImmediately) {
+        navTo('cart');
+      } else {
+        navTo('home');
+      }
+    }
+
+    /* ==========================================================================
+       9. CART MANAGEMENT
+       ========================================================================== */
+    function updateCartBadge() {
+      const badge = document.getElementById('navCartBadge');
+      const totalCount = STATE.cart.reduce((sum, item) => sum + item.quantity, 0);
+      if (totalCount > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = totalCount;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function renderCartView() {
+      const listEl = document.getElementById('cartItemsList');
+      const summaryBox = document.getElementById('cartSummaryBox');
+      const emptyState = document.getElementById('emptyCartState');
+      const checkoutBtn = document.getElementById('btnGoCheckout');
+
+      listEl.innerHTML = '';
+
+      if (STATE.cart.length === 0) {
+        summaryBox.style.display = 'none';
+        checkoutBtn.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      summaryBox.style.display = 'block';
+      checkoutBtn.style.display = 'flex';
+      emptyState.style.display = 'none';
+
+      let subtotal = 0;
+
+      STATE.cart.forEach((item, idx) => {
+        const itemTotal = item.unitPrice * item.quantity;
+        subtotal += itemTotal;
+
+        const card = document.createElement('div');
+        card.className = 'cart-item-card';
+        card.innerHTML = `
+          <div class="cart-item-thumb">${item.icon}</div>
+          <div class="cart-item-info">
+            <span class="cart-item-type-badge ${item.type === 'quick' ? 'type-quick' : 'type-handmade'}">
+              ${item.type === 'quick' ? 'QUICK ORDER' : 'HANDMADE CRAFT'}
+            </span>
+            <h4>${item.name}</h4>
+            <p>${item.optionsDesc}</p>
+            <div class="cart-item-price">₩${itemTotal.toLocaleString()}</div>
+          </div>
+          <div class="cart-qty-ctrl">
+            <button class="qty-btn" onclick="changeCartItemQty(${idx}, -1)">−</button>
+            <span class="qty-num">${item.quantity}</span>
+            <button class="qty-btn" onclick="changeCartItemQty(${idx}, 1)">+</button>
+          </div>
+          <button class="btn-delete-cart-item" onclick="deleteCartItem(${idx})" title="삭제">✕</button>
+        `;
+        listEl.appendChild(card);
+      });
+
+      // Discount (e.g. 500w for zero-g promo)
+      const discount = subtotal >= 8000 ? 1000 : 0;
+      const finalTotal = Math.max(0, subtotal - discount);
+
+      document.getElementById('cartSubtotalText').textContent = `₩${subtotal.toLocaleString()}`;
+      document.getElementById('cartDiscountText').textContent = discount > 0 ? `-₩${discount.toLocaleString()}` : '₩0';
+      document.getElementById('cartTotalText').textContent = `₩${finalTotal.toLocaleString()}`;
+    }
+
+    function changeCartItemQty(index, delta) {
+      playSound('tap');
+      STATE.cart[index].quantity += delta;
+      if (STATE.cart[index].quantity <= 0) {
+        STATE.cart.splice(index, 1);
+      }
+      updateCartBadge();
+      renderCartView();
+    }
+
+    function deleteCartItem(index) {
+      playSound('tap');
+      STATE.cart.splice(index, 1);
+      updateCartBadge();
+      renderCartView();
+    }
+
+    function clearCart() {
+      if (STATE.cart.length === 0) return;
+      playSound('tap');
+      STATE.cart = [];
+      updateCartBadge();
+      renderCartView();
+      showToast('장바구니가 비워졌습니다.');
+    }
+
+    function calculateCartTotal() {
+      const subtotal = STATE.cart.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
+      const discount = subtotal >= 8000 ? 1000 : 0;
+      return Math.max(0, subtotal - discount);
+    }
+
+    /* ==========================================================================
+       10. ORDER CHECKOUT & PAYMENT
+       ========================================================================== */
+    function startCheckoutProcess() {
+      if (STATE.cart.length === 0) return;
+      playSound('tap');
+
+      // Populate Payment Recap
+      const recapEl = document.getElementById('paymentOrderItemsRecap');
+      recapEl.innerHTML = '';
+      STATE.cart.forEach(item => {
+        recapEl.innerHTML += `<div>• ${item.name} × ${item.quantity} (₩${(item.unitPrice * item.quantity).toLocaleString()})</div>`;
+      });
+
+      const total = calculateCartTotal();
+      document.getElementById('btnPayAmountText').textContent = `₩${total.toLocaleString()} 결제하기`;
+
+      navTo('payment');
+    }
+
+    function selectOrderMethod(method) {
+      playSound('tap');
+      STATE.orderType = method;
+      document.getElementById('methodPickup').classList.toggle('active', method === 'pickup');
+      document.getElementById('methodTakeout').classList.toggle('active', method === 'takeout');
+    }
+
+    function selectPayOption(el, optionKey) {
+      playSound('tap');
+      document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function executeTestPayment() {
+      playSound('chime');
+      const btn = document.getElementById('btnExecutePayment');
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳ 안전한 무중력 결제 처리 중...</span>`;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = `<span id="btnPayAmountText">결제하기</span>`;
+
+        // Generate Order
+        STATE.orderNumber = Math.floor(Math.random() * 800) + 1000;
+        document.getElementById('orderBadgeNum').textContent = `ORDER #${STATE.orderNumber}`;
+
+        // Save to order history
+        STATE.orderHistory.unshift({
+          id: `#${STATE.orderNumber}`,
+          date: '2026-10-06',
+          name: `${STATE.cart[0].name}${STATE.cart.length > 1 ? ` 외 ${STATE.cart.length - 1}건` : ''}`,
+          amount: calculateCartTotal(),
+          status: '주문 접수'
+        });
+
+        // Award points for ordering
+        addPoints(50, '첫 주문 및 결제 완료');
+
+        // Clear cart
+        STATE.cart = [];
+        updateCartBadge();
+
+        // Start Order Status Tracking
+        initOrderStatusFlow();
+
+        navTo('orderComplete');
+        createCelebrationParticles();
+      }, 1200);
+    }
+
+    /* ==========================================================================
+       11. REALTIME ORDER STATUS FLOW SIMULATION
+       ========================================================================== */
+    function initOrderStatusFlow() {
+      STATE.orderStatusStep = 1;
+      updateStatusTimelineUI();
+
+      let minutes = 10;
+      let seconds = 0;
+      const timerEl = document.getElementById('orderCountdownText');
+
+      if (STATE.orderTimerInterval) clearInterval(STATE.orderTimerInterval);
+
+      STATE.orderTimerInterval = setInterval(() => {
+        if (seconds === 0) {
+          if (minutes === 0) {
+            clearInterval(STATE.orderTimerInterval);
+            timerEl.textContent = '픽업 가능!';
+            return;
+          }
+          minutes--;
+          seconds = 59;
+        } else {
+          seconds--;
+        }
+        timerEl.textContent = `${minutes}분 ${seconds < 10 ? '0' + seconds : seconds}초`;
+      }, 1000);
+    }
+
+    function advanceOrderStatusSimulation() {
+      playSound('pop');
+      if (STATE.orderStatusStep < 4) {
+        STATE.orderStatusStep++;
+      } else {
+        STATE.orderStatusStep = 1; // cycle
+      }
+      updateStatusTimelineUI();
+    }
+
+    function updateStatusTimelineUI() {
+      const step = STATE.orderStatusStep;
+      const fillBar = document.getElementById('timelineFillBar');
+      fillBar.style.height = `${(step - 1) * 33 + 12}%`;
+
+      const steps = [
+        document.getElementById('stepItem1'),
+        document.getElementById('stepItem2'),
+        document.getElementById('stepItem3'),
+        document.getElementById('stepItem4')
+      ];
+
+      steps.forEach((el, idx) => {
+        el.classList.remove('active', 'completed');
+        const marker = el.querySelector('.step-marker');
+        if (idx + 1 < step) {
+          el.classList.add('completed');
+          marker.textContent = '✓';
+        } else if (idx + 1 === step) {
+          el.classList.add('active');
+          marker.textContent = '🟢';
+        } else {
+          marker.textContent = '⚪';
+        }
+      });
+
+      if (step === 4) {
+        playSound('chime');
+        createCelebrationParticles();
+        showToast('음료 제조가 완료되어 픽업 가능합니다! 픽업대로 와주세요 ☕');
+      }
+    }
+
+    function createCelebrationParticles() {
+      const app = document.getElementById('app');
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'zero-g-particle';
+        p.textContent = ['✨', '⭐', '🪐', '☕', '🍓', '🫧'][Math.floor(Math.random() * 6)];
+        p.style.left = `${Math.random() * 85 + 5}%`;
+        p.style.bottom = `${Math.random() * 40 + 10}px`;
+        p.style.fontSize = `${Math.random() * 14 + 16}px`;
+        p.style.animationDelay = `${Math.random() * 1.5}s`;
+        app.appendChild(p);
+
+        setTimeout(() => p.remove(), 4200);
+      }
+    }
+
+    /* ==========================================================================
+       12. POINTS & RECIPE BOOK SYSTEM & MY PAGE
+       ========================================================================== */
+    function addPoints(amount, reason) {
+      STATE.points += amount;
+      updatePointsDisplay();
+      showToast(`⭐ +${amount} POINT 적립! (${reason})`);
+    }
+
+    function updatePointsDisplay() {
+      document.getElementById('userPointsText').textContent = `${STATE.points}P`;
+      const myPoints = document.getElementById('myPagePointsText');
+      if (myPoints) myPoints.textContent = `${STATE.points} POINT`;
+    }
+
+    function renderMyPage() {
+      updatePointsDisplay();
+
+      // Render Recipe Book (도감)
+      const bookGrid = document.getElementById('recipeBookGrid');
+      bookGrid.innerHTML = '';
+
+      RECIPE_RULES.forEach(recipe => {
+        const isDiscovered = STATE.discoveredRecipes.includes(recipe.id);
+        const card = document.createElement('div');
+        card.className = `recipe-card ${isDiscovered ? 'discovered' : 'locked-recipe'}`;
+
+        card.innerHTML = `
+          <div class="recipe-icon">${isDiscovered ? recipe.icon : '❓'}</div>
+          <div class="recipe-name">${isDiscovered ? recipe.name : '비밀 레시피'}</div>
+          <div class="recipe-ingredients-hint">${isDiscovered ? recipe.desc : '재료를 조합해 발견해보세요!'}</div>
+        `;
+        bookGrid.appendChild(card);
+      });
+
+      // Render Shop Unlock Grid
+      const shopGrid = document.getElementById('shopIngredientsGrid');
+      shopGrid.innerHTML = '';
+
+      const lockableKeys = ['blueberry', 'lavender', 'cheesefoam', 'coconut'];
+      lockableKeys.forEach(key => {
+        const ing = INGREDIENTS_CATALOG[key];
+        const isUnlocked = STATE.unlockedIngredients.includes(key);
+
+        const card = document.createElement('div');
+        card.className = 'shop-item-card';
+        card.innerHTML = `
+          <div class="shop-item-icon">${ing.icon}</div>
+          <div class="shop-item-name">${ing.name}</div>
+          <div class="shop-item-cost">${isUnlocked ? '보유 중' : `필요: ⭐ ${ing.unlockCost}P`}</div>
+          <button class="btn-unlock-ingredient ${isUnlocked ? 'unlocked' : ''}" onclick="unlockIngredientFromShop('${key}')">
+            ${isUnlocked ? '해금 완료 ✓' : '재료 잠금 해제'}
+          </button>
+        `;
+        shopGrid.appendChild(card);
+      });
+
+      // Render Order History
+      const histEl = document.getElementById('orderHistoryList');
+      histEl.innerHTML = '';
+      STATE.orderHistory.forEach(ord => {
+        histEl.innerHTML += `
+          <div style="background: var(--bg-cream); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-weight: 800; color: var(--color-mocha);">${ord.name}</div>
+              <div style="font-size: 11px; color: var(--text-muted);">${ord.id} · ${ord.date}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 800; color: var(--color-strawberry);">₩${ord.amount.toLocaleString()}</div>
+              <div style="font-size: 10px; color: var(--color-matcha); font-weight: 700;">${ord.status}</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function unlockIngredientFromShop(ingId) {
+      if (STATE.unlockedIngredients.includes(ingId)) return;
+      const ing = INGREDIENTS_CATALOG[ingId];
+
+      if (STATE.points < ing.unlockCost) {
+        showToast(`포인트가 부족합니다! (현재: ${STATE.points}P / 필요: ${ing.unlockCost}P)`);
+        return;
+      }
+
+      playSound('chime');
+      STATE.points -= ing.unlockCost;
+      STATE.unlockedIngredients.push(ingId);
+      updatePointsDisplay();
+      renderMyPage();
+      showToast(`🎉 ${ing.name}이(가) 해금되었습니다! 음료 만들기에서 사용해보세요.`);
+    }
+
+    function offerUnlockIngredient(ing) {
+      if (confirm(`'${ing.name}' 재료를 ${ing.unlockCost} 포인트로 해금하시겠습니까? (현재 보유: ${STATE.points}P)`)) {
+        unlockIngredientFromShop(ing.id);
+        renderIngredientsShelf();
+      }
+    }
+
+    /* ==========================================================================
+       13. TOAST NOTIFICATION UTILITY
+       ========================================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2500);
+    }
+
+    /* ==========================================================================
+       14. SOUND TOGGLE BUTTON
+       ========================================================================== */
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      STATE.soundEnabled = !STATE.soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = STATE.soundEnabled ? '🔔' : '🔕';
+      showToast(STATE.soundEnabled ? '효과음이 켜졌습니다.' : '효과음이 꺼졌습니다.');
+    });
+
+    /* ==========================================================================
+       15. APP INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientCanvas();
+      updatePointsDisplay();
+      renderMenuCatalog('coffee');
+      renderMakeView();
+
+      // Easter Egg: Mascot click
+      document.getElementById('heroMascotAvatar').addEventListener('click', () => {
+        playSound('pop');
+        showToast('바리스타 가니: "오늘도 가볍고 부드러운 하루 보내세요! 🪐"');
+      });
+    });
+  </script>
+</body>
+
+</html>

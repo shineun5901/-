@@ -1,0 +1,3640 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>가니의 드림 타운 (Gani's Dream Town) | 대형 미니게임 & 캐릭터 육성 월드</title>
+  <meta name="description"
+    content="오리지널 캐릭터 가니와 함께하는 2000년대 감성 대형 미니게임 & 육성 시뮬레이션! 카페, 베이킹, 메이크업, 코디, 청소, 장보기 6종 미니게임과 상점, 옷장, 방꾸미기">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700;800&family=Gaegu:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & 2000s RETRO-MODERN CUTE THEME
+       ========================================================================== */
+    :root {
+      /* Palette */
+      --color-cream-bg: #FFFBF3;
+      --color-primary-pink: #FF7096;
+      --color-primary-pink-hover: #FF527F;
+      --color-pink-soft: #FFE6EE;
+      --color-lavender: #A58CF5;
+      --color-lavender-soft: #F0EBFF;
+      --color-mint: #4ECEB3;
+      --color-mint-soft: #E6FBF6;
+      --color-lemon: #FFC038;
+      --color-lemon-soft: #FFF5D6;
+      --color-sky: #4CA9FF;
+      --color-sky-soft: #E5F3FF;
+      --color-peach: #FF8F6B;
+      --color-brown: #54392B;
+      --color-brown-light: #80614E;
+      --color-card-bg: rgba(255, 255, 255, 0.92);
+
+      /* Typography */
+      --font-display: 'Fredoka', 'Gaegu', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shadows & Borders */
+      --border-chunky: 3px solid var(--color-brown);
+      --border-soft: 2px solid rgba(84, 57, 43, 0.15);
+      --shadow-chunky: 0 6px 0 var(--color-brown);
+      --shadow-chunky-pressed: 0 2px 0 var(--color-brown);
+      --shadow-chunky-pink: 0 6px 0 #D93B66;
+      --shadow-chunky-yellow: 0 6px 0 #C98A00;
+      --shadow-chunky-mint: 0 6px 0 #289980;
+      --shadow-chunky-purple: 0 6px 0 #7657D1;
+      --shadow-float: 0 12px 28px rgba(84, 57, 43, 0.12);
+
+      /* Radii */
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--color-cream-bg);
+      background-image:
+        radial-gradient(#FFCCD7 1.5px, transparent 1.5px),
+        radial-gradient(#D5C7FF 1.5px, #FFFBF3 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--color-brown);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Floating Stars Canvas */
+    #ambientBgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* App Frame Container (Mobile-first responsive desktop cabinet) */
+    .game-cabinet {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      min-height: 100vh;
+      background: var(--color-cream-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(84, 57, 43, 0.18);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .game-cabinet {
+        height: 94vh;
+        max-height: 960px;
+        border-radius: 40px;
+        border: 4px solid var(--color-brown);
+        box-shadow: 0 20px 0 var(--color-brown), 0 30px 60px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    /* ==========================================================================
+       2. TOP STATUS BAR (LEVEL, COINS, STAGE, AUDIO)
+       ========================================================================== */
+    .top-status-bar {
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 50;
+      position: relative;
+    }
+
+    .level-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .level-icon-circle {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #FFC038, #FF8F6B);
+      border: 2px solid var(--color-brown);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 1px 1px 0 var(--color-brown);
+      box-shadow: 0 3px 0 var(--color-brown);
+    }
+
+    .level-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .level-name {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    .exp-bar-frame {
+      width: 80px;
+      height: 8px;
+      background: #EADFD5;
+      border: 1.5px solid var(--color-brown);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .exp-bar-fill {
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, #4ECEB3, #4CA9FF);
+      transition: width 0.4s ease;
+    }
+
+    .coins-pill {
+      background: var(--color-lemon-soft);
+      border: 2px solid var(--color-brown);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-brown);
+      box-shadow: 0 3px 0 var(--color-brown);
+    }
+
+    .top-actions-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-circle-action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--color-brown);
+      transition: all 0.15s ease;
+    }
+
+    .btn-circle-action:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--color-brown);
+    }
+
+    /* ==========================================================================
+       3. VIEW CONTAINER & TAB SCREENS
+       ========================================================================== */
+    .view-scroll-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      position: relative;
+      padding-bottom: 96px;
+      /* space for big bottom nav */
+    }
+
+    .view-scroll-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .view-scroll-container::-webkit-scrollbar-thumb {
+      background: rgba(84, 57, 43, 0.2);
+      border-radius: 6px;
+    }
+
+    .screen-view {
+      display: none;
+      padding: 16px;
+      animation: viewSlideIn 0.3s ease forwards;
+    }
+
+    .screen-view.active {
+      display: block;
+    }
+
+    @keyframes viewSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       4. MAIN DASHBOARD VIEW (HOME)
+       ========================================================================== */
+    /* Current Stage Banner */
+    .stage-banner-card {
+      background: linear-gradient(135deg, #FFE6EE 0%, #FFF5D6 50%, #E6FBF6 100%);
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-chunky);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .stage-badge-tag {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--color-primary-pink);
+      border: 1.5px solid var(--color-brown);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 0 var(--color-brown);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    .stage-icon-float {
+      font-size: 38px;
+      animation: bounceSlow 2.5s infinite;
+    }
+
+    /* Hero Avatar Stage (Live Character Preview) */
+    .character-stage-card {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: 32px;
+      padding: 20px 16px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-chunky);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      background-image: radial-gradient(circle at 50% 40%, rgba(255, 230, 238, 0.6) 0%, transparent 65%);
+    }
+
+    .stage-decor-stars {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 20px;
+      animation: floatSpin 6s infinite linear;
+    }
+
+    .stage-decor-pet {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      cursor: pointer;
+      text-align: center;
+      animation: bounceSlow 3s infinite;
+    }
+
+    .stage-decor-pet .pet-bubble {
+      background: #FFFFFF;
+      border: 1.5px solid var(--color-brown);
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      box-shadow: 0 2px 0 var(--color-brown);
+      white-space: nowrap;
+    }
+
+    .character-avatar-wrap {
+      width: 170px;
+      height: 190px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    /* Live Interactive SVG Avatar for GANI */
+    .character-avatar-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(84, 57, 43, 0.15));
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .character-avatar-wrap:hover .character-avatar-svg {
+      transform: scale(1.05);
+    }
+
+    .character-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .character-name-tag {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    .character-mood-badge {
+      font-size: 11px;
+      background: var(--color-pink-soft);
+      border: 1.5px solid var(--color-brown);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      color: var(--color-primary-pink);
+    }
+
+    /* 6 Character Stats Grid */
+    .stats-card-box {
+      width: 100%;
+      background: var(--color-cream-bg);
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .stats-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    .stats-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .stat-pill {
+      background: #FFFFFF;
+      border: 1.5px solid var(--color-brown);
+      border-radius: 12px;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    .stat-pill span.val {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--color-primary-pink);
+    }
+
+    /* Daily Missions Card */
+    .section-card {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-chunky);
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-brown);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mission-item-row {
+      background: var(--color-cream-bg);
+      border: 1.5px solid var(--color-brown);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    .mission-info h5 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-brown);
+      margin-bottom: 2px;
+    }
+
+    .mission-info p {
+      font-size: 11px;
+      color: var(--color-brown-light);
+    }
+
+    .btn-claim-mission {
+      background: #FFC038;
+      border: 1.5px solid var(--color-brown);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-brown);
+      box-shadow: 0 2px 0 var(--color-brown);
+      cursor: pointer;
+    }
+
+    .btn-claim-mission.completed {
+      background: #E5E0D8;
+      color: #8C827A;
+      cursor: default;
+    }
+
+    /* Big Call to Action: Mini-games Showcase */
+    .btn-big-play {
+      width: 100%;
+      background: linear-gradient(135deg, #FF7096 0%, #FF527F 100%);
+      border: var(--border-chunky);
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 1px 2px 0 var(--color-brown);
+      box-shadow: var(--shadow-chunky-pink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      margin-bottom: 16px;
+    }
+
+    .btn-big-play:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #D93B66;
+    }
+
+    /* Quick Menu Buttons 4-Grid (Shop, Wardrobe, Room, Stages) */
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .quick-nav-btn {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-md);
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: var(--shadow-chunky);
+      transition: all 0.15s ease;
+    }
+
+    .quick-nav-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    .quick-nav-icon {
+      font-size: 24px;
+    }
+
+    .quick-nav-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    /* ==========================================================================
+       5. MINI-GAMES SELECTOR VIEW
+       ========================================================================== */
+    .games-header-bar {
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .games-header-bar h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-brown);
+      margin-bottom: 4px;
+    }
+
+    .games-header-bar p {
+      font-size: 13px;
+      color: var(--color-brown-light);
+    }
+
+    .games-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .game-card-entry {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-chunky);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .game-card-entry:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 var(--color-brown);
+    }
+
+    .game-card-entry:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    .game-thumb-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      border: 2px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 var(--color-brown);
+    }
+
+    .thumb-cafe {
+      background: linear-gradient(135deg, #FFE6EE, #FF8F6B);
+    }
+
+    .thumb-bake {
+      background: linear-gradient(135deg, #FFF5D6, #FFC038);
+    }
+
+    .thumb-makeup {
+      background: linear-gradient(135deg, #F0EBFF, #FF7096);
+    }
+
+    .thumb-fashion {
+      background: linear-gradient(135deg, #FFE6EE, #A58CF5);
+    }
+
+    .thumb-cleanup {
+      background: linear-gradient(135deg, #E6FBF6, #4CA9FF);
+    }
+
+    .thumb-market {
+      background: linear-gradient(135deg, #E5F3FF, #4ECEB3);
+    }
+
+    .game-meta-col {
+      flex: 1;
+    }
+
+    .game-meta-col h4 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-brown);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .game-meta-col p {
+      font-size: 11px;
+      color: var(--color-brown-light);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .game-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--color-cream-bg);
+      border: 1px solid var(--color-brown);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      color: var(--color-primary-pink);
+    }
+
+    .btn-play-game-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-primary-pink);
+      border: 2px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 18px;
+      box-shadow: 0 4px 0 var(--color-brown);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. COMMON MINI-GAME PLAY ARENA STYLES
+       ========================================================================== */
+    .minigame-play-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--color-cream-bg);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .minigame-play-screen.active {
+      display: flex;
+    }
+
+    /* Top Game HUD */
+    .game-top-hud {
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    .hud-stat-box {
+      background: var(--color-cream-bg);
+      border: 1.5px solid var(--color-brown);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-brown);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-stat-box.timer {
+      color: #D93B66;
+    }
+
+    .btn-quit-game {
+      background: #FFFFFF;
+      border: 1.5px solid var(--color-brown);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    /* In-game Interactive Playfield Body */
+    .game-playfield {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Combo Banner Overlay */
+    .combo-banner-popup {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      background: linear-gradient(135deg, #FFC038, #FF8F6B);
+      border: 2px solid var(--color-brown);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 0 var(--color-brown);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.6) rotate(-5deg);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 80;
+    }
+
+    .combo-banner-popup.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* ==========================================================================
+       7. SPECIFIC GAME PLAYFIELDS
+       ========================================================================== */
+    /* GAME 1: CAFE RUSH */
+    .cafe-counter-area {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-chunky);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .customers-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .customer-bubble-card {
+      background: var(--color-cream-bg);
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      min-width: 130px;
+      box-shadow: 0 3px 0 var(--color-brown);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .customer-bubble-card.active {
+      border-color: var(--color-primary-pink);
+      background: #FFF0F4;
+    }
+
+    .cust-avatar {
+      font-size: 26px;
+      margin-bottom: 2px;
+    }
+
+    .cust-order-title {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    .cust-recipe-hint {
+      font-size: 9px;
+      color: var(--color-brown-light);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .cust-patience-bar {
+      width: 100%;
+      height: 4px;
+      background: #DDD;
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .cust-patience-fill {
+      height: 100%;
+      background: #4ECEB3;
+      width: 100%;
+      transition: width 0.3s linear;
+    }
+
+    .current-cup-station {
+      background: var(--color-cream-bg);
+      border: 2px dashed var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .assembled-drink-preview {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-serve-drink {
+      background: #4ECEB3;
+      border: 2px solid var(--color-brown);
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--color-brown);
+      cursor: pointer;
+    }
+
+    .cafe-ingredients-panel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-cafe-ing {
+      background: #FFFFFF;
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--color-brown);
+      transition: all 0.1s ease;
+    }
+
+    .btn-cafe-ing:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--color-brown);
+    }
+
+    .btn-cafe-ing .ing-icon {
+      font-size: 24px;
+    }
+
+    .btn-cafe-ing .ing-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-brown);
+    }
+
+    /* GAME 2: BAKING MASTER */
+    .baking-station-card {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-chunky);
+      text-align: center;
+    }
+
+    .baking-target-order {
+      background: var(--color-lemon-soft);
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .oven-timing-gauge {
+      width: 100%;
+      height: 24px;
+      background: #EAE3D9;
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-full);
+      position: relative;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .oven-sweet-zone {
+      position: absolute;
+      top: 0;
+      left: 65%;
+      width: 20%;
+      height: 100%;
+      background: #4ECEB3;
+      border-left: 2px solid var(--color-brown);
+      border-right: 2px solid var(--color-brown);
+    }
+
+    .oven-needle {
+      position: absolute;
+      top: 0;
+      left: 0%;
+      width: 6px;
+      height: 100%;
+      background: #FF527F;
+      border: 1px solid var(--color-brown);
+      border-radius: 2px;
+    }
+
+    /* GAME 3: MAKEUP MEMORY */
+    .makeup-mirror-card {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-chunky);
+      text-align: center;
+      position: relative;
+    }
+
+    .target-style-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    /* GAME 4: FASHION STYLIST */
+    .fashion-model-stage {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-chunky);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .criteria-checklist-box {
+      background: var(--color-cream-bg);
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* GAME 5: ROOM CLEANUP SORT */
+    .cleanup-room-arena {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-chunky);
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      background-image: linear-gradient(to bottom, #FFE8F0 60%, #E8DFD5 60%);
+    }
+
+    .cleanup-target-bins-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .cleanup-bin-card {
+      background: #FFFFFF;
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: 0 4px 0 var(--color-brown);
+      cursor: pointer;
+    }
+
+    .cleanup-bin-card.drag-over {
+      border-color: #FF527F;
+      background: #FFF0F4;
+    }
+
+    /* GAME 6: SUPERMARKET MEMORY */
+    .market-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .market-item-tile {
+      background: #FFFFFF;
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 var(--color-brown);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .market-item-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--color-brown);
+    }
+
+    .market-item-tile.selected {
+      background: #E6FBF6;
+      border-color: #4ECEB3;
+    }
+
+    /* ==========================================================================
+       8. SHOP, WARDROBE & ROOM DECORATION SCREENS
+       ========================================================================== */
+    /* Category Filter Pills */
+    .category-filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .category-filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: #FFFFFF;
+      border: 2px solid var(--color-brown);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-brown);
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    .cat-pill-btn.active {
+      background: var(--color-primary-pink);
+      color: #FFFFFF;
+    }
+
+    /* Items Catalog Grid */
+    .items-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .item-shop-card {
+      background: #FFFFFF;
+      border: var(--border-chunky);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-chunky);
+      position: relative;
+    }
+
+    .item-icon-box {
+      width: 54px;
+      height: 54px;
+      background: var(--color-cream-bg);
+      border: 1.5px solid var(--color-brown);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .item-shop-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-brown);
+      margin-bottom: 2px;
+    }
+
+    .item-shop-price {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: #C98A00;
+      margin-bottom: 8px;
+    }
+
+    .btn-buy-item {
+      width: 100%;
+      background: #FFC038;
+      border: 1.5px solid var(--color-brown);
+      padding: 6px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-brown);
+      box-shadow: 0 2px 0 var(--color-brown);
+      cursor: pointer;
+    }
+
+    .btn-buy-item.owned {
+      background: #E6FBF6;
+      color: #289980;
+      border-color: #289980;
+      cursor: default;
+    }
+
+    /* Room Decoration Preview Stage */
+    .room-preview-box {
+      width: 100%;
+      height: 220px;
+      background: #FFF3EB;
+      border: var(--border-chunky);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-chunky);
+      background-image: linear-gradient(to bottom, #FFE8DF 65%, #DFD5CB 65%);
+    }
+
+    /* ==========================================================================
+       9. MODALS: RESULT & DIFFICULTY SELECTOR
+       ========================================================================== */
+    .modal-backdrop-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(84, 57, 43, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog-box {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 4px solid var(--color-brown);
+      border-radius: 36px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 0 var(--color-brown), 0 30px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: dialogPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes dialogPop {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .grade-badge-huge {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFC038, #FF8F6B);
+      border: 3px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 0 var(--color-brown);
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 0 var(--color-brown);
+      animation: bounceSlow 2s infinite;
+    }
+
+    .result-score-val {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--color-primary-pink);
+      margin-bottom: 4px;
+    }
+
+    .rewards-badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .reward-pill {
+      background: var(--color-cream-bg);
+      border: 2px solid var(--color-brown);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-brown);
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    /* Difficulty Tiers 4-List */
+    .diff-tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .btn-diff-tier {
+      background: #FFFFFF;
+      border: 2px solid var(--color-brown);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--color-brown);
+      transition: all 0.15s ease;
+    }
+
+    .btn-diff-tier:hover {
+      background: var(--color-cream-bg);
+      transform: translateY(-2px);
+    }
+
+    .btn-diff-tier:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--color-brown);
+    }
+
+    /* ==========================================================================
+       10. BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      background: #FFFFFF;
+      border-top: 3px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      z-index: 60;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--color-brown-light);
+      position: relative;
+      transition: all 0.15s ease;
+      padding: 6px 12px;
+    }
+
+    .nav-btn.active {
+      color: var(--color-primary-pink);
+      transform: translateY(-4px);
+    }
+
+    .nav-btn.active .nav-icon {
+      transform: scale(1.15);
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 22px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-btn .nav-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Center Highlight for Mini-games */
+    .nav-btn.nav-play-highlight {
+      margin-top: -18px;
+    }
+
+    .nav-btn.nav-play-highlight .nav-icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF7096, #FF527F);
+      border: 3px solid var(--color-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 24px;
+      box-shadow: var(--shadow-chunky-pink);
+    }
+
+    /* ==========================================================================
+       11. KEYFRAME ANIMATIONS & TOAST
+       ========================================================================== */
+    @keyframes bounceSlow {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes floatSpin {
+      0% {
+        transform: rotate(0deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(180deg) translateY(-4px);
+      }
+
+      100% {
+        transform: rotate(360deg) translateY(0);
+      }
+    }
+
+    .toast-popup-notice {
+      position: fixed;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--color-brown);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast-popup-notice.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient Dust Canvas -->
+  <canvas id="ambientBgCanvas"></canvas>
+
+  <!-- Main Game Cabinet Frame -->
+  <div class="game-cabinet" id="gameCabinet">
+
+    <!-- Top Status Bar (Level, Exp, Coins, Sound) -->
+    <header class="top-status-bar">
+      <div class="level-badge-wrap" onclick="showLevelStatsModal()">
+        <div class="level-icon-circle" id="hudLevelBadge">1</div>
+        <div class="level-info-col">
+          <span class="level-name" id="hudPlayerTitle">수습 견습생</span>
+          <div class="exp-bar-frame">
+            <div class="exp-bar-fill" id="hudExpBarFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coins-pill" onclick="navToScreen('shop')" title="코인 상점으로 이동">
+        <span>🪙</span>
+        <span id="hudCoinsText">350</span>
+      </div>
+
+      <div class="top-actions-wrap">
+        <button class="btn-circle-action" id="btnSoundToggle" title="효과음 켜기/끄기">🔔</button>
+        <button class="btn-circle-action" onclick="showDailyGoalsModal()" title="오늘의 목표 확인">🎯</button>
+      </div>
+    </header>
+
+    <!-- Scrollable View Container -->
+    <main class="view-scroll-container">
+
+      <!-- ===================================================================
+           VIEW 1: HOME (MAIN DASHBOARD)
+           =================================================================== -->
+      <section class="screen-view active" id="viewHome">
+
+        <!-- Current Stage Banner -->
+        <div class="stage-banner-card" onclick="navToScreen('stages')">
+          <div>
+            <span class="stage-badge-tag" id="currentStageBadge">STAGE 1</span>
+            <h3 class="stage-title" id="currentStageTitle">작은 골목 카페 ☕</h3>
+          </div>
+          <div class="stage-icon-float">🏘️</div>
+        </div>
+
+        <!-- Hero Avatar Stage (Live Character Preview) -->
+        <div class="character-stage-card">
+          <div class="stage-decor-stars">✨</div>
+
+          <!-- Pet Popo -->
+          <div class="stage-decor-pet" onclick="interactWithPet()">
+            <div class="pet-bubble" id="petSpeechBubble">가니야 안녕! 🥕</div>
+            <div style="font-size: 32px;">🐰</div>
+          </div>
+
+          <!-- Live SVG Avatar: Gani -->
+          <div class="character-avatar-wrap" onclick="interactWithGani()">
+            <svg class="character-avatar-svg" viewBox="0 0 170 190" id="lumiAvatarSvg">
+              <defs>
+                <radialGradient id="skinGrad" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#FFF3E8" />
+                  <stop offset="100%" stop-color="#FCDDC7" />
+                </radialGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF9E79" />
+                  <stop offset="100%" stop-color="#E26D46" />
+                </linearGradient>
+              </defs>
+
+              <!-- Back Hair / Ponytail -->
+              <g id="lumiBackHair">
+                <path d="M125 50 Q160 55 145 105 Q125 110 115 75 Z" fill="url(#hairGrad)" stroke="#54392B"
+                  stroke-width="3" />
+                <circle cx="120" cy="55" r="9" fill="#FF7096" stroke="#54392B" stroke-width="2.5" />
+              </g>
+
+              <!-- Body & Clothes -->
+              <g id="lumiBody">
+                <!-- Neck -->
+                <rect x="79" y="98" width="12" height="12" fill="url(#skinGrad)" stroke="#54392B" stroke-width="2.5" />
+                <!-- Outfit Base (Pink Apron Dress) -->
+                <path d="M60 110 Q85 106 110 110 L120 160 Q85 168 50 160 Z" fill="#FF7096" stroke="#54392B"
+                  stroke-width="3" />
+                <!-- White Collar -->
+                <path d="M70 110 L85 125 L100 110 Z" fill="#FFFFFF" stroke="#54392B" stroke-width="2.5" />
+                <!-- Cute Ribbon -->
+                <circle cx="85" cy="126" r="4" fill="#FFC038" stroke="#54392B" stroke-width="1.5" />
+                <!-- Legs & Shoes -->
+                <rect x="68" y="158" width="10" height="20" fill="url(#skinGrad)" stroke="#54392B" stroke-width="2.5" />
+                <rect x="92" y="158" width="10" height="20" fill="url(#skinGrad)" stroke="#54392B" stroke-width="2.5" />
+                <ellipse cx="73" cy="178" rx="8" ry="5" fill="#54392B" />
+                <ellipse cx="97" cy="178" rx="8" ry="5" fill="#54392B" />
+              </g>
+
+              <!-- Head & Face -->
+              <g id="lumiHead">
+                <!-- Head Base -->
+                <ellipse cx="85" cy="62" rx="38" ry="36" fill="url(#skinGrad)" stroke="#54392B" stroke-width="3" />
+                <!-- Cheeks -->
+                <ellipse cx="62" cy="74" rx="7" ry="4" fill="#FFAEC0" opacity="0.6" />
+                <ellipse cx="108" cy="74" rx="7" ry="4" fill="#FFAEC0" opacity="0.6" />
+                <!-- Eyes (Blinking animated) -->
+                <g id="lumiEyes">
+                  <ellipse cx="68" cy="63" rx="4.5" ry="6.5" fill="#54392B" />
+                  <circle cx="66" cy="60" r="2.2" fill="#FFFFFF" />
+                  <ellipse cx="102" cy="63" rx="4.5" ry="6.5" fill="#54392B" />
+                  <circle cx="100" cy="60" r="2.2" fill="#FFFFFF" />
+                </g>
+                <!-- Nose & Smile -->
+                <ellipse cx="85" cy="69" rx="1.5" ry="1.5" fill="#54392B" />
+                <path d="M80 75 Q85 80 90 75" stroke="#54392B" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+
+              <!-- Front Hair & Bangs -->
+              <g id="lumiFrontHair">
+                <path d="M48 55 Q85 24 122 55 Q105 45 85 46 Q65 45 48 55 Z" fill="url(#hairGrad)" stroke="#54392B"
+                  stroke-width="3" />
+                <!-- Bangs -->
+                <path d="M60 48 Q70 65 78 50 Q85 68 92 50 Q100 66 110 48" fill="url(#hairGrad)" stroke="#54392B"
+                  stroke-width="2.5" />
+              </g>
+
+              <!-- Accessory / Hat (Default: Cherry Pin) -->
+              <g id="lumiAccessory" transform="translate(108, 38)">
+                <circle cx="0" cy="0" r="5" fill="#FF527F" stroke="#54392B" stroke-width="1.5" />
+                <circle cx="7" cy="4" r="5" fill="#FF527F" stroke="#54392B" stroke-width="1.5" />
+                <path d="M0 0 Q6 -8 10 -4 Q7 -1 7 4" stroke="#4ECEB3" stroke-width="2" fill="none" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="character-name-row">
+            <h2 class="character-name-tag">가니 (Gani)</h2>
+            <span class="character-mood-badge">기분 최고! 💕</span>
+          </div>
+
+          <!-- 6 Core Character Stats -->
+          <div class="stats-card-box">
+            <div class="stats-header-row">
+              <span>📊 가니의 능력치 (Stats)</span>
+              <span style="font-size: 10px; color: var(--color-brown-light);">게임 플레이로 성장</span>
+            </div>
+            <div class="stats-grid-6">
+              <div class="stat-pill" title="체력: 미니게임 지속력 및 에너지">
+                <span>❤️ 체력</span>
+                <span class="val" id="statHp">12</span>
+              </div>
+              <div class="stat-pill" title="집중력: 힌트 표시 및 실수 방어">
+                <span>🧠 집중</span>
+                <span class="val" id="statFocus">15</span>
+              </div>
+              <div class="stat-pill" title="속도: 제한시간 보너스">
+                <span>⚡ 속도</span>
+                <span class="val" id="statSpeed">10</span>
+              </div>
+              <div class="stat-pill" title="요리 실력: 카페/베이킹 점수 보너스">
+                <span>🍳 요리</span>
+                <span class="val" id="statCooking">18</span>
+              </div>
+              <div class="stat-pill" title="센스: 패션/메이크업 평가 가산점">
+                <span>🎀 센스</span>
+                <span class="val" id="statSense">14</span>
+              </div>
+              <div class="stat-pill" title="친밀도: 손님 팁 보너스">
+                <span>💖 친밀</span>
+                <span class="val" id="statAffinity">20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Play Action Button -->
+        <button class="btn-big-play" onclick="navToScreen('games')">
+          <span>🎮 미니게임 플레이하기</span>
+        </button>
+
+        <!-- Quick 4-Grid Navigation -->
+        <div class="quick-nav-grid">
+          <div class="quick-nav-btn" onclick="navToScreen('shop')">
+            <span class="quick-nav-icon">🛍️</span>
+            <span class="quick-nav-label">상점</span>
+          </div>
+          <div class="quick-nav-btn" onclick="navToScreen('wardrobe')">
+            <span class="quick-nav-icon">👗</span>
+            <span class="quick-nav-label">옷장</span>
+          </div>
+          <div class="quick-nav-btn" onclick="navToScreen('room')">
+            <span class="quick-nav-icon">🛋️</span>
+            <span class="quick-nav-label">방꾸미기</span>
+          </div>
+          <div class="quick-nav-btn" onclick="navToScreen('stages')">
+            <span class="quick-nav-icon">🗺️</span>
+            <span class="quick-nav-label">스테이지</span>
+          </div>
+        </div>
+
+        <!-- Daily Missions Card -->
+        <div class="section-card" style="margin-top: 16px;">
+          <div class="section-header-row">
+            <h4 class="section-title">📋 오늘의 미션</h4>
+            <span style="font-size: 11px; font-weight: 700; color: var(--color-primary-pink);"
+              id="missionsProgressSummary">0/3 완료</span>
+          </div>
+          <div id="dailyMissionsContainer">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           VIEW 2: MINI-GAMES SELECTOR VIEW
+           =================================================================== -->
+      <section class="screen-view" id="viewGames">
+        <div class="games-header-bar">
+          <h2>MINI GAMES</h2>
+          <p>원하는 게임을 터치하여 난이도를 선택해보세요!</p>
+        </div>
+
+        <div class="games-list-grid">
+          <!-- Game 1: Cafe Rush -->
+          <div class="game-card-entry" onclick="openDifficultyModal('cafe')">
+            <div class="game-thumb-avatar thumb-cafe">☕</div>
+            <div class="game-meta-col">
+              <h4>미니게임 1: 카페 러시</h4>
+              <p>손님 주문을 외우고 컵, 얼음, 우유, 시럽 순서대로 제조!</p>
+              <div class="game-score-badge">
+                <span>🏆 최고점:</span>
+                <span id="bestScore_cafe">0</span>
+              </div>
+            </div>
+            <div class="btn-play-game-circle">▶</div>
+          </div>
+
+          <!-- Game 2: Baking Master -->
+          <div class="game-card-entry" onclick="openDifficultyModal('baking')">
+            <div class="game-thumb-avatar thumb-bake">🎂</div>
+            <div class="game-meta-col">
+              <h4>미니게임 2: 베이킹 마스터</h4>
+              <p>반죽 믹스, 타이밍 오븐 굽기, 크림 & 과일 토핑 데코레이션!</p>
+              <div class="game-score-badge">
+                <span>🏆 최고점:</span>
+                <span id="bestScore_baking">0</span>
+              </div>
+            </div>
+            <div class="btn-play-game-circle">▶</div>
+          </div>
+
+          <!-- Game 3: Makeup Memory -->
+          <div class="game-card-entry" onclick="openDifficultyModal('makeup')">
+            <div class="game-thumb-avatar thumb-makeup">💄</div>
+            <div class="game-meta-col">
+              <h4>미니게임 3: 메이크업 살롱</h4>
+              <p>손님이 원하는 스타일을 눈 깜짝할 새 기억하고 완성하기!</p>
+              <div class="game-score-badge">
+                <span>🏆 최고점:</span>
+                <span id="bestScore_makeup">0</span>
+              </div>
+            </div>
+            <div class="btn-play-game-circle">▶</div>
+          </div>
+
+          <!-- Game 4: Fashion Stylist -->
+          <div class="game-card-entry" onclick="openDifficultyModal('fashion')">
+            <div class="game-thumb-avatar thumb-fashion">👗</div>
+            <div class="game-meta-col">
+              <h4>미니게임 4: 패션 코디네이터</h4>
+              <p>제시된 컬러/스타일 조건을 완벽히 만족하는 옷과 가방 선택!</p>
+              <div class="game-score-badge">
+                <span>🏆 최고점:</span>
+                <span id="bestScore_fashion">0</span>
+              </div>
+            </div>
+            <div class="btn-play-game-circle">▶</div>
+          </div>
+
+          <!-- Game 5: Room Cleanup -->
+          <div class="game-card-entry" onclick="openDifficultyModal('cleanup')">
+            <div class="game-thumb-avatar thumb-cleanup">🧹</div>
+            <div class="game-meta-col">
+              <h4>미니게임 5: 방 청소 분류왕</h4>
+              <p>어지럽혀진 방에서 쓰레기, 장난감, 책을 올바른 곳으로 쏙쏙!</p>
+              <div class="game-score-badge">
+                <span>🏆 최고점:</span>
+                <span id="bestScore_cleanup">0</span>
+              </div>
+            </div>
+            <div class="btn-play-game-circle">▶</div>
+          </div>
+
+          <!-- Game 6: Supermarket Memory -->
+          <div class="game-card-entry" onclick="openDifficultyModal('market')">
+            <div class="game-thumb-avatar thumb-market">🛒</div>
+            <div class="game-meta-col">
+              <h4>미니게임 6: 장보기 기억 게임</h4>
+              <p>사라진 장바구니 리스트를 기억해서 마트 매대에서 담기!</p>
+              <div class="game-score-badge">
+                <span>🏆 최고점:</span>
+                <span id="bestScore_market">0</span>
+              </div>
+            </div>
+            <div class="btn-play-game-circle">▶</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 3: SHOP (코인 상점)
+           =================================================================== -->
+      <section class="screen-view" id="viewShop">
+        <div class="section-header-row">
+          <h2 class="section-title">🛍️ 가니의 드림 상점</h2>
+          <div class="coins-pill">
+            <span>🪙</span>
+            <span id="shopCoinsDisplay">350</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-filter-pills">
+          <button class="cat-pill-btn active" onclick="filterShopCategory('all')">전체</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('clothes')">👗 의상</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('hair')">💇 헤어</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('acc')">🎀 악세사리</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('shoes')">👠 신발</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('bag')">👜 가방</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('room')">🛋️ 방가구</button>
+          <button class="cat-pill-btn" onclick="filterShopCategory('food')">🍰 디저트</button>
+        </div>
+
+        <div class="items-catalog-grid" id="shopCatalogGrid">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 4: WARDROBE (옷장 코디)
+           =================================================================== -->
+      <section class="screen-view" id="viewWardrobe">
+        <div class="section-header-row">
+          <h2 class="section-title">👗 가니의 드레스룸</h2>
+          <span style="font-size: 11px; font-weight: 700; color: var(--color-primary-pink);">보유 아이템 착용</span>
+        </div>
+
+        <!-- Live Avatar Preview in Wardrobe -->
+        <div class="character-stage-card" style="padding: 14px 10px;">
+          <div class="character-avatar-wrap" style="height: 150px; width: 140px;">
+            <svg class="character-avatar-svg" viewBox="0 0 170 190" id="wardrobeAvatarPreviewSvg">
+              <!-- Cloned from main SVG via JS -->
+            </svg>
+          </div>
+          <p style="font-size: 12px; font-weight: 700; color: var(--color-brown-light);">보유한 아이템을 터치하여 바로 입혀보세요!</p>
+        </div>
+
+        <div class="items-catalog-grid" id="wardrobeOwnedGrid">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 5: ROOM DECORATION (방 꾸미기)
+           =================================================================== -->
+      <section class="screen-view" id="viewRoom">
+        <div class="section-header-row">
+          <h2 class="section-title">🛋️ 가니의 아늑한 방</h2>
+          <span style="font-size: 11px; font-weight: 700; color: var(--color-primary-pink);">가구 배치</span>
+        </div>
+
+        <div class="room-preview-box" id="roomPreviewStage">
+          <!-- Live placed room items -->
+          <div style="position: absolute; top: 20px; left: 30px; font-size: 40px;" id="roomItemWindow">🪟</div>
+          <div style="position: absolute; top: 25px; right: 40px; font-size: 32px;" id="roomItemClock">🕰️</div>
+          <div style="position: absolute; bottom: 40px; left: 30px; font-size: 50px;" id="roomItemBed">🛏️</div>
+          <div style="position: absolute; bottom: 35px; right: 50px; font-size: 44px;" id="roomItemDesk">🪑</div>
+          <div style="position: absolute; bottom: 20px; left: 160px; font-size: 36px;" id="roomItemRug">🧸</div>
+        </div>
+
+        <div class="items-catalog-grid" id="roomOwnedFurnitureGrid">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 6: STAGES (지역 해금)
+           =================================================================== -->
+      <section class="screen-view" id="viewStages">
+        <div class="section-header-row">
+          <h2 class="section-title">🗺️ 드림 타운 스테이지</h2>
+        </div>
+
+        <div class="diff-tier-grid" id="stagesListGrid">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav-bar">
+      <button class="nav-btn active" id="navBtnHome" onclick="navToScreen('home')">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">홈</span>
+      </button>
+      <button class="nav-btn" id="navBtnShop" onclick="navToScreen('shop')">
+        <span class="nav-icon">🛍️</span>
+        <span class="nav-label">상점</span>
+      </button>
+      <button class="nav-btn nav-play-highlight" id="navBtnGames" onclick="navToScreen('games')">
+        <div class="nav-icon-circle">🎮</div>
+      </button>
+      <button class="nav-btn" id="navBtnWardrobe" onclick="navToScreen('wardrobe')">
+        <span class="nav-icon">👗</span>
+        <span class="nav-label">옷장</span>
+      </button>
+      <button class="nav-btn" id="navBtnRoom" onclick="navToScreen('room')">
+        <span class="nav-icon">🛋️</span>
+        <span class="nav-label">방꾸미기</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         IN-GAME FULLSCREEN PLAYFIELD SCREENS
+         =================================================================== -->
+
+    <!-- GAME 1: CAFE RUSH PLAYFIELD -->
+    <div class="minigame-play-screen" id="arenaCafe">
+      <div class="game-top-hud">
+        <div class="hud-title-wrap">
+          <span>☕</span> <span>카페 러시</span>
+        </div>
+        <div class="hud-stat-box timer">
+          <span>⏱️</span> <span id="cafeTimerVal">45s</span>
+        </div>
+        <div class="hud-stat-box">
+          <span>⭐</span> <span id="cafeScoreVal">0</span>
+        </div>
+        <button class="btn-quit-game" onclick="quitCurrentMiniGame()">포기</button>
+      </div>
+
+      <div class="game-playfield">
+        <div class="combo-banner-popup" id="cafeComboPopup">COMBO ×2 🔥</div>
+
+        <div class="cafe-counter-area">
+          <div style="font-size: 11px; font-weight: 800; color: var(--color-brown-light); margin-bottom: 6px;">손님 주문 목록
+          </div>
+          <div class="customers-row" id="cafeCustomersRow"></div>
+
+          <div class="current-cup-station">
+            <div class="assembled-drink-preview">
+              <span style="font-size: 24px;">🥛</span>
+              <span id="currentAssembledText">빈 컵</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn-claim-mission" onclick="resetCurrentCafeCup()">비우기</button>
+              <button class="btn-serve-drink" onclick="submitCafeDrink()">완성 제출! ✨</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size: 12px; font-weight: 800; margin-bottom: 8px;">제조 레시피 재료 터치</div>
+        <div class="cafe-ingredients-panel">
+          <div class="btn-cafe-ing" onclick="addCafeIng('cup')">
+            <span class="ing-icon">🥤</span>
+            <span class="ing-name">1. 유리컵</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('ice')">
+            <span class="ing-icon">🧊</span>
+            <span class="ing-name">2. 얼음</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('espresso')">
+            <span class="ing-icon">☕</span>
+            <span class="ing-name">3. 에스프레소</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('milk')">
+            <span class="ing-icon">🥛</span>
+            <span class="ing-name">4. 우유</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('strawberry')">
+            <span class="ing-icon">🍓</span>
+            <span class="ing-name">5. 딸기청</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('matcha')">
+            <span class="ing-icon">🍵</span>
+            <span class="ing-name">6. 말차시럽</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('choco')">
+            <span class="ing-icon">🍫</span>
+            <span class="ing-name">7. 초코시럽</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('whip')">
+            <span class="ing-icon">🍦</span>
+            <span class="ing-name">8. 휘핑크림</span>
+          </div>
+          <div class="btn-cafe-ing" onclick="addCafeIng('cherry')">
+            <span class="ing-icon">🍒</span>
+            <span class="ing-name">9. 체리토핑</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 2: BAKING MASTER PLAYFIELD -->
+    <div class="minigame-play-screen" id="arenaBaking">
+      <div class="game-top-hud">
+        <div class="hud-title-wrap">
+          <span>🎂</span> <span>베이킹 마스터</span>
+        </div>
+        <div class="hud-stat-box timer">
+          <span>⏱️</span> <span id="bakingTimerVal">50s</span>
+        </div>
+        <div class="hud-stat-box">
+          <span>⭐</span> <span id="bakingScoreVal">0</span>
+        </div>
+        <button class="btn-quit-game" onclick="quitCurrentMiniGame()">포기</button>
+      </div>
+
+      <div class="game-playfield">
+        <div class="baking-station-card">
+          <div class="baking-target-order" id="bakingTargetOrderBadge">
+            <span>목표:</span> <span id="bakingTargetName">🍓 생딸기 생크림 케이크</span>
+          </div>
+
+          <div style="font-size: 13px; font-weight: 800; margin-bottom: 4px;" id="bakingStepTitle">STEP 1: 반죽 휘젓기 (10회
+            클릭!)</div>
+          <div style="font-size: 54px; margin: 10px 0;" id="bakingMainVisual">🥣</div>
+
+          <div id="ovenTimingWrap" style="display: none;">
+            <div style="font-size: 12px; font-weight: 700; color: #D93B66;">녹색 구간에 맞춰 [오븐 멈춤!] 버튼을 누르세요!</div>
+            <div class="oven-timing-gauge">
+              <div class="oven-sweet-zone"></div>
+              <div class="oven-needle" id="ovenNeedle"></div>
+            </div>
+            <button class="btn-serve-drink" id="btnStopOven" onclick="stopOvenTiming()">오븐 멈춤! 🔥</button>
+          </div>
+
+          <div id="bakingOptionsRow" style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 3: MAKEUP MEMORY PLAYFIELD -->
+    <div class="minigame-play-screen" id="arenaMakeup">
+      <div class="game-top-hud">
+        <div class="hud-title-wrap">
+          <span>💄</span> <span>메이크업 살롱</span>
+        </div>
+        <div class="hud-stat-box timer">
+          <span>⏱️</span> <span id="makeupTimerVal">30s</span>
+        </div>
+        <div class="hud-stat-box">
+          <span>⭐</span> <span id="makeupScoreVal">0</span>
+        </div>
+        <button class="btn-quit-game" onclick="quitCurrentMiniGame()">포기</button>
+      </div>
+
+      <div class="game-playfield">
+        <div class="makeup-mirror-card">
+          <!-- Target memory overlay -->
+          <div class="target-style-overlay" id="makeupMemoryOverlay">
+            <h3
+              style="font-family: var(--font-display); font-size: 20px; color: var(--color-primary-pink); margin-bottom: 6px;">
+              손님의 주문 스타일!
+            </h3>
+            <div style="font-size: 50px; margin: 8px 0;" id="targetModelEmoji">💖</div>
+            <h4 style="font-size: 16px; font-weight: 800; color: var(--color-brown); margin-bottom: 8px;"
+              id="targetStyleTitle">핑크 러블리 스타일</h4>
+            <div style="font-size: 12px; line-height: 1.6; color: var(--color-brown-light);" id="targetStyleDetails">
+              • 립: 딸기 핑크<br>
+              • 블러셔: 피치 코랄<br>
+              • 아이섀도: 반짝이 핑크
+            </div>
+            <div style="margin-top: 14px; font-size: 11px; font-weight: 700; color: #D93B66;" id="memorizeCountdown">
+              3초 후 사라집니다! 외우세요!
+            </div>
+          </div>
+
+          <div style="font-size: 40px; margin-bottom: 8px;" id="makeupCustomerFace">👧</div>
+          <div style="font-size: 13px; font-weight: 800; margin-bottom: 12px;">선택한 메이크업 조합</div>
+          <div id="makeupCurrentSelectionText"
+            style="font-size: 12px; font-weight: 700; color: var(--color-primary-pink); margin-bottom: 14px;">
+            립: 미선택 | 블러셔: 미선택 | 아이: 미선택
+          </div>
+
+          <!-- Makeup palettes -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('lip', 'pink')">💄 핑크 립</button>
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('lip', 'red')">💄 레드 립</button>
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('lip', 'coral')">💄 코랄 립</button>
+
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('blush', 'pink')">🌸 핑크 블러셔</button>
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('blush', 'coral')">🍑 코랄 블러셔</button>
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('blush', 'rose')">🌹 로즈 블러셔</button>
+
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('eye', 'glitter')">✨ 핑크 글리터</button>
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('eye', 'brown')">🤎 음영 브라운</button>
+            <button class="btn-cafe-ing" onclick="selectMakeupPiece('eye', 'gold')">🌟 골드 샴페인</button>
+          </div>
+
+          <button class="btn-serve-drink" style="width: 100%; margin-top: 14px;" onclick="submitMakeupCheck()">
+            메이크업 완성 제출! 💄
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 4: FASHION STYLIST PLAYFIELD -->
+    <div class="minigame-play-screen" id="arenaFashion">
+      <div class="game-top-hud">
+        <div class="hud-title-wrap">
+          <span>👗</span> <span>패션 코디</span>
+        </div>
+        <div class="hud-stat-box timer">
+          <span>⏱️</span> <span id="fashionTimerVal">35s</span>
+        </div>
+        <div class="hud-stat-box">
+          <span>⭐</span> <span id="fashionScoreVal">0</span>
+        </div>
+        <button class="btn-quit-game" onclick="quitCurrentMiniGame()">포기</button>
+      </div>
+
+      <div class="game-playfield">
+        <div class="fashion-model-stage">
+          <div style="font-size: 54px;" id="fashionModelView">🧍‍♀️</div>
+          <div class="criteria-checklist-box">
+            <div style="color: var(--color-primary-pink); margin-bottom: 4px;">👗 손님의 요청 조건</div>
+            <div id="fashionCriteria1">• 핑크 컬러 포함</div>
+            <div id="fashionCriteria2">• 귀여운 리본 필수</div>
+            <div id="fashionCriteria3">• 가방 필수 착용</div>
+          </div>
+        </div>
+
+        <div style="font-size: 12px; font-weight: 800; margin-bottom: 8px;">코디 아이템 선택 (터치)</div>
+        <div class="cafe-ingredients-panel" id="fashionPickItemsGrid"></div>
+
+        <button class="btn-serve-drink" style="width: 100%; margin-top: 14px;" onclick="submitFashionCheck()">
+          코디 심사받기! 🎀
+        </button>
+      </div>
+    </div>
+
+    <!-- GAME 5: ROOM CLEANUP SORT PLAYFIELD -->
+    <div class="minigame-play-screen" id="arenaCleanup">
+      <div class="game-top-hud">
+        <div class="hud-title-wrap">
+          <span>🧹</span> <span>방 청소 분류</span>
+        </div>
+        <div class="hud-stat-box timer">
+          <span>⏱️</span> <span id="cleanupTimerVal">40s</span>
+        </div>
+        <div class="hud-stat-box">
+          <span>⭐</span> <span id="cleanupScoreVal">0</span>
+        </div>
+        <button class="btn-quit-game" onclick="quitCurrentMiniGame()">포기</button>
+      </div>
+
+      <div class="game-playfield">
+        <div class="cleanup-room-arena" id="cleanupRoomArena">
+          <!-- Draggable/Clickable items will spawn here -->
+        </div>
+
+        <div style="font-size: 12px; font-weight: 800; margin-bottom: 8px;">올바른 바구니로 터치하여 정리하세요!</div>
+        <div class="cleanup-target-bins-row">
+          <div class="cleanup-bin-card" onclick="depositCleanItem('trash')">
+            <div style="font-size: 26px;">🗑️</div>
+            <div style="font-size: 11px; font-weight: 800;">쓰레기통</div>
+          </div>
+          <div class="cleanup-bin-card" onclick="depositCleanItem('toy')">
+            <div style="font-size: 26px;">🧸</div>
+            <div style="font-size: 11px; font-weight: 800;">장난감 상자</div>
+          </div>
+          <div class="cleanup-bin-card" onclick="depositCleanItem('book')">
+            <div style="font-size: 26px;">📚</div>
+            <div style="font-size: 11px; font-weight: 800;">책꽂이</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 6: SUPERMARKET MEMORY PLAYFIELD -->
+    <div class="minigame-play-screen" id="arenaMarket">
+      <div class="game-top-hud">
+        <div class="hud-title-wrap">
+          <span>🛒</span> <span>장보기 기억</span>
+        </div>
+        <div class="hud-stat-box timer">
+          <span>⏱️</span> <span id="marketTimerVal">30s</span>
+        </div>
+        <div class="hud-stat-box">
+          <span>⭐</span> <span id="marketScoreVal">0</span>
+        </div>
+        <button class="btn-quit-game" onclick="quitCurrentMiniGame()">포기</button>
+      </div>
+
+      <div class="game-playfield">
+        <!-- Target list banner -->
+        <div class="baking-target-order" id="marketListBanner"
+          style="width: 100%; justify-content: center; margin-bottom: 12px;">
+          <span>목록:</span> <span id="marketTargetListNames">사과, 우유, 빵</span>
+        </div>
+
+        <div style="font-size: 12px; font-weight: 800; margin-bottom: 8px;">마트 매대에서 장바구니에 담기 (<span
+            id="marketFoundCount">0</span>/<span id="marketTargetCount">3</span>)</div>
+        <div class="market-shelf-grid" id="marketShelfGrid"></div>
+
+        <button class="btn-serve-drink" style="width: 100%; margin-top: 14px;" onclick="submitMarketCart()">
+          계산대로 가져가기! 🛒
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL: DIFFICULTY SELECTOR
+         =================================================================== -->
+    <div class="modal-backdrop-overlay" id="modalDifficulty">
+      <div class="modal-dialog-box">
+        <h3 style="font-family: var(--font-display); font-size: 22px; color: var(--color-brown); margin-bottom: 4px;"
+          id="diffModalTitle">
+          카페 러시 난이도
+        </h3>
+        <p style="font-size: 12px; color: var(--color-brown-light); margin-bottom: 16px;">
+          난이도가 높을수록 더 많은 코인과 보상을 획득합니다!
+        </p>
+
+        <div class="diff-tier-grid">
+          <div class="btn-diff-tier" onclick="startSelectedGameWithDiff('easy')">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #289980;">🌱 초급 (Easy)</div>
+              <div style="font-size: 10px; color: var(--color-brown-light);">여유로운 시간, 단품 주문</div>
+            </div>
+            <span style="font-size: 12px; font-weight: 800; color: #C98A00;">코인 1.0x</span>
+          </div>
+
+          <div class="btn-diff-tier" onclick="startSelectedGameWithDiff('normal')">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #3B82F6;">⭐ 중급 (Normal)</div>
+              <div style="font-size: 10px; color: var(--color-brown-light);">표준 난이도, 콤보 활성화</div>
+            </div>
+            <span style="font-size: 12px; font-weight: 800; color: #C98A00;">코인 1.5x</span>
+          </div>
+
+          <div class="btn-diff-tier" onclick="startSelectedGameWithDiff('hard')">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #EC4899;">🔥 고급 (Hard)</div>
+              <div style="font-size: 10px; color: var(--color-brown-light);">빠른 손놀림, 복합 조건</div>
+            </div>
+            <span style="font-size: 12px; font-weight: 800; color: #C98A00;">코인 2.2x</span>
+          </div>
+
+          <div class="btn-diff-tier" onclick="startSelectedGameWithDiff('expert')">
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #7657D1;">👑 전문가 (Master)</div>
+              <div style="font-size: 10px; color: var(--color-brown-light);">극한의 집중력과 스피드!</div>
+            </div>
+            <span style="font-size: 12px; font-weight: 800; color: #C98A00;">코인 3.5x</span>
+          </div>
+        </div>
+
+        <button class="btn-claim-mission" style="padding: 8px 24px; font-size: 13px;" onclick="closeDifficultyModal()">
+          닫기
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL: GAME RESULT (GRADES, REWARDS, STAT BOOSTS)
+         =================================================================== -->
+    <div class="modal-backdrop-overlay" id="modalResult">
+      <div class="modal-dialog-box">
+        <div class="grade-badge-huge" id="resultGradeBadge">S</div>
+        <h3 style="font-family: var(--font-display); font-size: 24px; color: var(--color-brown);" id="resultTitleText">
+          PERFECT CLEAR!
+        </h3>
+        <div class="result-score-val" id="resultScoreValText">12,450 점</div>
+        <div style="font-size: 11px; font-weight: 700; color: #D93B66;" id="resultNewRecordText"></div>
+
+        <div class="rewards-badges-row">
+          <div class="reward-pill" id="resultCoinRewardText">+120 🪙</div>
+          <div class="reward-pill" id="resultExpRewardText">+80 EXP</div>
+          <div class="reward-pill" id="resultStatRewardText">+2 요리🍳</div>
+        </div>
+
+        <button class="btn-big-play" style="margin-bottom: 0; padding: 12px;" onclick="closeResultModalAndReturn()">
+          확인하고 돌아가기 ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div class="toast-popup-notice" id="toastNotice">알림 메시지</div>
+
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT GAME ENGINE
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. GAME STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const GAME = {
+      level: 1,
+      title: '수습 견습생',
+      exp: 40,
+      expMax: 100,
+      coins: 350,
+      soundEnabled: true,
+      currentStage: 1,
+      activeScreen: 'home',
+
+      // 6 Core Character Stats
+      stats: {
+        hp: 12,        // 체력
+        focus: 15,     // 집중력
+        speed: 10,     // 속도
+        cooking: 18,   // 요리 실력
+        sense: 14,     // 센스
+        affinity: 20   // 친밀도
+      },
+
+      // High scores per mini-game
+      bestScores: {
+        cafe: 0,
+        baking: 0,
+        makeup: 0,
+        fashion: 0,
+        cleanup: 0,
+        market: 0
+      },
+
+      // Equipped Cosmetic IDs
+      equipped: {
+        hair: 'hair_pony_orange',
+        clothes: 'dress_pink_apron',
+        acc: 'pin_cherry',
+        shoes: 'shoes_loafers',
+        bag: 'none',
+        roomTheme: 'theme_cozy'
+      },
+
+      // Owned Inventory Item IDs
+      ownedItems: ['hair_pony_orange', 'dress_pink_apron', 'pin_cherry', 'shoes_loafers'],
+
+      // Daily Missions
+      missions: [
+        { id: 'm1', title: '카페 음료 5잔 제조하기', goal: 5, current: 0, reward: 80, claimed: false },
+        { id: 'm2', title: '베이킹 A등급 이상 달성', goal: 1, current: 0, reward: 100, claimed: false },
+        { id: 'm3', title: '미니게임 2회 완료하기', goal: 2, current: 0, reward: 120, claimed: false }
+      ]
+    };
+
+    // Load Saved State from localStorage
+    function loadSaveData() {
+      try {
+        const saved = localStorage.getItem('GANI_DREAM_TOWN_SAVE');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          Object.assign(GAME.stats, parsed.stats || {});
+          Object.assign(GAME.bestScores, parsed.bestScores || {});
+          Object.assign(GAME.equipped, parsed.equipped || {});
+          if (parsed.coins !== undefined) GAME.coins = parsed.coins;
+          if (parsed.level !== undefined) GAME.level = parsed.level;
+          if (parsed.exp !== undefined) GAME.exp = parsed.exp;
+          if (parsed.ownedItems) GAME.ownedItems = parsed.ownedItems;
+          if (parsed.currentStage) GAME.currentStage = parsed.currentStage;
+        }
+      } catch (e) {
+        console.warn('Could not load save, starting fresh:', e);
+      }
+    }
+
+    function saveGameState() {
+      try {
+        localStorage.setItem('GANI_DREAM_TOWN_SAVE', JSON.stringify({
+          stats: GAME.stats,
+          bestScores: GAME.bestScores,
+          equipped: GAME.equipped,
+          coins: GAME.coins,
+          level: GAME.level,
+          exp: GAME.exp,
+          ownedItems: GAME.ownedItems,
+          currentStage: GAME.currentStage
+        }));
+      } catch (e) {
+        console.warn('Could not save:', e);
+      }
+    }
+
+    /* ==========================================================================
+       2. ITEM SHOP & WARDROBE DATABASE
+       ========================================================================== */
+    const ITEM_CATALOG = [
+      // 의상
+      { id: 'dress_pink_apron', cat: 'clothes', name: '핑크 에이프런 드레스', price: 0, icon: '👗', desc: '가니의 기본 단짝 에이프런 원피스' },
+      { id: 'dress_maid_lavender', cat: 'clothes', name: '라벤더 메이드복', price: 150, icon: '👗', desc: '프릴이 가득 달린 사랑스러운 메이드 의상' },
+      { id: 'dress_mint_patissier', cat: 'clothes', name: '민트 파티시에 제복', price: 300, icon: '👩‍🍳', desc: '베이킹 실력 +5 가산점 효과' },
+      { id: 'dress_party_sparkle', cat: 'clothes', name: '스파클 파티 드레스', price: 800, icon: '✨', desc: '반짝이는 보석이 수놓아진 럭셔리 드레스' },
+      { id: 'dress_princess_star', cat: 'clothes', name: '스타 프린세스 로브', price: 2500, icon: '👑', desc: '모든 손님 친밀도 1.5배 증가 효과' },
+
+      // 헤어스타일
+      { id: 'hair_pony_orange', cat: 'hair', name: '살구빛 사이드 포니테일', price: 0, icon: '💇', desc: '가니의 발랄한 시그니처 헤어' },
+      { id: 'hair_twin_pink', cat: 'hair', name: '딸기우유 양갈래 롤', price: 200, icon: '👧', desc: '앙증맞은 양갈래 컬링 헤어' },
+      { id: 'hair_bob_chocolate', cat: 'hair', name: '초코 단발 바가지머리', price: 350, icon: '👩', desc: '단정하고 귀여운 뱅 단발' },
+      { id: 'hair_wave_lavender', cat: 'hair', name: '파스텔 웨이브 롱헤어', price: 700, icon: '🧚', desc: '우아하게 흩날리는 라벤더 웨이브' },
+
+      // 악세사리
+      { id: 'pin_cherry', cat: 'acc', name: '체리 헤어핀', price: 0, icon: '🍒', desc: '상큼한 체리 모양 머리핀' },
+      { id: 'pin_cat_ears', cat: 'acc', name: '벨벳 고양이 귀 머리띠', price: 180, icon: '🐱', desc: '착용 시 집중력 +3 상승' },
+      { id: 'pin_angel_halo', cat: 'acc', name: '천사의 엔젤 링', price: 500, icon: '😇', desc: '머리 위에 둥둥 떠 있는 천사 링' },
+      { id: 'pin_diamond_tiara', cat: 'acc', name: '다이아몬드 티아라', price: 1800, icon: '💎', desc: '최고급 보석으로 세공된 왕관' },
+
+      // 신발
+      { id: 'shoes_loafers', cat: 'shoes', name: '베이직 브라운 로퍼', price: 0, icon: '👞', desc: '편안하고 발걸음이 가벼운 단화' },
+      { id: 'shoes_ribbon_mary', cat: 'shoes', name: '리본 메리제인 슈즈', price: 160, icon: '👠', desc: '속도 +4 상승 효과' },
+      { id: 'shoes_boots_fur', cat: 'shoes', name: '포근한 퍼 부츠', price: 400, icon: '👢', desc: '발목을 따뜻하게 감싸주는 부츠' },
+
+      // 가방
+      { id: 'bag_bear_cross', cat: 'bag', name: '곰돌이 크로스백', price: 220, icon: '🧸', desc: '귀여운 곰돌이 얼굴 자수 가방' },
+      { id: 'bag_heart_tote', cat: 'bag', name: '하트 퀼팅 토트백', price: 450, icon: '👜', desc: '센스 +5 가산점' },
+      { id: 'bag_star_rucksack', cat: 'bag', name: '별빛 럭색 백팩', price: 900, icon: '🎒', desc: '장보기 게임 물건 수납 보너스' },
+
+      // 방 꾸미기 가구
+      { id: 'room_bed_canopy', cat: 'room', name: '캐노피 공주 침대', price: 600, icon: '🛏️', desc: '체력 회복 속도 2배' },
+      { id: 'room_desk_vintage', cat: 'room', name: '빈티지 원목 책상', price: 400, icon: '🪑', desc: '공부와 레시피 연구에 최적인 책상' },
+      { id: 'room_rug_strawberry', cat: 'room', name: '딸기 모양 극세사 러그', price: 250, icon: '🍓', desc: '폭신폭신한 방 분위기 연출' },
+
+      // 디저트 및 특수 버프
+      { id: 'food_macaron_box', cat: 'food', name: '레인보우 마카롱 세트', price: 80, icon: '🧁', desc: '체력 +5 즉시 영구 회복' },
+      { id: 'food_parfait_deluxe', cat: 'food', name: '스페셜 과일 파르페', price: 120, icon: '🍨', desc: '친밀도 & 센스 +3 상승' }
+    ];
+
+    /* Stages Database */
+    const STAGES_LIST = [
+      { id: 1, name: 'STAGE 1: 작은 골목 카페', icon: '☕', reqLevel: 1, desc: '소박하지만 따뜻한 향기가 가득한 첫 번째 매장' },
+      { id: 2, name: 'STAGE 2: 달콤한 베이커리 타운', icon: '🎂', reqLevel: 3, desc: '달콤한 빵 굽는 냄새가 솔솔 풍기는 파티시에 거리' },
+      { id: 3, name: 'STAGE 3: 트렌디 쇼핑몰 애비뉴', icon: '🛍️', reqLevel: 5, desc: '패션 피플들이 모여드는 감각적인 쇼핑 거리' },
+      { id: 4, name: 'STAGE 4: 글로우 뷰티 스튜디오', icon: '💄', reqLevel: 8, desc: '빛나는 메이크업과 스타일링이 완성되는 뷰티 명소' },
+      { id: 5, name: 'STAGE 5: 그랜드 플라자 백화점', icon: '🏛️', reqLevel: 12, desc: '드림 타운의 최고 정점! 모든 콘텐츠가 집약된 백화점' }
+    ];
+
+    /* ==========================================================================
+       3. WEB AUDIO API SYNTHESIZER
+       ========================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!GAME.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+
+        if (type === 'tap') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(450, t);
+          osc.frequency.exponentialRampToValueAtTime(800, t + 0.08);
+          g.gain.setValueAtTime(0.2, t);
+          g.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.08);
+        } else if (type === 'chime' || type === 'success') {
+          [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t + idx * 0.07);
+            g.gain.setValueAtTime(0.2, t + idx * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.07 + 0.35);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t + idx * 0.07);
+            osc.stop(t + idx * 0.07 + 0.4);
+          });
+        } else if (type === 'error') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, t);
+          osc.frequency.exponentialRampToValueAtTime(110, t + 0.18);
+          g.gain.setValueAtTime(0.25, t);
+          g.gain.exponentialRampToValueAtTime(0.01, t + 0.18);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.18);
+        } else if (type === 'fanfare') {
+          [523, 659, 783, 1046, 1318].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(freq, t + idx * 0.09);
+            g.gain.setValueAtTime(0.18, t + idx * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.09 + 0.5);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t + idx * 0.09);
+            osc.stop(t + idx * 0.09 + 0.55);
+          });
+        }
+      } catch (e) {
+        console.warn('Audio playback not ready:', e);
+      }
+    }
+
+    /* ==========================================================================
+       4. AMBIENT BACKGROUND STARS PARTICLES
+       ========================================================================== */
+    const bgCanvas = document.getElementById('ambientBgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let starParticles = [];
+
+    function initAmbientParticles() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      starParticles = [];
+      const count = window.innerWidth < 600 ? 25 : 50;
+      for (let i = 0; i < count; i++) {
+        starParticles.push({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          size: Math.random() * 2 + 1,
+          speedY: -(Math.random() * 0.35 + 0.1),
+          speedX: (Math.random() - 0.5) * 0.2,
+          color: ['#FF7096', '#FFC038', '#A58CF5', '#4ECEB3'][Math.floor(Math.random() * 4)],
+          alpha: Math.random() * 0.6 + 0.2
+        });
+      }
+      renderAmbientLoop();
+    }
+
+    function renderAmbientLoop() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let p of starParticles) {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y < -10) {
+          p.y = bgCanvas.height + 10;
+          p.x = Math.random() * bgCanvas.width;
+        }
+        bgCtx.globalAlpha = p.alpha;
+        bgCtx.fillStyle = p.color;
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+      requestAnimationFrame(renderAmbientLoop);
+    }
+
+    window.addEventListener('resize', () => {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    });
+
+    /* ==========================================================================
+       5. NAVIGATION & UI CONTROLS
+       ========================================================================== */
+    function navToScreen(screenName) {
+      playSound('tap');
+      GAME.activeScreen = screenName;
+
+      // Update screen sections
+      document.querySelectorAll('.screen-view').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById(`view${capitalize(screenName)}`);
+      if (targetView) targetView.classList.add('active');
+
+      // Update bottom nav active state
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      const activeNavId = `navBtn${capitalize(screenName)}`;
+      const activeBtn = document.getElementById(activeNavId);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Scroll view to top
+      document.querySelector('.view-scroll-container').scrollTop = 0;
+
+      // Hook calls for specific views
+      if (screenName === 'home') updateHomeDashboardUI();
+      if (screenName === 'shop') renderShopCatalog('all');
+      if (screenName === 'wardrobe') renderWardrobeUI();
+      if (screenName === 'room') renderRoomUI();
+      if (screenName === 'stages') renderStagesListUI();
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function updateHUD() {
+      document.getElementById('hudCoinsText').textContent = GAME.coins.toLocaleString();
+      document.getElementById('hudLevelBadge').textContent = GAME.level;
+      document.getElementById('hudPlayerTitle').textContent = getPlayerTitle(GAME.level);
+      const expPercent = Math.min(100, Math.round((GAME.exp / GAME.expMax) * 100));
+      document.getElementById('hudExpBarFill').style.width = `${expPercent}%`;
+
+      // Update 6 stats
+      document.getElementById('statHp').textContent = GAME.stats.hp;
+      document.getElementById('statFocus').textContent = GAME.stats.focus;
+      document.getElementById('statSpeed').textContent = GAME.stats.speed;
+      document.getElementById('statCooking').textContent = GAME.stats.cooking;
+      document.getElementById('statSense').textContent = GAME.stats.sense;
+      document.getElementById('statAffinity').textContent = GAME.stats.affinity;
+
+      // Best Scores on games view
+      document.getElementById('bestScore_cafe').textContent = GAME.bestScores.cafe.toLocaleString();
+      document.getElementById('bestScore_baking').textContent = GAME.bestScores.baking.toLocaleString();
+      document.getElementById('bestScore_makeup').textContent = GAME.bestScores.makeup.toLocaleString();
+      document.getElementById('bestScore_fashion').textContent = GAME.bestScores.fashion.toLocaleString();
+      document.getElementById('bestScore_cleanup').textContent = GAME.bestScores.cleanup.toLocaleString();
+      document.getElementById('bestScore_market').textContent = GAME.bestScores.market.toLocaleString();
+    }
+
+    function getPlayerTitle(level) {
+      if (level >= 12) return '그랜드 마스터 가니 👑';
+      if (level >= 8) return '스타 뷰티 디렉터 ✨';
+      if (level >= 5) return '탑 클래스 스타일리스트 🎀';
+      if (level >= 3) return '일류 파티시에 🎂';
+      return '수습 견습생 🌱';
+    }
+
+    function updateHomeDashboardUI() {
+      updateHUD();
+      renderMissionsList();
+
+      const stageInfo = STAGES_LIST.find(s => s.id === GAME.currentStage) || STAGES_LIST[0];
+      document.getElementById('currentStageBadge').textContent = `STAGE ${stageInfo.id}`;
+      document.getElementById('currentStageTitle').textContent = `${stageInfo.name.split(':')[1] || stageInfo.name} ${stageInfo.icon}`;
+    }
+
+    function renderMissionsList() {
+      const box = document.getElementById('dailyMissionsContainer');
+      box.innerHTML = '';
+      let doneCount = 0;
+
+      GAME.missions.forEach((m, idx) => {
+        if (m.claimed) doneCount++;
+        const row = document.createElement('div');
+        row.className = 'mission-item-row';
+        const isReady = m.current >= m.goal && !m.claimed;
+
+        row.innerHTML = `
+          <div class="mission-info">
+            <h5>${m.title}</h5>
+            <p>진행도: ${m.current}/${m.goal} (보상: 🪙 ${m.reward})</p>
+          </div>
+          <button class="btn-claim-mission ${m.claimed ? 'completed' : ''}" onclick="claimMissionReward(${idx})">
+            ${m.claimed ? '완료됨 ✓' : isReady ? '보상 받기!' : '진행 중'}
+          </button>
+        `;
+        box.appendChild(row);
+      });
+
+      document.getElementById('missionsProgressSummary').textContent = `${doneCount}/${GAME.missions.length} 완료`;
+    }
+
+    function claimMissionReward(idx) {
+      const m = GAME.missions[idx];
+      if (m.claimed) return;
+      if (m.current < m.goal) {
+        showToast('아직 미션을 완료하지 못했어요! 조금만 더 힘내세요 🎯');
+        return;
+      }
+      playSound('success');
+      m.claimed = true;
+      addCoins(m.reward);
+      addExp(35);
+      showToast(`🎉 미션 보상으로 🪙 ${m.reward} 코인을 획득했습니다!`);
+      updateHomeDashboardUI();
+      saveGameState();
+    }
+
+    function interactWithGani() {
+      playSound('tap');
+      const messages = [
+        '가니: "오늘도 드림 타운에서 멋진 하루를 시작해봐요! ✨"',
+        '가니: "미니게임을 클리어하면 내 능력치가 쑥쑥 자라나요!"',
+        '가니: "상점에 예쁜 옷이 새로 들어왔대요! 구경 가볼까요?"',
+        '가니: "항상 곁에 있어줘서 고마워요 💕"'
+      ];
+      showToast(messages[Math.floor(Math.random() * messages.length)]);
+    }
+
+    function interactWithPet() {
+      playSound('tap');
+      const petBubble = document.getElementById('petSpeechBubble');
+      const quotes = ['당근 최고! 🥕', '가니 짱짱! ✨', '오늘도 화이팅! 🐰', '코인 많이 모으자! 🪙'];
+      petBubble.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+
+    function addCoins(amount) {
+      GAME.coins += amount;
+      updateHUD();
+      saveGameState();
+    }
+
+    function addExp(amount) {
+      GAME.exp += amount;
+      if (GAME.exp >= GAME.expMax) {
+        GAME.exp -= GAME.expMax;
+        GAME.level += 1;
+        GAME.expMax = Math.round(GAME.expMax * 1.35);
+        playSound('fanfare');
+        showToast(`🎊 LEVEL UP! 가니가 Lv.${GAME.level} (${getPlayerTitle(GAME.level)})이 되었습니다!`);
+        // Level up bonus stats
+        GAME.stats.hp += 2;
+        GAME.stats.focus += 2;
+        GAME.stats.speed += 2;
+        GAME.stats.cooking += 2;
+        GAME.stats.sense += 2;
+        GAME.stats.affinity += 2;
+      }
+      updateHUD();
+      saveGameState();
+    }
+
+    /* ==========================================================================
+       6. SHOP & INVENTORY SYSTEM
+       ========================================================================== */
+    let currentShopCategory = 'all';
+
+    function filterShopCategory(cat) {
+      playSound('tap');
+      currentShopCategory = cat;
+      document.querySelectorAll('.cat-pill-btn').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      renderShopCatalog(cat);
+    }
+
+    function renderShopCatalog(cat) {
+      document.getElementById('shopCoinsDisplay').textContent = GAME.coins.toLocaleString();
+      const grid = document.getElementById('shopCatalogGrid');
+      grid.innerHTML = '';
+
+      const items = ITEM_CATALOG.filter(it => cat === 'all' || it.cat === cat);
+      items.forEach(item => {
+        const isOwned = GAME.ownedItems.includes(item.id);
+        const card = document.createElement('div');
+        card.className = 'item-shop-card';
+
+        card.innerHTML = `
+          <div class="item-icon-box">${item.icon}</div>
+          <div class="item-shop-name">${item.name}</div>
+          <div class="item-shop-price">${item.price === 0 ? '기본 소장' : `🪙 ${item.price.toLocaleString()}`}</div>
+          <button class="btn-buy-item ${isOwned ? 'owned' : ''}" onclick="purchaseShopItem('${item.id}')">
+            ${isOwned ? '보유 중 ✓' : '구매하기'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function purchaseShopItem(itemId) {
+      const item = ITEM_CATALOG.find(i => i.id === itemId);
+      if (!item) return;
+      if (GAME.ownedItems.includes(itemId)) {
+        showToast('이미 보유하고 있는 아이템입니다!');
+        return;
+      }
+      if (GAME.coins < item.price) {
+        playSound('error');
+        showToast(`코인이 부족합니다! (보유: 🪙${GAME.coins} / 필요: 🪙${item.price})`);
+        return;
+      }
+
+      playSound('success');
+      GAME.coins -= item.price;
+      GAME.ownedItems.push(itemId);
+
+      // Stat bonus for specific items
+      if (item.cat === 'food') {
+        GAME.stats.hp += 3;
+        GAME.stats.affinity += 2;
+      }
+
+      showToast(`🎉 '${item.name}' 구매 완료! 옷장/방꾸미기에서 확인하세요.`);
+      renderShopCatalog(currentShopCategory);
+      updateHUD();
+      saveGameState();
+    }
+
+    /* ==========================================================================
+       7. WARDROBE (CLOTHES DRESS UP) SYSTEM
+       ========================================================================== */
+    function renderWardrobeUI() {
+      // Sync wardrobe preview SVG with current avatar
+      const clone = document.getElementById('lumiAvatarSvg').innerHTML;
+      document.getElementById('wardrobeAvatarPreviewSvg').innerHTML = clone;
+
+      const grid = document.getElementById('wardrobeOwnedGrid');
+      grid.innerHTML = '';
+
+      const ownedWearables = ITEM_CATALOG.filter(it => GAME.ownedItems.includes(it.id) && ['clothes', 'hair', 'acc', 'shoes', 'bag'].includes(it.cat));
+      ownedWearables.forEach(item => {
+        const isEquipped = Object.values(GAME.equipped).includes(item.id);
+        const card = document.createElement('div');
+        card.className = 'item-shop-card';
+
+        card.innerHTML = `
+          <div class="item-icon-box">${item.icon}</div>
+          <div class="item-shop-name">${item.name}</div>
+          <button class="btn-buy-item ${isEquipped ? 'owned' : ''}" onclick="equipWardrobeItem('${item.id}', '${item.cat}')">
+            ${isEquipped ? '착용 중 ✨' : '착용하기'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function equipWardrobeItem(itemId, category) {
+      playSound('tap');
+      GAME.equipped[category] = itemId;
+      showToast(`아이템을 착용했습니다!`);
+      renderWardrobeUI();
+      saveGameState();
+    }
+
+    /* ==========================================================================
+       8. ROOM DECORATION SYSTEM
+       ========================================================================== */
+    function renderRoomUI() {
+      const grid = document.getElementById('roomOwnedFurnitureGrid');
+      grid.innerHTML = '';
+
+      const roomItems = ITEM_CATALOG.filter(it => it.cat === 'room');
+      roomItems.forEach(item => {
+        const isOwned = GAME.ownedItems.includes(item.id);
+        const card = document.createElement('div');
+        card.className = 'item-shop-card';
+
+        card.innerHTML = `
+          <div class="item-icon-box">${item.icon}</div>
+          <div class="item-shop-name">${item.name}</div>
+          <button class="btn-buy-item ${isOwned ? 'owned' : ''}" onclick="${isOwned ? `togglePlaceRoomItem('${item.id}')` : `navToScreen('shop')`}">
+            ${isOwned ? '방에 배치 완료 ✓' : '상점에서 구매'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function togglePlaceRoomItem(itemId) {
+      playSound('tap');
+      showToast('가구가 가니의 방에 예쁘게 배치되었습니다! 🛋️');
+    }
+
+    /* ==========================================================================
+       9. STAGES LIST VIEW
+       ========================================================================== */
+    function renderStagesListUI() {
+      const grid = document.getElementById('stagesListGrid');
+      grid.innerHTML = '';
+
+      STAGES_LIST.forEach(st => {
+        const isUnlocked = GAME.level >= st.reqLevel;
+        const isCurrent = GAME.currentStage === st.id;
+        const row = document.createElement('div');
+        row.className = 'btn-diff-tier';
+        row.style.borderColor = isCurrent ? 'var(--color-primary-pink)' : 'var(--color-brown)';
+        row.style.background = isCurrent ? '#FFF0F4' : '#FFFFFF';
+
+        row.innerHTML = `
+          <div>
+            <div style="font-size: 14px; font-weight: 800; color: ${isUnlocked ? 'var(--color-brown)' : '#999'};">
+              ${st.icon} ${st.name} ${isCurrent ? '📍 현재 지역' : ''}
+            </div>
+            <div style="font-size: 10px; color: var(--color-brown-light);">${st.desc}</div>
+          </div>
+          <div>
+            ${isUnlocked 
+              ? `<button class="btn-claim-mission" onclick="selectStageLocation(${st.id})">${isCurrent ? '탐방 중' : '이동하기'}</button>` 
+              : `<span style="font-size: 11px; font-weight: 800; color: #D93B66;">🔒 Lv.${st.reqLevel}</span>`}
+          </div>
+        `;
+        grid.appendChild(row);
+      });
+    }
+
+    function selectStageLocation(stageId) {
+      playSound('tap');
+      GAME.currentStage = stageId;
+      showToast(`'STAGE ${stageId}'(으)로 이동했습니다!`);
+      renderStagesListUI();
+      saveGameState();
+    }
+
+    /* ==========================================================================
+       10. MINI-GAME CONTROLLER & DIFFICULTY MODAL
+       ========================================================================== */
+    let selectedGameKey = null;
+    let selectedDifficulty = 'normal'; // easy | normal | hard | expert
+
+    function openDifficultyModal(gameKey) {
+      playSound('tap');
+      selectedGameKey = gameKey;
+      const gameTitles = {
+        cafe: '미니게임 1: 카페 러시',
+        baking: '미니게임 2: 베이킹 마스터',
+        makeup: '미니게임 3: 메이크업 살롱',
+        fashion: '미니게임 4: 패션 코디',
+        cleanup: '미니게임 5: 방 청소 분류',
+        market: '미니게임 6: 장보기 기억'
+      };
+      document.getElementById('diffModalTitle').textContent = gameTitles[gameKey] || '미니게임 난이도';
+      document.getElementById('modalDifficulty').classList.add('open');
+    }
+
+    function closeDifficultyModal() {
+      document.getElementById('modalDifficulty').classList.remove('open');
+    }
+
+    function startSelectedGameWithDiff(diff) {
+      selectedDifficulty = diff;
+      closeDifficultyModal();
+      launchMiniGame(selectedGameKey, diff);
+    }
+
+    function launchMiniGame(gameKey, diff) {
+      playSound('fanfare');
+      // Hide all arenas first
+      document.querySelectorAll('.minigame-play-screen').forEach(a => a.classList.remove('active'));
+
+      if (gameKey === 'cafe') startCafeGame(diff);
+      if (gameKey === 'baking') startBakingGame(diff);
+      if (gameKey === 'makeup') startMakeupGame(diff);
+      if (gameKey === 'fashion') startFashionGame(diff);
+      if (gameKey === 'cleanup') startCleanupGame(diff);
+      if (gameKey === 'market') startMarketGame(diff);
+    }
+
+    function quitCurrentMiniGame() {
+      if (confirm('게임을 포기하고 메인으로 돌아가시겠습니까?')) {
+        clearInterval(activeGameTimer);
+        document.querySelectorAll('.minigame-play-screen').forEach(a => a.classList.remove('active'));
+      }
+    }
+
+    /* Common Timer & Game Variables */
+    let activeGameTimer = null;
+    let currentGameScore = 0;
+    let currentCombo = 0;
+
+    /* ==========================================================================
+       11. MINI-GAME 1: CAFE RUSH IMPLEMENTATION
+       ========================================================================== */
+    let cafeCustomers = [];
+    let currentCafeCup = [];
+    const CAFE_RECIPES = {
+      '아이스 아메리카노': ['cup', 'ice', 'espresso'],
+      '딸기라떼': ['cup', 'strawberry', 'milk', 'ice'],
+      '말차라떼': ['cup', 'matcha', 'milk', 'ice'],
+      '초코 프라페': ['cup', 'choco', 'milk', 'ice', 'whip', 'cherry']
+    };
+
+    function startCafeGame(diff) {
+      document.getElementById('arenaCafe').classList.add('active');
+      currentGameScore = 0;
+      currentCombo = 0;
+      currentCafeCup = [];
+      updateCafeScoreUI();
+      resetCurrentCafeCup();
+
+      const timeLimit = diff === 'easy' ? 55 : diff === 'normal' ? 45 : diff === 'hard' ? 35 : 25;
+      let timeLeft = timeLimit + Math.floor(GAME.stats.speed * 0.3); // Speed stat bonus!
+
+      document.getElementById('cafeTimerVal').textContent = `${timeLeft}s`;
+
+      // Spawn initial customers
+      cafeCustomers = [];
+      const customerCount = diff === 'easy' ? 2 : diff === 'normal' ? 3 : 4;
+      for (let i = 0; i < customerCount; i++) {
+        spawnCafeCustomer();
+      }
+      renderCafeCustomers();
+
+      clearInterval(activeGameTimer);
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('cafeTimerVal').textContent = `${timeLeft}s`;
+
+        // Decrease customer patience
+        cafeCustomers.forEach(c => {
+          c.patience -= (diff === 'expert' ? 3 : 2);
+        });
+
+        // Filter expired
+        cafeCustomers = cafeCustomers.filter(c => c.patience > 0);
+        while (cafeCustomers.length < customerCount) {
+          spawnCafeCustomer();
+        }
+        renderCafeCustomers();
+
+        if (timeLeft <= 0) {
+          clearInterval(activeGameTimer);
+          finishMiniGame('cafe', currentGameScore, '요리 실력');
+        }
+      }, 1000);
+    }
+
+    function spawnCafeCustomer() {
+      const names = Object.keys(CAFE_RECIPES);
+      const chosen = names[Math.floor(Math.random() * names.length)];
+      const avatars = ['👧', '👦', '👩', '👨', '👵', '🧓'];
+      cafeCustomers.push({
+        id: 'cust_' + Math.random(),
+        avatar: avatars[Math.floor(Math.random() * avatars.length)],
+        drinkName: chosen,
+        patience: 100
+      });
+    }
+
+    function renderCafeCustomers() {
+      const row = document.getElementById('cafeCustomersRow');
+      row.innerHTML = '';
+      cafeCustomers.forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = `customer-bubble-card ${idx === 0 ? 'active' : ''}`;
+        const recipeSteps = CAFE_RECIPES[c.drinkName].map(ing => getCafeIngName(ing)).join(' ➔ ');
+
+        card.innerHTML = `
+          <div class="cust-avatar">${c.avatar}</div>
+          <div class="cust-order-title">${c.drinkName}</div>
+          <div class="cust-recipe-hint">${recipeSteps}</div>
+          <div class="cust-patience-bar">
+            <div class="cust-patience-fill" style="width: ${c.patience}%; background: ${c.patience < 30 ? '#D93B66' : '#4ECEB3'};"></div>
+          </div>
+        `;
+        row.appendChild(card);
+      });
+    }
+
+    function getCafeIngName(key) {
+      const names = {
+        cup: '컵', ice: '얼음', espresso: '샷', milk: '우유', strawberry: '딸기', matcha: '말차', choco: '초코', whip: '휘핑', cherry: '체리'
+      };
+      return names[key] || key;
+    }
+
+    function addCafeIng(ing) {
+      playSound('tap');
+      currentCafeCup.push(ing);
+      document.getElementById('currentAssembledText').textContent = currentCafeCup.map(i => getCafeIngName(i)).join(' + ');
+    }
+
+    function resetCurrentCafeCup() {
+      currentCafeCup = [];
+      document.getElementById('currentAssembledText').textContent = '빈 컵';
+    }
+
+    function submitCafeDrink() {
+      if (cafeCustomers.length === 0) return;
+      const targetOrder = cafeCustomers[0].drinkName;
+      const required = CAFE_RECIPES[targetOrder];
+
+      // Exact order check
+      const isMatch = required.length === currentCafeCup.length && required.every((val, idx) => val === currentCafeCup[idx]);
+
+      if (isMatch) {
+        playSound('success');
+        currentCombo++;
+        const comboBonus = currentCombo >= 3 ? currentCombo * 100 : 0;
+        const statCookingBonus = GAME.stats.cooking * 10;
+        const gain = 500 + comboBonus + statCookingBonus;
+        currentGameScore += gain;
+
+        // Show Combo
+        if (currentCombo >= 2) {
+          const popup = document.getElementById('cafeComboPopup');
+          popup.textContent = `COMBO ×${currentCombo} 🔥 (+${comboBonus})`;
+          popup.classList.add('show');
+          setTimeout(() => popup.classList.remove('show'), 1200);
+        }
+
+        showToast(`정확하게 서빙했습니다! +${gain}점 ☕`);
+        cafeCustomers.shift();
+        spawnCafeCustomer();
+        renderCafeCustomers();
+        resetCurrentCafeCup();
+        updateCafeScoreUI();
+
+        // Daily mission hook
+        const m1 = GAME.missions.find(m => m.id === 'm1');
+        if (m1) m1.current++;
+      } else {
+        playSound('error');
+        currentCombo = 0;
+        currentGameScore = Math.max(0, currentGameScore - 200);
+        showToast('레시피 순서가 틀렸습니다! (-200점) 😢');
+        resetCurrentCafeCup();
+        updateCafeScoreUI();
+      }
+    }
+
+    function updateCafeScoreUI() {
+      document.getElementById('cafeScoreVal').textContent = currentGameScore.toLocaleString();
+    }
+
+    /* ==========================================================================
+       12. MINI-GAME 2: BAKING MASTER IMPLEMENTATION
+       ========================================================================== */
+    let bakingStep = 1;
+    let bakingMixClicks = 0;
+    let ovenInterval = null;
+    let ovenPos = 0;
+    let ovenDir = 1;
+
+    function startBakingGame(diff) {
+      document.getElementById('arenaBaking').classList.add('active');
+      currentGameScore = 0;
+      bakingStep = 1;
+      bakingMixClicks = 0;
+      document.getElementById('bakingScoreVal').textContent = '0';
+
+      const timeLimit = diff === 'easy' ? 60 : diff === 'normal' ? 50 : 35;
+      let timeLeft = timeLimit;
+      document.getElementById('bakingTimerVal').textContent = `${timeLeft}s`;
+
+      setupBakingStep1();
+
+      clearInterval(activeGameTimer);
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('bakingTimerVal').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(activeGameTimer);
+          if (ovenInterval) clearInterval(ovenInterval);
+          finishMiniGame('baking', currentGameScore, '요리 실력');
+        }
+      }, 1000);
+    }
+
+    function setupBakingStep1() {
+      bakingStep = 1;
+      bakingMixClicks = 0;
+      document.getElementById('bakingStepTitle').textContent = 'STEP 1: 반죽 휘젓기 (볼을 터치해 10번 섞으세요!)';
+      document.getElementById('bakingMainVisual').textContent = '🥣';
+      document.getElementById('ovenTimingWrap').style.display = 'none';
+
+      const optionsRow = document.getElementById('bakingOptionsRow');
+      optionsRow.innerHTML = `
+        <button class="btn-serve-drink" onclick="clickBakeMix()">반죽 젓기! (<span id="bakeMixCount">0</span>/10)</button>
+      `;
+    }
+
+    function clickBakeMix() {
+      playSound('pop');
+      bakingMixClicks++;
+      document.getElementById('bakeMixCount').textContent = bakingMixClicks;
+      if (bakingMixClicks >= 10) {
+        playSound('chime');
+        currentGameScore += 1000;
+        document.getElementById('bakingScoreVal').textContent = currentGameScore;
+        setupBakingStep2();
+      }
+    }
+
+    function setupBakingStep2() {
+      bakingStep = 2;
+      document.getElementById('bakingStepTitle').textContent = 'STEP 2: 오븐 타이밍 굽기 (녹색 구간에서 정지!)';
+      document.getElementById('bakingMainVisual').textContent = '🔥';
+      document.getElementById('bakingOptionsRow').innerHTML = '';
+      document.getElementById('ovenTimingWrap').style.display = 'block';
+
+      ovenPos = 0;
+      ovenDir = 2.5;
+      const needle = document.getElementById('ovenNeedle');
+
+      if (ovenInterval) clearInterval(ovenInterval);
+      ovenInterval = setInterval(() => {
+        ovenPos += ovenDir;
+        if (ovenPos > 95) ovenDir = -2.5;
+        if (ovenPos < 0) ovenDir = 2.5;
+        needle.style.left = `${ovenPos}%`;
+      }, 25);
+    }
+
+    function stopOvenTiming() {
+      if (ovenInterval) clearInterval(ovenInterval);
+      document.getElementById('ovenTimingWrap').style.display = 'none';
+
+      // Sweet zone is 65% to 85%
+      if (ovenPos >= 65 && ovenPos <= 85) {
+        playSound('success');
+        currentGameScore += 2500;
+        showToast('완벽하게 황금빛으로 구워졌습니다! (S등급 타이밍!) ✨');
+      } else {
+        playSound('error');
+        currentGameScore += 800;
+        showToast('살짝 오버쿡 되었지만 케이크가 구워졌습니다! (B등급) 🔥');
+      }
+      document.getElementById('bakingScoreVal').textContent = currentGameScore;
+      setupBakingStep3();
+    }
+
+    function setupBakingStep3() {
+      bakingStep = 3;
+      document.getElementById('bakingStepTitle').textContent = 'STEP 3: 크림 선택 & 과일 데코레이션';
+      document.getElementById('bakingMainVisual').textContent = '🎂';
+
+      const optionsRow = document.getElementById('bakingOptionsRow');
+      optionsRow.innerHTML = `
+        <button class="btn-cafe-ing" onclick="finishBakeCake('딸기 크림', 1500)">🍓 생딸기 크림</button>
+        <button class="btn-cafe-ing" onclick="finishBakeCake('초콜릿 가나슈', 1200)">🍫 초콜릿 가나슈</button>
+        <button class="btn-cafe-ing" onclick="finishBakeCake('말차 마스카포네', 1400)">🍵 말차 마스카포네</button>
+      `;
+    }
+
+    function finishBakeCake(creamName, pts) {
+      playSound('fanfare');
+      currentGameScore += pts;
+      document.getElementById('bakingScoreVal').textContent = currentGameScore;
+      clearInterval(activeGameTimer);
+
+      // Mission hook for Baking A grade
+      const m2 = GAME.missions.find(m => m.id === 'm2');
+      if (m2 && currentGameScore >= 3500) m2.current = 1;
+
+      finishMiniGame('baking', currentGameScore, '요리 실력');
+    }
+
+    /* ==========================================================================
+       13. MINI-GAME 3: MAKEUP MEMORY IMPLEMENTATION
+       ========================================================================== */
+    let targetMakeup = { lip: 'pink', blush: 'coral', eye: 'glitter' };
+    let playerMakeup = { lip: null, blush: null, eye: null };
+
+    function startMakeupGame(diff) {
+      document.getElementById('arenaMakeup').classList.add('active');
+      currentGameScore = 0;
+      playerMakeup = { lip: null, blush: null, eye: null };
+      updateMakeupSelectionUI();
+
+      // Random target
+      const lips = ['pink', 'red', 'coral'];
+      const blushes = ['pink', 'coral', 'rose'];
+      const eyes = ['glitter', 'brown', 'gold'];
+
+      targetMakeup = {
+        lip: lips[Math.floor(Math.random() * lips.length)],
+        blush: blushes[Math.floor(Math.random() * blushes.length)],
+        eye: eyes[Math.floor(Math.random() * eyes.length)]
+      };
+
+      document.getElementById('targetStyleDetails').innerHTML = `
+        • 립: ${targetMakeup.lip === 'pink' ? '핑크 립' : targetMakeup.lip === 'red' ? '레드 립' : '코랄 립'}<br>
+        • 블러셔: ${targetMakeup.blush === 'pink' ? '핑크 블러셔' : targetMakeup.blush === 'coral' ? '코랄 블러셔' : '로즈 블러셔'}<br>
+        • 아이섀도: ${targetMakeup.eye === 'glitter' ? '핑크 글리터' : targetMakeup.eye === 'brown' ? '음영 브라운' : '골드 샴페인'}
+      `;
+
+      // Show memory overlay for 3 seconds
+      const overlay = document.getElementById('makeupMemoryOverlay');
+      overlay.style.display = 'flex';
+
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, diff === 'expert' ? 1800 : 3200);
+
+      const timeLimit = diff === 'easy' ? 40 : 30;
+      let timeLeft = timeLimit;
+      document.getElementById('makeupTimerVal').textContent = `${timeLeft}s`;
+
+      clearInterval(activeGameTimer);
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('makeupTimerVal').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(activeGameTimer);
+          submitMakeupCheck();
+        }
+      }, 1000);
+    }
+
+    function selectMakeupPiece(type, val) {
+      playSound('tap');
+      playerMakeup[type] = val;
+      updateMakeupSelectionUI();
+    }
+
+    function updateMakeupSelectionUI() {
+      document.getElementById('makeupCurrentSelectionText').textContent = 
+        `립: ${playerMakeup.lip || '미선택'} | 블러셔: ${playerMakeup.blush || '미선택'} | 아이: ${playerMakeup.eye || '미선택'}`;
+    }
+
+    function submitMakeupCheck() {
+      clearInterval(activeGameTimer);
+      let matchCount = 0;
+      if (playerMakeup.lip === targetMakeup.lip) matchCount++;
+      if (playerMakeup.blush === targetMakeup.blush) matchCount++;
+      if (playerMakeup.eye === targetMakeup.eye) matchCount++;
+
+      currentGameScore = matchCount * 1500 + (GAME.stats.sense * 20);
+      finishMiniGame('makeup', currentGameScore, '센스');
+    }
+
+    /* ==========================================================================
+       14. MINI-GAME 4: FASHION STYLIST IMPLEMENTATION
+       ========================================================================== */
+    let fashionPicked = [];
+
+    function startFashionGame(diff) {
+      document.getElementById('arenaFashion').classList.add('active');
+      currentGameScore = 0;
+      fashionPicked = [];
+      document.getElementById('fashionScoreVal').textContent = '0';
+
+      const itemsGrid = document.getElementById('fashionPickItemsGrid');
+      itemsGrid.innerHTML = '';
+
+      const options = [
+        { id: 'f1', name: '핑크 리본 드레스', icon: '👗', tags: ['pink', 'ribbon'] },
+        { id: 'f2', name: '블랙 정장 수트', icon: '👔', tags: ['chic'] },
+        { id: 'f3', name: '큐트 하트 백', icon: '👜', tags: ['bag', 'pink'] },
+        { id: 'f4', name: '로퍼 단화', icon: '👞', tags: ['shoes'] },
+        { id: 'f5', name: '리본 머리띠', icon: '🎀', tags: ['ribbon', 'pink'] },
+        { id: 'f6', name: '선글라스', icon: '🕶️', tags: ['chic'] }
+      ];
+
+      options.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.className = 'btn-cafe-ing';
+        btn.onclick = () => {
+          playSound('tap');
+          btn.style.borderColor = '#FF7096';
+          btn.style.background = '#FFF0F4';
+          fashionPicked.push(opt);
+        };
+        btn.innerHTML = `<span class="ing-icon">${opt.icon}</span><span class="ing-name">${opt.name}</span>`;
+        itemsGrid.appendChild(btn);
+      });
+
+      let timeLeft = diff === 'easy' ? 40 : 25;
+      document.getElementById('fashionTimerVal').textContent = `${timeLeft}s`;
+
+      clearInterval(activeGameTimer);
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('fashionTimerVal').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(activeGameTimer);
+          submitFashionCheck();
+        }
+      }, 1000);
+    }
+
+    function submitFashionCheck() {
+      clearInterval(activeGameTimer);
+      let score = 500;
+      const allTags = fashionPicked.flatMap(p => p.tags);
+      if (allTags.includes('pink')) score += 1200;
+      if (allTags.includes('ribbon')) score += 1200;
+      if (allTags.includes('bag')) score += 1200;
+      score += (GAME.stats.sense * 30);
+
+      currentGameScore = score;
+      finishMiniGame('fashion', currentGameScore, '센스');
+    }
+
+    /* ==========================================================================
+       15. MINI-GAME 5: ROOM CLEANUP SORT IMPLEMENTATION
+       ========================================================================== */
+    let cleanupItems = [];
+    let selectedCleanupItem = null;
+
+    function startCleanupGame(diff) {
+      document.getElementById('arenaCleanup').classList.add('active');
+      currentGameScore = 0;
+      document.getElementById('cleanupScoreVal').textContent = '0';
+
+      const arena = document.getElementById('cleanupRoomArena');
+      arena.innerHTML = '';
+      cleanupItems = [];
+
+      const types = [
+        { type: 'trash', icon: '🧃' },
+        { type: 'trash', icon: '🍌' },
+        { type: 'toy', icon: '🧸' },
+        { type: 'toy', icon: '🚗' },
+        { type: 'book', icon: '📖' },
+        { type: 'book', icon: '📚' }
+      ];
+
+      const count = diff === 'easy' ? 6 : diff === 'normal' ? 9 : 12;
+      for (let i = 0; i < count; i++) {
+        const itemObj = types[Math.floor(Math.random() * types.length)];
+        const el = document.createElement('div');
+        el.textContent = itemObj.icon;
+        el.style.position = 'absolute';
+        el.style.fontSize = '32px';
+        el.style.left = `${Math.random() * 75 + 10}%`;
+        el.style.top = `${Math.random() * 60 + 15}%`;
+        el.style.cursor = 'pointer';
+        el.style.transition = 'transform 0.15s ease';
+
+        el.onclick = () => {
+          playSound('tap');
+          if (selectedCleanupItem) selectedCleanupItem.el.style.transform = 'scale(1)';
+          selectedCleanupItem = { el, type: itemObj.type };
+          el.style.transform = 'scale(1.4)';
+        };
+
+        arena.appendChild(el);
+        cleanupItems.push(el);
+      }
+
+      let timeLeft = diff === 'easy' ? 45 : 30;
+      document.getElementById('cleanupTimerVal').textContent = `${timeLeft}s`;
+
+      clearInterval(activeGameTimer);
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('cleanupTimerVal').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(activeGameTimer);
+          finishMiniGame('cleanup', currentGameScore, '속도');
+        }
+      }, 1000);
+    }
+
+    function depositCleanItem(targetBin) {
+      if (!selectedCleanupItem) {
+        showToast('방 안에 흩어진 물건을 먼저 터치하세요!');
+        return;
+      }
+
+      if (selectedCleanupItem.type === targetBin) {
+        playSound('success');
+        currentGameScore += 400;
+        document.getElementById('cleanupScoreVal').textContent = currentGameScore;
+        selectedCleanupItem.el.remove();
+        cleanupItems = cleanupItems.filter(el => el !== selectedCleanupItem.el);
+        selectedCleanupItem = null;
+
+        if (cleanupItems.length === 0) {
+          clearInterval(activeGameTimer);
+          currentGameScore += 2000; // All clear bonus
+          finishMiniGame('cleanup', currentGameScore, '속도');
+        }
+      } else {
+        playSound('error');
+        showToast('잘못된 상자입니다! 쓰레기/장난감/책을 구별하세요.');
+      }
+    }
+
+    /* ==========================================================================
+       16. MINI-GAME 6: SUPERMARKET MEMORY IMPLEMENTATION
+       ========================================================================== */
+    let marketTargetList = [];
+    let marketFound = [];
+
+    function startMarketGame(diff) {
+      document.getElementById('arenaMarket').classList.add('active');
+      currentGameScore = 0;
+      marketFound = [];
+
+      const allMarketPool = [
+        { id: 'apple', name: '사과', icon: '🍎' },
+        { id: 'milk', name: '우유', icon: '🥛' },
+        { id: 'bread', name: '바게트', icon: '🥖' },
+        { id: 'cheese', name: '치즈', icon: '🧀' },
+        { id: 'cake', name: '조각케이크', icon: '🍰' },
+        { id: 'egg', name: '달걀', icon: '🥚' },
+        { id: 'banana', name: '바나나', icon: '🍌' },
+        { id: 'donut', name: '도넛', icon: '🍩' },
+        { id: 'cookie', name: '쿠키', icon: '🍪' }
+      ];
+
+      const targetCount = diff === 'easy' ? 3 : diff === 'normal' ? 4 : 5;
+      const shuffled = [...allMarketPool].sort(() => 0.5 - Math.random());
+      marketTargetList = shuffled.slice(0, targetCount);
+
+      document.getElementById('marketTargetCount').textContent = targetCount;
+      document.getElementById('marketFoundCount').textContent = '0';
+      document.getElementById('marketTargetListNames').textContent = marketTargetList.map(i => i.name).join(', ');
+
+      // Shelf tiles
+      const shelfGrid = document.getElementById('marketShelfGrid');
+      shelfGrid.innerHTML = '';
+      allMarketPool.forEach(item => {
+        const tile = document.createElement('div');
+        tile.className = 'market-item-tile';
+        tile.innerHTML = `<span style="font-size:32px;">${item.icon}</span><span style="font-size:11px; font-weight:800;">${item.name}</span>`;
+        tile.onclick = () => {
+          playSound('tap');
+          tile.classList.toggle('selected');
+          if (marketFound.includes(item.id)) {
+            marketFound = marketFound.filter(id => id !== item.id);
+          } else {
+            marketFound.push(item.id);
+          }
+          document.getElementById('marketFoundCount').textContent = marketFound.length;
+        };
+        shelfGrid.appendChild(tile);
+      });
+
+      let timeLeft = diff === 'easy' ? 35 : 25;
+      document.getElementById('marketTimerVal').textContent = `${timeLeft}s`;
+
+      clearInterval(activeGameTimer);
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('marketTimerVal').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(activeGameTimer);
+          submitMarketCart();
+        }
+      }, 1000);
+    }
+
+    function submitMarketCart() {
+      clearInterval(activeGameTimer);
+      const targetIds = marketTargetList.map(i => i.id);
+      let correct = 0;
+      marketFound.forEach(id => {
+        if (targetIds.includes(id)) correct++;
+      });
+
+      currentGameScore = (correct * 1200) + (GAME.stats.focus * 25);
+      finishMiniGame('market', currentGameScore, '집중력');
+    }
+
+    /* ==========================================================================
+       17. MINI-GAME COMPLETION & RESULTS MODAL
+       ========================================================================== */
+    function finishMiniGame(gameKey, score, boostedStatName) {
+      playSound('fanfare');
+      // Hide arenas
+      document.querySelectorAll('.minigame-play-screen').forEach(a => a.classList.remove('active'));
+
+      // Grade calculation
+      let grade = 'C';
+      if (score >= 4000) grade = 'S';
+      else if (score >= 2800) grade = 'A';
+      else if (score >= 1800) grade = 'B';
+      else if (score >= 800) grade = 'C';
+      else grade = 'D';
+
+      // Check Best Record
+      let isNewBest = false;
+      if (score > (GAME.bestScores[gameKey] || 0)) {
+        GAME.bestScores[gameKey] = score;
+        isNewBest = true;
+      }
+
+      // Coin & Exp rewards scaled by score & difficulty
+      const diffMultiplier = selectedDifficulty === 'expert' ? 3.5 : selectedDifficulty === 'hard' ? 2.2 : selectedDifficulty === 'normal' ? 1.5 : 1.0;
+      const coinGain = Math.round((Math.max(50, Math.floor(score * 0.05))) * diffMultiplier);
+      const expGain = Math.round(score * 0.03);
+
+      // Stat Boost
+      if (boostedStatName === '요리 실력') GAME.stats.cooking += 1;
+      if (boostedStatName === '센스') GAME.stats.sense += 1;
+      if (boostedStatName === '속도') GAME.stats.speed += 1;
+      if (boostedStatName === '집중력') GAME.stats.focus += 1;
+
+      addCoins(coinGain);
+      addExp(expGain);
+
+      // Increment mission 3
+      const m3 = GAME.missions.find(m => m.id === 'm3');
+      if (m3) m3.current++;
+
+      // Populate Modal
+      document.getElementById('resultGradeBadge').textContent = grade;
+      document.getElementById('resultScoreValText').textContent = `${score.toLocaleString()} 점`;
+      document.getElementById('resultNewRecordText').textContent = isNewBest ? '🎉 최고 기록 갱신 (NEW BEST RECORD!)' : '';
+      document.getElementById('resultCoinRewardText').textContent = `+${coinGain} 🪙`;
+      document.getElementById('resultExpRewardText').textContent = `+${expGain} EXP`;
+      document.getElementById('resultStatRewardText').textContent = `+1 ${boostedStatName}`;
+
+      document.getElementById('modalResult').classList.add('open');
+      saveGameState();
+    }
+
+    function closeResultModalAndReturn() {
+      document.getElementById('modalResult').classList.remove('open');
+      navToScreen('home');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotice');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    /* ==========================================================================
+       18. INIT & EVENT LISTENERS
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSaveData();
+      initAmbientParticles();
+      updateHomeDashboardUI();
+
+      // Sound button toggle
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        GAME.soundEnabled = !GAME.soundEnabled;
+        document.getElementById('btnSoundToggle').textContent = GAME.soundEnabled ? '🔔' : '🔕';
+        showToast(GAME.soundEnabled ? '효과음이 켜졌습니다.' : '효과음이 꺼졌습니다.');
+      });
+    });
+  </script>
+</body>
+</html>

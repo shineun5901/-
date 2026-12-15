@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>GANI DRESS UP | 귀여운 무중력 옷 입히기 게임</title>
+  <meta name="description" content="중력이 없는 귀여운 파스텔 세계에서 펼쳐지는 3D 스타일 모바일 옷 입히기 게임! 둥둥 떠다니는 옷과 액세서리로 나만의 캐릭터를 자유롭게 꾸며보세요.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --color-lavender-light: #F6F3FF;
+      --color-lavender: #D8CEFE;
+      --color-lavender-deep: #A794FC;
+      --color-lavender-accent: #8768F8;
+      
+      --color-peach-light: #FFF2EE;
+      --color-peach: #FFD5CA;
+      --color-peach-dark: #FF9780;
+      
+      --color-mint-light: #EEFCF8;
+      --color-mint: #C4F5E8;
+      --color-mint-dark: #58D9B7;
+      
+      --color-butter-light: #FFFDEB;
+      --color-butter: #FFECA8;
+      --color-butter-dark: #F7CD46;
+
+      --color-pink-soft: #FFDEEB;
+      --color-pink-hot: #FF6FA5;
+      
+      --color-cloud-white: #FFFFFF;
+      --color-dark-purple: #2C2244;
+      --color-text-body: #504667;
+      --color-text-muted: #8E85A8;
+      
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 16px 36px rgba(135, 104, 248, 0.15), 0 4px 12px rgba(44, 34, 68, 0.05);
+
+      --font-display: 'Fredoka', 'Gaegu', 'Noto Sans KR', sans-serif;
+      --font-ui: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+
+      --phone-w: 430px;
+      --phone-h: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      background-color: #1F1735;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(216, 206, 254, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 213, 202, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(196, 245, 232, 0.18) 0%, transparent 60%);
+      font-family: var(--font-ui);
+      color: var(--color-dark-purple);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Outer Desktop Header Nav */
+    .outer-nav {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-link-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px) scale(1.03);
+      color: var(--color-butter);
+    }
+
+    /* Sound / BGM / Fullscreen Quick Toggles (Desktop Top Right) */
+    .outer-controls {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .icon-ctrl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .icon-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.1);
+    }
+
+    /* ==========================================================================
+       2. MOBILE DEVICE CONTAINER & PHONE FRAME
+       ========================================================================== */
+    .phone-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: var(--phone-w);
+      height: min(var(--phone-h), calc(100vh - 32px));
+      height: min(var(--phone-h), calc(100dvh - 32px));
+      border-radius: 46px;
+      background: #000;
+      padding: 10px;
+      box-shadow: 
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        0 0 40px rgba(167, 148, 252, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* Screen Inside Mobile Frame */
+    .game-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      background: linear-gradient(180deg, #E6DCFF 0%, #F5E8FF 30%, #FFE9F2 65%, #E3FAF4 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Dynamic Island & Status Bar */
+    .phone-status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 60;
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      font-family: var(--font-ui);
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 116px;
+      height: 26px;
+      background: #110D1D;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .island-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #251B38;
+      border: 1px solid #3F305A;
+    }
+    .island-lens {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #594480, #140C24);
+      border: 1px solid #4D396E;
+    }
+
+    /* Game Header Title & Subtitle */
+    .game-header {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      width: 100%;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+
+    .title-badge {
+      display: flex;
+      flex-direction: column;
+    }
+    .title-main {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--color-dark-purple);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+    }
+    .title-main span.sparkle {
+      display: inline-block;
+      animation: spinSlow 8s linear infinite;
+    }
+    .title-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-lavender-accent);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--color-dark-purple);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(135, 104, 248, 0.15);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .header-icon-btn:hover {
+      transform: scale(1.1);
+      background: #FFFFFF;
+    }
+    .header-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       3. ZERO-GRAVITY STAGE & FLOATING ENVIRONMENT
+       ========================================================================== */
+    .stage-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Floating Toys, Candies, Stars Background Canvas */
+    #spaceCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Floating Clouds & Nebulae */
+    .cloud-deco {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.65;
+      filter: blur(1px);
+      z-index: 1;
+      animation: floatSlow 12s ease-in-out infinite alternate;
+    }
+    .cloud-1 { top: 10%; left: -30px; width: 140px; }
+    .cloud-2 { top: 45%; right: -35px; width: 160px; animation-duration: 15s; }
+    .cloud-3 { bottom: 22%; left: -25px; width: 130px; animation-duration: 10s; }
+
+    /* Central Character Anchor */
+    .character-wrap {
+      position: relative;
+      width: 290px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      cursor: pointer;
+      animation: zeroGravityFloat 6s ease-in-out infinite;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .character-wrap:hover {
+      filter: drop-shadow(0 14px 28px rgba(135, 104, 248, 0.28));
+    }
+    .character-wrap:active {
+      transform: scale(0.96) translateY(-4px);
+    }
+
+    /* Floor/Shadow (Weightless Ambient Aura) */
+    .weightless-shadow {
+      position: absolute;
+      bottom: -15px;
+      width: 180px;
+      height: 24px;
+      background: radial-gradient(ellipse at center, rgba(167, 148, 252, 0.35) 0%, rgba(167, 148, 252, 0) 70%);
+      border-radius: 50%;
+      animation: shadowPulse 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Main SVG Doll Structure */
+    #dollSvg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 16px 32px rgba(92, 64, 153, 0.16));
+    }
+
+    /* Character Reaction Heart Pops */
+    .reaction-bubble {
+      position: absolute;
+      top: 15%;
+      right: 15%;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(255, 111, 165, 0.25);
+      border: 2px solid var(--color-pink-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-pink-hot);
+      font-family: var(--font-display);
+      opacity: 0;
+      transform: scale(0.5) translateY(10px);
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 40;
+    }
+    .reaction-bubble.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      animation: bubbleBounce 1.8s ease forwards;
+    }
+
+    /* ==========================================================================
+       4. FLOATING ITEMS IN ZERO-G (SCREEN PERIMETER ORBIT)
+       ========================================================================== */
+    .orbit-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .floating-item-orb {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 
+        0 10px 24px rgba(135, 104, 248, 0.22),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        0 0 16px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatOrb 5s ease-in-out infinite alternate;
+    }
+    .floating-item-orb:hover {
+      transform: scale(1.18);
+      background: #FFFFFF;
+      box-shadow: 
+        0 14px 30px rgba(135, 104, 248, 0.35),
+        0 0 22px rgba(255, 236, 168, 0.9);
+      z-index: 30;
+    }
+    .floating-item-orb:active {
+      transform: scale(0.92);
+    }
+
+    /* Equipped Glow & Badge on Orb */
+    .floating-item-orb.equipped {
+      border-color: var(--color-pink-hot);
+      box-shadow: 
+        0 0 0 3px rgba(255, 111, 165, 0.35),
+        0 12px 28px rgba(255, 111, 165, 0.3);
+      background: linear-gradient(135deg, #FFF0F5 0%, #FFFFFF 100%);
+    }
+    .floating-item-orb.equipped::after {
+      content: '✓';
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 18px;
+      height: 18px;
+      background: var(--color-pink-hot);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #FFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .orb-preview-svg {
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    /* Custom Floating Positions around Character */
+    .orb-pos-1 { top: 95px; left: 16px; animation-delay: 0s; }
+    .orb-pos-2 { top: 175px; left: 12px; animation-delay: 0.8s; }
+    .orb-pos-3 { top: 260px; left: 18px; animation-delay: 1.6s; }
+    .orb-pos-4 { top: 345px; left: 24px; animation-delay: 2.4s; }
+    
+    .orb-pos-5 { top: 95px; right: 16px; animation-delay: 0.4s; }
+    .orb-pos-6 { top: 175px; right: 12px; animation-delay: 1.2s; }
+    .orb-pos-7 { top: 260px; right: 18px; animation-delay: 2.0s; }
+    .orb-pos-8 { top: 345px; right: 24px; animation-delay: 2.8s; }
+
+    /* ==========================================================================
+       5. BOTTOM ACTION TOOLBAR (DRESS UP / RANDOM / RESET / SAVE)
+       ========================================================================== */
+    .bottom-toolbar {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 55;
+    }
+
+    .btn-action {
+      flex: 1;
+      height: 52px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(135, 104, 248, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--color-dark-purple);
+      font-family: var(--font-display);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-action .btn-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .btn-action .btn-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .btn-action:hover {
+      transform: translateY(-4px) scale(1.04);
+      background: #FFFFFF;
+      box-shadow: 0 14px 28px rgba(135, 104, 248, 0.25);
+    }
+    .btn-action:active {
+      transform: scale(0.94);
+    }
+
+    /* Primary Accent Button for DRESS UP */
+    .btn-action.btn-dressup {
+      flex: 1.25;
+      background: linear-gradient(135deg, #FF7FA6 0%, #FF5A90 100%);
+      color: #FFFFFF;
+      border-color: #FFA5C2;
+      box-shadow: 0 10px 26px rgba(255, 90, 144, 0.35);
+    }
+    .btn-action.btn-dressup:hover {
+      background: linear-gradient(135deg, #FF94B4 0%, #FF6D9E 100%);
+      box-shadow: 0 16px 32px rgba(255, 90, 144, 0.45);
+    }
+
+    /* Random Button Accent */
+    .btn-action.btn-random {
+      background: linear-gradient(135deg, #9F8AFF 0%, #8367F7 100%);
+      color: #FFFFFF;
+      border-color: #BFB0FF;
+      box-shadow: 0 10px 24px rgba(131, 103, 247, 0.3);
+    }
+    .btn-action.btn-random:hover {
+      background: linear-gradient(135deg, #B2A1FF 0%, #947BF9 100%);
+    }
+
+    /* Save Button Accent */
+    .btn-action.btn-save {
+      background: linear-gradient(135deg, #4EE1BA 0%, #30C8A0 100%);
+      color: #FFFFFF;
+      border-color: #8EF3D9;
+      box-shadow: 0 10px 24px rgba(48, 200, 160, 0.3);
+    }
+    .btn-action.btn-save:hover {
+      background: linear-gradient(135deg, #6CEBC9 0%, #3FDBB1 100%);
+    }
+
+    /* ==========================================================================
+       6. WARDROBE DRAWER SHEET (DRESS UP MODAL DRAWER)
+       ========================================================================== */
+    .wardrobe-drawer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 68%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-top-left-radius: 36px;
+      border-top-right-radius: 36px;
+      box-shadow: 0 -16px 40px rgba(78, 60, 126, 0.22);
+      border-top: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      z-index: 70;
+      transform: translateY(105%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wardrobe-drawer.open {
+      transform: translateY(0);
+    }
+
+    /* Drawer Pull Handle */
+    .drawer-header {
+      padding: 14px 20px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .drawer-handle {
+      width: 44px;
+      height: 5px;
+      background: #D9D2EC;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .drawer-title-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .drawer-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1EDFC;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--color-dark-purple);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .drawer-close-btn:hover {
+      background: #E3DCFA;
+      transform: scale(1.1);
+    }
+
+    /* 8 Category Tabs Scroll Bar */
+    .category-tabs-container {
+      width: 100%;
+      overflow-x: auto;
+      padding: 6px 16px 12px;
+      display: flex;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .category-tabs-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #F5F1FD;
+      border: 1.5px solid transparent;
+      color: var(--color-text-body);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cat-tab-btn:hover {
+      background: #ECE5FC;
+      transform: translateY(-2px);
+    }
+    .cat-tab-btn.active {
+      background: var(--color-lavender-accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(135, 104, 248, 0.35);
+      border-color: #B49FFD;
+    }
+
+    /* Item Grid Container */
+    .drawer-item-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #D9D2EC transparent;
+    }
+
+    .item-card {
+      background: #FFFFFF;
+      border: 2px solid #EFEAFB;
+      border-radius: 20px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(135, 104, 248, 0.06);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .item-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--color-lavender-deep);
+      box-shadow: 0 8px 20px rgba(135, 104, 248, 0.18);
+    }
+    .item-card:active {
+      transform: scale(0.95);
+    }
+
+    /* Card Equipped State */
+    .item-card.equipped {
+      border-color: var(--color-pink-hot);
+      background: linear-gradient(180deg, #FFF3F7 0%, #FFFFFF 100%);
+      box-shadow: 0 6px 18px rgba(255, 111, 165, 0.25);
+    }
+    .item-card.equipped::after {
+      content: 'ON';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--color-pink-hot);
+      color: #FFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(255, 111, 165, 0.3);
+    }
+
+    .item-card-preview {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .item-card-preview svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08));
+    }
+
+    .item-card-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+      text-align: center;
+      line-height: 1.25;
+      font-family: var(--font-display);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Unequip / Clear button inside grid */
+    .card-clear-item {
+      background: #F8F6FD;
+      border: 2px dashed #CFC7E6;
+    }
+    .card-clear-item:hover {
+      border-color: #FF6FA5;
+      background: #FFF2F6;
+    }
+    .clear-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #EFEAFB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #9287B3;
+    }
+
+    /* ==========================================================================
+       7. POLAROID PHOTO BOOTH SAVE MODAL
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(22, 14, 38, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      width: 320px;
+      padding: 16px 16px 24px;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transform: scale(0.85) rotate(-2deg);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-overlay.open .polaroid-card {
+      transform: scale(1) rotate(0deg);
+    }
+
+    .polaroid-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-dark-purple);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+    .polaroid-close:hover {
+      transform: scale(1.15);
+      background: #FFEDF3;
+      color: #FF5A90;
+    }
+
+    .polaroid-image-frame {
+      width: 100%;
+      height: 330px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #E6DCFF 0%, #FFE8F2 50%, #DCF6EE 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    #exportCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      width: 100%;
+      text-align: center;
+    }
+    .polaroid-title {
+      font-family: 'Gaegu', var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-dark-purple);
+    }
+    .polaroid-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .polaroid-actions {
+      margin-top: 16px;
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+    .btn-download-png {
+      flex: 1;
+      height: 44px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FF6FA5 0%, #FF4D8C 100%);
+      color: #FFFFFF;
+      border: none;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(255, 77, 140, 0.35);
+      transition: all 0.2s;
+    }
+    .btn-download-png:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 77, 140, 0.45);
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(36, 26, 56, 0.88);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-display);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       8. ANIMATIONS KEYFRAMES
+       ========================================================================== */
+    @keyframes zeroGravityFloat {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-14px) rotate(1.2deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(-1deg);
+      }
+      75% {
+        transform: translateY(-18px) rotate(1.5deg);
+      }
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(0.8);
+        opacity: 0.18;
+      }
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-12px) rotate(4deg);
+      }
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) translateX(0px); }
+      100% { transform: translateY(-20px) translateX(15px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bubbleBounce {
+      0% { opacity: 0; transform: scale(0.4) translateY(10px); }
+      20% { opacity: 1; transform: scale(1.1) translateY(-6px); }
+      40% { transform: scale(0.95) translateY(0); }
+      70% { opacity: 1; transform: scale(1) translateY(-3px); }
+      100% { opacity: 0; transform: scale(0.8) translateY(-20px); }
+    }
+
+    /* Responsive Adjustments for Mobile Devices */
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+        background: #E6DCFF;
+      }
+      .phone-wrapper {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+      }
+      .game-screen {
+        border-radius: 0;
+      }
+      .dynamic-island {
+        display: none;
+      }
+      .outer-nav, .outer-controls {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Desktop outer link back to portfolio & game) -->
+  <header class="outer-nav">
+    <a href="index.html" class="nav-link-btn" title="GANI WORLD 메인 포트폴리오로 이동">
+      <span>✨</span> Brand Home
+    </a>
+    <a href="game.html" class="nav-link-btn" title="아케이드 토이 헌터 게임으로 이동">
+      <span>🚀</span> Arcade Game
+    </a>
+  </header>
+
+  <!-- Top Controls (Sound / Fullscreen) -->
+  <div class="outer-controls">
+    <button class="icon-ctrl-btn" id="btnSoundToggle" title="음악 및 효과음 토글">
+      🔊
+    </button>
+    <button class="icon-ctrl-btn" id="btnFullscreenToggle" title="전체화면 토글">
+      ⛶
+    </button>
+  </div>
+
+  <!-- Mobile Phone Outer Frame -->
+  <main class="phone-wrapper" id="phoneWrapper">
+    <div class="game-screen" id="gameScreen">
+      
+      <!-- Phone Top Status Bar & Dynamic Island -->
+      <div class="phone-status-bar">
+        <span>9:41</span>
+        <div class="dynamic-island">
+          <div class="island-dot"></div>
+          <div class="island-lens"></div>
+        </div>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <span>5G</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <!-- Header: Title & Quick Theme Switcher -->
+      <div class="game-header">
+        <div class="title-badge">
+          <h1 class="title-main">
+            <span class="sparkle">✨</span>
+            ANTI GRAVITY
+          </h1>
+          <span class="title-sub">DRESS UP · ZERO-G WORLD</span>
+        </div>
+        <div class="header-actions">
+          <button class="header-icon-btn" id="btnThemeCycle" title="무중력 방 배경 테마 변경">
+            🎨
+          </button>
+          <button class="header-icon-btn" id="btnSparkleBurst" title="별빛 파티클 팡파르">
+            💖
+          </button>
+        </div>
+      </div>
+
+      <!-- Zero Gravity Stage Area -->
+      <section class="stage-container" id="stageContainer" aria-label="무중력 옷 입히기 무대">
+        
+        <!-- Background Floating Particles Canvas -->
+        <canvas id="spaceCanvas"></canvas>
+
+        <!-- Cute Floating Cloud Decors -->
+        <svg class="cloud-deco cloud-1" viewBox="0 0 100 60" fill="none">
+          <path d="M20,45 Q10,45 10,35 Q10,25 25,25 Q30,10 50,15 Q70,8 75,25 Q90,25 90,38 Q90,48 78,48 Z" fill="rgba(255,255,255,0.75)"/>
+        </svg>
+        <svg class="cloud-deco cloud-2" viewBox="0 0 100 60" fill="none">
+          <path d="M15,40 Q5,40 5,30 Q5,18 20,18 Q28,8 45,12 Q65,6 70,20 Q85,20 85,32 Q85,42 75,42 Z" fill="rgba(255,255,255,0.7)"/>
+        </svg>
+
+        <!-- Ambient Floor Aura -->
+        <div class="weightless-shadow"></div>
+
+        <!-- Central Character Doll & SVG Clothing Layers -->
+        <div class="character-wrap" id="characterWrap" title="캐릭터를 터치하면 즐거워해요!">
+          <svg id="dollSvg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 3D Clay Body Gradients -->
+              <radialGradient id="gradSkin" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFF5F0"/>
+                <stop offset="65%" stop-color="#FFE0D4"/>
+                <stop offset="100%" stop-color="#F7C4B2"/>
+              </radialGradient>
+              <radialGradient id="gradBlush" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF7AA7" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#FF7AA7" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="gradEye" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#553C7B"/>
+                <stop offset="70%" stop-color="#281A40"/>
+                <stop offset="100%" stop-color="#150B24"/>
+              </radialGradient>
+              <!-- 3D Clay Underwear Gradient -->
+              <linearGradient id="gradUnderwear" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFEBF3"/>
+                <stop offset="100%" stop-color="#FFD1E3"/>
+              </linearGradient>
+
+              <!-- Drop Shadows for 3D depth -->
+              <filter id="clayShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#8062B8" flood-opacity="0.22"/>
+              </filter>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+
+            <!-- 1. BACK ACCESSORY LAYER (Wings, Aura, Back Ribbons) -->
+            <g id="layerBackAccessory"></g>
+
+            <!-- 2. BACK HAIR LAYER (Long hair, Twintails, Back Buns) -->
+            <g id="layerBackHair"></g>
+
+            <!-- 3. BASE BODY LAYER (Head, Torso, Arms, Legs, Ears, Underwear) -->
+            <g id="layerBaseBody">
+              <!-- Back Ears -->
+              <circle cx="78" cy="120" r="16" fill="url(#gradSkin)" filter="url(#clayShadow)"/>
+              <circle cx="78" cy="120" r="9" fill="#FFC9B8"/>
+              <circle cx="222" cy="120" r="16" fill="url(#gradSkin)" filter="url(#clayShadow)"/>
+              <circle cx="222" cy="120" r="9" fill="#FFC9B8"/>
+
+              <!-- Legs (Cute Chibi Chubby Legs) -->
+              <g id="bodyLegs">
+                <!-- Left Leg -->
+                <path d="M124,240 C124,275 116,305 116,325 C116,335 132,338 138,332 C144,324 146,290 146,240 Z" fill="url(#gradSkin)"/>
+                <!-- Right Leg -->
+                <path d="M154,240 C154,290 156,324 162,332 C168,338 184,335 184,325 C184,305 176,275 176,240 Z" fill="url(#gradSkin)"/>
+              </g>
+
+              <!-- Torso Body -->
+              <path d="M110,185 C108,225 115,255 150,255 C185,255 192,225 190,185 C188,165 178,160 150,160 C122,160 112,165 110,185 Z" fill="url(#gradSkin)"/>
+
+              <!-- Cute Basic Pastel Underwear / Leotard -->
+              <path d="M115,215 C118,245 130,255 150,255 C170,255 182,245 185,215 C180,205 168,205 150,205 C132,205 120,205 115,215 Z" fill="url(#gradUnderwear)"/>
+              <circle cx="150" cy="216" r="3" fill="#FF6FA5"/>
+
+              <!-- Arms (Floating in Zero Gravity with cute hand mittens) -->
+              <!-- Left Arm (Floating softly up-left) -->
+              <path d="M112,175 C85,160 65,145 52,140 C44,136 38,146 45,155 C58,168 85,198 108,195 Z" fill="url(#gradSkin)"/>
+              <!-- Right Arm (Floating softly up-right) -->
+              <path d="M188,175 C215,160 235,145 248,140 C256,136 262,146 255,155 C242,168 215,198 192,195 Z" fill="url(#gradSkin)"/>
+
+              <!-- Chibi Head (Round, soft 3D clay proportion) -->
+              <ellipse cx="150" cy="120" rx="66" ry="60" fill="url(#gradSkin)" filter="url(#clayShadow)"/>
+
+              <!-- Facial Blush -->
+              <ellipse cx="108" cy="132" rx="14" ry="9" fill="url(#gradBlush)"/>
+              <ellipse cx="192" cy="132" rx="14" ry="9" fill="url(#gradBlush)"/>
+
+              <!-- Eyes & Eyebrows (Sparkling Anime 3D Eyes) -->
+              <g id="dollFace">
+                <!-- Eyebrows -->
+                <path d="M110,95 Q120,91 130,95" stroke="#7A589E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M170,95 Q180,91 190,95" stroke="#7A589E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+                <!-- Left Eye -->
+                <g class="eye-group" id="leftEye">
+                  <ellipse cx="120" cy="116" rx="10" ry="14" fill="url(#gradEye)"/>
+                  <ellipse cx="122" cy="112" rx="4.5" ry="6.5" fill="#FFFFFF"/>
+                  <circle cx="116" cy="122" r="2.2" fill="#FFFFFF"/>
+                  <!-- Star sparkle in eye -->
+                  <circle cx="123" cy="122" r="1.5" fill="#FFC9E8"/>
+                </g>
+
+                <!-- Right Eye -->
+                <g class="eye-group" id="rightEye">
+                  <ellipse cx="180" cy="116" rx="10" ry="14" fill="url(#gradEye)"/>
+                  <ellipse cx="182" cy="112" rx="4.5" ry="6.5" fill="#FFFFFF"/>
+                  <circle cx="176" cy="122" r="2.2" fill="#FFFFFF"/>
+                  <!-- Star sparkle in eye -->
+                  <circle cx="183" cy="122" r="1.5" fill="#FFC9E8"/>
+                </g>
+
+                <!-- Tiny Cute Nose -->
+                <ellipse cx="150" cy="124" rx="2" ry="1.5" fill="#E8A692"/>
+
+                <!-- Lovely Smiling Mouth -->
+                <path id="dollMouth" d="M144,133 Q150,141 156,133" stroke="#D35F82" stroke-width="2.5" stroke-linecap="round" fill="#FF8CAE"/>
+              </g>
+            </g>
+
+            <!-- 4. SHOES & SOCKS LAYER -->
+            <g id="layerShoes"></g>
+
+            <!-- 5. BOTTOMS LAYER (Pants, Skirts) -->
+            <g id="layerBottom"></g>
+
+            <!-- 6. TOPS & DRESSES LAYER -->
+            <g id="layerTopDress"></g>
+
+            <!-- 7. FRONT HAIR LAYER (Bangs, Front Twintails, Side Hair) -->
+            <g id="layerFrontHair"></g>
+
+            <!-- 8. FACE ACC DECO (Stickers, Glasses) -->
+            <g id="layerFaceAcc"></g>
+
+            <!-- 9. HATS LAYER (Beret, Bunny Ears, Helmets) -->
+            <g id="layerHat"></g>
+
+            <!-- 10. BAG LAYER (Crossbags, Backpacks) -->
+            <g id="layerBag"></g>
+
+            <!-- 11. FRONT ACCESSORY LAYER (Magic Wand, Floating Pet) -->
+            <g id="layerFrontAccessory"></g>
+          </svg>
+
+          <!-- Floating Cute Reaction Bubble when tapped -->
+          <div class="reaction-bubble" id="reactionBubble">
+            <span>💖</span> <span id="reactionText">Zero Gravity Fun!</span>
+          </div>
+        </div>
+
+        <!-- Perimeter Floating Items Orbs in Zero-G (8 items live around doll) -->
+        <div class="orbit-container" id="orbitContainer">
+          <!-- Populated dynamically by JS for 8 highlighted items -->
+        </div>
+
+      </section>
+
+      <!-- Bottom 4 Core Action Buttons (DRESS UP, RANDOM, RESET, SAVE) -->
+      <footer class="bottom-toolbar">
+        <button class="btn-action btn-dressup" id="btnOpenWardrobe" title="모든 옷과 액세서리 목록 열기">
+          <span class="btn-icon">👗</span>
+          <span class="btn-label">DRESS UP</span>
+        </button>
+
+        <button class="btn-action btn-random" id="btnRandomLook" title="랜덤 스타일링 조합">
+          <span class="btn-icon">🎲</span>
+          <span class="btn-label">RANDOM</span>
+        </button>
+
+        <button class="btn-action" id="btnResetLook" title="기본 상태로 리셋">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-label">RESET</span>
+        </button>
+
+        <button class="btn-action btn-save" id="btnSaveLook" title="완성된 코디 포토카드 저장">
+          <span class="btn-icon">📸</span>
+          <span class="btn-label">SAVE</span>
+        </button>
+      </footer>
+
+      <!-- Wardrobe Drawer (Full Category Catalog) -->
+      <div class="wardrobe-drawer" id="wardrobeDrawer">
+        <div class="drawer-header">
+          <div class="drawer-handle" id="drawerHandle" title="서랍 닫기"></div>
+          <div class="drawer-title-row">
+            <h2 class="drawer-title">
+              <span>🎀</span> WARDROBE CLOSET
+            </h2>
+            <button class="drawer-close-btn" id="btnCloseWardrobe" title="닫기">✕</button>
+          </div>
+        </div>
+
+        <!-- 8 Required Categories Tabs -->
+        <nav class="category-tabs-container" id="categoryTabs">
+          <button class="cat-tab-btn active" data-cat="hair">🎀 헤어</button>
+          <button class="cat-tab-btn" data-cat="top">👚 상의</button>
+          <button class="cat-tab-btn" data-cat="bottom">🩳 하의</button>
+          <button class="cat-tab-btn" data-cat="dress">👗 원피스</button>
+          <button class="cat-tab-btn" data-cat="shoes">👟 신발</button>
+          <button class="cat-tab-btn" data-cat="hat">🐰 모자</button>
+          <button class="cat-tab-btn" data-cat="bag">👜 가방</button>
+          <button class="cat-tab-btn" data-cat="acc">✨ 액세서리</button>
+        </nav>
+
+        <!-- Item Cards Grid -->
+        <div class="drawer-item-grid" id="drawerItemGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div class="toast-msg" id="toastMsg">착용 완료! ✨</div>
+
+    </div>
+  </main>
+
+  <!-- Polaroid Photo Card Save Modal -->
+  <div class="modal-overlay" id="saveModal">
+    <div class="polaroid-card">
+      <button class="polaroid-close" id="btnCloseSaveModal">✕</button>
+      <div class="polaroid-image-frame" id="polaroidFrame">
+        <canvas id="exportCanvas" width="600" height="700"></canvas>
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-title">ANTI GRAVITY LOOK ✨</div>
+        <div class="polaroid-date" id="polaroidDateText">2026.09.29 · ZERO GRAVITY FASHION</div>
+      </div>
+      <div class="polaroid-actions">
+        <button class="btn-download-png" id="btnDownloadPng">
+          <span>💾</span> 이미지 저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Elements & Web Audio API Engine Script -->
+  <script>
+    /* ==========================================================================
+       SOUND SYNTHESIZER (WEB AUDIO API - 100% RELIABLE KAWAII SOUNDS)
+       ========================================================================== */
+    class KawaiiSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playPop() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      playUnequip() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(700, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.1);
+
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      playSparkle() {
+        if (!this.enabled) return;
+        this.init();
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = this.ctx.currentTime + idx * 0.05;
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.18, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(start);
+          osc.stop(start + 0.22);
+        });
+      }
+
+      playCamera() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        // Shutter click
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1200, now);
+        osc.frequency.setValueAtTime(600, now + 0.04);
+
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.15);
+
+        // Flash chime
+        setTimeout(() => this.playSparkle(), 80);
+      }
+
+      playReset() {
+        if (!this.enabled) return;
+        this.init();
+        const notes = [880, 659.25, 440];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = this.ctx.currentTime + idx * 0.07;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.2, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(start);
+          osc.stop(start + 0.18);
+        });
+      }
+    }
+
+    const sound = new KawaiiSoundEngine();
+
+    /* ==========================================================================
+       DATABASE OF ALL CLOTHING & ACCESSORIES (3D CLAY STYLED SVG)
+       8 Categories: hair, top, bottom, dress, shoes, hat, bag, acc
+       ========================================================================== */
+    const ITEMS_DB = [
+      /* -------------------------------------------------------------
+         1. 헤어 (HAIR)
+         ------------------------------------------------------------- */
+      {
+        id: 'hair_candy_pink',
+        category: 'hair',
+        name: '캔디 핑크 트윈테일',
+        previewSvg: `<svg viewBox="0 0 100 100"><defs><linearGradient id="hp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFA8CB"/><stop offset="100%" stop-color="#FF5D9E"/></linearGradient></defs><circle cx="22" cy="45" r="16" fill="url(#hp1)"/><circle cx="78" cy="45" r="16" fill="url(#hp1)"/><path d="M28,38 Q50,15 72,38 Q50,26 28,38 Z" fill="url(#hp1)"/><circle cx="50" cy="38" r="18" fill="url(#hp1)"/></svg>`,
+        backSvg: `
+          <!-- Twintails Back Bundles -->
+          <g filter="url(#clayShadow)">
+            <!-- Left Twintail -->
+            <path d="M85,115 C55,105 25,130 18,170 C12,205 38,235 55,225 C72,215 80,175 88,140 Z" fill="#FF7AA7"/>
+            <path d="M25,170 Q45,210 52,218" stroke="#FFA4C5" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="82" cy="118" r="10" fill="#FF3377"/>
+            <circle cx="82" cy="118" r="5" fill="#FFF"/>
+
+            <!-- Right Twintail -->
+            <path d="M215,115 C245,105 275,130 282,170 C288,205 262,235 245,225 C228,215 220,175 212,140 Z" fill="#FF7AA7"/>
+            <path d="M275,170 Q255,210 248,218" stroke="#FFA4C5" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="218" cy="118" r="10" fill="#FF3377"/>
+            <circle cx="218" cy="118" r="5" fill="#FFF"/>
+          </g>
+        `,
+        frontSvg: `
+          <!-- Front Bangs & Volume -->
+          <g filter="url(#clayShadow)">
+            <path d="M92,85 C92,60 120,52 150,52 C180,52 208,60 208,85 C208,102 195,112 188,105 C180,95 170,108 150,105 C130,108 120,95 112,105 C105,112 92,102 92,85 Z" fill="#FF8CB4"/>
+            <!-- Highlights -->
+            <path d="M115,70 Q150,60 185,70" stroke="#FFE3ED" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>
+            <!-- Cute Ribbon Pin -->
+            <path d="M102,88 Q110,80 118,88 Q110,96 102,88 Z" fill="#FFECA8"/>
+            <circle cx="110" cy="88" r="3.5" fill="#FF6FA5"/>
+          </g>
+        `
+      },
+      {
+        id: 'hair_lavender_wave',
+        category: 'hair',
+        name: '라벤더 웨이브 롱헤어',
+        previewSvg: `<svg viewBox="0 0 100 100"><defs><linearGradient id="hl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2D8FF"/><stop offset="100%" stop-color="#9C82F7"/></linearGradient></defs><path d="M25,35 Q50,15 75,35 Q85,75 75,90 Q50,75 25,90 Z" fill="url(#hl1)"/></svg>`,
+        backSvg: `
+          <!-- Lavender Flowing Waves in Zero Gravity -->
+          <g filter="url(#clayShadow)">
+            <path d="M78,110 C50,120 40,180 32,230 C25,275 60,300 80,285 C100,265 95,200 98,140 Z" fill="#A894FC"/>
+            <path d="M222,110 C250,120 260,180 268,230 C275,275 240,300 220,285 C200,265 205,200 202,140 Z" fill="#A894FC"/>
+            <!-- Center Back Volume -->
+            <path d="M90,120 C90,200 100,280 150,295 C200,280 210,200 210,120 Z" fill="#9B85F5"/>
+          </g>
+        `,
+        frontSvg: `
+          <!-- Front Side Swept Waves -->
+          <g filter="url(#clayShadow)">
+            <path d="M88,86 C88,58 120,50 150,50 C180,50 212,58 212,86 C212,110 196,115 186,102 C175,90 165,108 148,104 C132,108 122,90 114,102 C104,115 88,110 88,86 Z" fill="#BDB0FE"/>
+            <path d="M112,68 Q150,58 188,68" stroke="#F1EDFF" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <!-- Star Hair Clip -->
+            <polygon points="190,82 193,90 201,90 195,95 197,103 190,98 183,103 185,95 179,90 187,90" fill="#FFECA8"/>
+          </g>
+        `
+      },
+      {
+        id: 'hair_butter_bob',
+        category: 'hair',
+        name: '버터 레몬 보브 단발',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#FFE07A"/><path d="M30,45 Q50,25 70,45 Q50,38 30,45 Z" fill="#F7CA36"/></svg>`,
+        backSvg: `
+          <g filter="url(#clayShadow)">
+            <ellipse cx="150" cy="125" rx="74" ry="68" fill="#FAD15C"/>
+          </g>
+        `,
+        frontSvg: `
+          <g filter="url(#clayShadow)">
+            <path d="M86,90 C86,60 115,54 150,54 C185,54 214,60 214,90 C214,125 204,145 198,145 C192,145 192,105 180,105 C168,105 160,110 150,110 C140,110 132,105 120,105 C108,105 108,145 102,145 C96,145 86,125 86,90 Z" fill="#FFE27D"/>
+            <path d="M110,72 Q150,62 190,72" stroke="#FFF7D6" stroke-width="5" stroke-linecap="round" fill="none"/>
+          </g>
+        `
+      },
+      {
+        id: 'hair_mint_space',
+        category: 'hair',
+        name: '민트 스페이스 만두머리',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="28" cy="35" r="18" fill="#6CE2C5"/><circle cx="72" cy="35" r="18" fill="#6CE2C5"/><circle cx="50" cy="55" r="26" fill="#8CECD4"/></svg>`,
+        backSvg: `
+          <!-- Space Buns on Left and Right Top -->
+          <g filter="url(#clayShadow)">
+            <circle cx="82" cy="62" r="26" fill="#58D3B3"/>
+            <circle cx="82" cy="62" r="18" fill="#75E5C7"/>
+            <circle cx="218" cy="62" r="26" fill="#58D3B3"/>
+            <circle cx="218" cy="62" r="18" fill="#75E5C7"/>
+            <!-- Ribbons around buns -->
+            <ellipse cx="82" cy="85" rx="14" ry="6" fill="#FF7AA7"/>
+            <ellipse cx="218" cy="85" rx="14" ry="6" fill="#FF7AA7"/>
+          </g>
+        `,
+        frontSvg: `
+          <g filter="url(#clayShadow)">
+            <path d="M88,88 C88,58 120,54 150,54 C180,54 212,58 212,88 C212,108 200,108 190,100 C175,90 165,108 150,105 C135,108 125,90 110,100 C100,108 88,108 88,88 Z" fill="#7BE9CC"/>
+            <!-- Highlights -->
+            <path d="M115,70 Q150,62 185,70" stroke="#D8FAF1" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         2. 상의 (TOP)
+         ------------------------------------------------------------- */
+      {
+        id: 'top_star_hoodie',
+        category: 'top',
+        name: '파스텔 스타 오버핏 후드티',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M25,35 L75,35 L85,75 L15,75 Z" fill="#B9A4FC"/><polygon points="50,45 54,54 64,54 56,60 59,70 50,64 41,70 44,60 36,54 46,54" fill="#FFECA8"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Sleeves -->
+            <path d="M106,170 C80,158 55,145 42,140 C36,138 32,148 40,158 C55,178 85,208 110,202 Z" fill="#9F8AF8"/>
+            <path d="M194,170 C220,158 245,145 258,140 C264,138 268,148 260,158 C245,178 215,208 190,202 Z" fill="#9F8AF8"/>
+            <!-- Oversized Hoodie Torso -->
+            <path d="M100,165 C95,210 102,238 150,238 C198,238 205,210 200,165 C185,152 165,150 150,150 C135,150 115,152 100,165 Z" fill="#B3A0FD"/>
+            <!-- Hood Collar Rim -->
+            <path d="M115,156 Q150,172 185,156 Q150,182 115,156 Z" fill="#D7CDFE"/>
+            <!-- Kangaroo Pocket -->
+            <path d="M125,205 L175,205 L170,230 L130,230 Z" fill="#9E88F7" opacity="0.6"/>
+            <!-- Cute Big Star Print -->
+            <polygon points="150,175 154,185 165,185 157,192 160,202 150,196 140,202 143,192 135,185 146,185" fill="#FFECA8"/>
+          </g>
+        `
+      },
+      {
+        id: 'top_sailor_blouse',
+        category: 'top',
+        name: '세일러 칼라 크롭 셔츠',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M25,35 L75,35 L70,75 L30,75 Z" fill="#FFFFFF"/><path d="M30,35 L50,55 L70,35 Z" fill="#3B4896"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- White Puffy Sleeves -->
+            <path d="M106,170 C85,160 62,148 50,145 C44,142 40,150 48,160 C62,176 88,198 108,195 Z" fill="#FFFFFF"/>
+            <path d="M194,170 C215,160 238,148 250,145 C256,142 260,150 252,160 C238,176 212,198 192,195 Z" fill="#FFFFFF"/>
+            <!-- White Blouse Body -->
+            <path d="M108,168 C105,205 110,218 150,218 C190,218 195,205 192,168 C178,160 162,158 150,158 C138,158 122,160 108,168 Z" fill="#FFFFFF"/>
+            <!-- Navy Sailor Collar -->
+            <path d="M110,162 L150,195 L190,162 L172,156 L150,168 L128,156 Z" fill="#3F4D8A"/>
+            <path d="M118,164 L150,190 L182,164" stroke="#FFF" stroke-width="2" fill="none"/>
+            <!-- Red Ribbon Tie -->
+            <path d="M145,190 Q150,205 142,216 M155,190 Q150,205 158,216" stroke="#FF5D8A" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="150" cy="190" r="4.5" fill="#FF3366"/>
+          </g>
+        `
+      },
+      {
+        id: 'top_bear_knit',
+        category: 'top',
+        name: '포근포근 곰돌이 니트',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M20,35 L80,35 L75,75 L25,75 Z" fill="#E6C8A0"/><circle cx="50" cy="55" r="14" fill="#996633"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Sleeves -->
+            <path d="M104,168 C80,155 55,142 44,138 C38,136 34,146 42,156 C56,176 86,204 108,198 Z" fill="#DDBB90"/>
+            <path d="M196,168 C220,155 245,142 256,138 C262,136 266,146 258,156 C244,176 214,204 192,198 Z" fill="#DDBB90"/>
+            <!-- Body -->
+            <path d="M102,165 C98,208 106,234 150,234 C194,234 202,208 198,165 C182,152 165,150 150,150 C135,150 118,152 102,165 Z" fill="#EAD1AA"/>
+            <!-- Cute Bear Face Embroidery in center -->
+            <circle cx="150" cy="194" r="16" fill="#8B572A"/>
+            <circle cx="140" cy="184" r="5" fill="#8B572A"/>
+            <circle cx="160" cy="184" r="5" fill="#8B572A"/>
+            <!-- Bear snout -->
+            <ellipse cx="150" cy="197" rx="7" ry="5" fill="#FFE5CC"/>
+            <circle cx="150" cy="195" r="2" fill="#3D2005"/>
+            <!-- Bear eyes -->
+            <circle cx="145" cy="191" r="1.5" fill="#FFF"/>
+            <circle cx="155" cy="191" r="1.5" fill="#FFF"/>
+          </g>
+        `
+      },
+      {
+        id: 'top_frill_ribbon',
+        category: 'top',
+        name: '프릴 핑크 오프숄더 블라우스',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M20,40 Q50,48 80,40 L75,70 L25,70 Z" fill="#FFAEC9"/><circle cx="50" cy="50" r="8" fill="#FFF"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Pink Frill Off-shoulder -->
+            <path d="M102,175 C82,162 60,150 50,146 C44,142 40,150 48,160 C62,176 88,198 106,196 Z" fill="#FFADC9"/>
+            <path d="M198,175 C218,162 240,150 250,146 C256,142 260,150 252,160 C238,176 212,198 194,196 Z" fill="#FFADC9"/>
+            <path d="M110,175 C108,205 115,220 150,220 C185,220 192,205 190,175 Z" fill="#FFC7DA"/>
+            <!-- Top Ruffled Elastic Frill -->
+            <path d="M96,170 Q150,185 204,170 Q150,192 96,170 Z" fill="#FFFFFF"/>
+            <!-- Small Ribbon Bow -->
+            <circle cx="150" cy="180" r="5" fill="#FF6FA5"/>
+            <path d="M145,180 Q138,175 138,185 Q145,182 145,180 Z" fill="#FF6FA5"/>
+            <path d="M155,180 Q162,175 162,185 Q155,182 155,180 Z" fill="#FF6FA5"/>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         3. 하의 (BOTTOM)
+         ------------------------------------------------------------- */
+      {
+        id: 'bottom_pink_skirt',
+        category: 'bottom',
+        name: '플리츠 핑크 체크 테니스 스커트',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M30,35 L70,35 L85,75 L15,75 Z" fill="#FF7AA7"/><line x1="30" y1="35" x2="25" y2="75" stroke="#FFF" stroke-width="2"/><line x1="50" y1="35" x2="50" y2="75" stroke="#FFF" stroke-width="2"/><line x1="70" y1="35" x2="75" y2="75" stroke="#FFF" stroke-width="2"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Tennis Pleated Skirt Flaring softly in zero-g -->
+            <path d="M112,215 C116,215 140,215 150,215 C160,215 184,215 188,215 C198,255 210,265 212,268 C190,274 150,275 150,275 C150,275 110,274 88,268 C90,265 102,255 112,215 Z" fill="#FF75A2"/>
+            <!-- White Pleat Lines -->
+            <line x1="110" y1="218" x2="100" y2="268" stroke="#FFAFD0" stroke-width="2.5"/>
+            <line x1="128" y1="218" x2="124" y2="272" stroke="#FFAFD0" stroke-width="2.5"/>
+            <line x1="150" y1="218" x2="150" y2="275" stroke="#FFAFD0" stroke-width="2.5"/>
+            <line x1="172" y1="218" x2="176" y2="272" stroke="#FFAFD0" stroke-width="2.5"/>
+            <line x1="190" y1="218" x2="200" y2="268" stroke="#FFAFD0" stroke-width="2.5"/>
+            <!-- Belt Rim -->
+            <path d="M112,214 Q150,218 188,214" stroke="#FF5088" stroke-width="5" fill="none"/>
+          </g>
+        `
+      },
+      {
+        id: 'bottom_denim_dungarees',
+        category: 'bottom',
+        name: '큐티 데님 멜빵 숏팬츠',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M30,40 L70,40 L75,75 L52,75 L50,60 L48,75 L25,75 Z" fill="#6B9CE8"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Dungarees Straps -->
+            <path d="M125,165 L124,220" stroke="#5E8FE0" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="124" cy="216" r="3" fill="#FAD15C"/>
+            <path d="M175,165 L176,220" stroke="#5E8FE0" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="176" cy="216" r="3" fill="#FAD15C"/>
+            <!-- Denim Shorts Body -->
+            <path d="M112,215 L188,215 L194,258 L158,258 L150,242 L142,258 L106,258 Z" fill="#6EA0F0"/>
+            <!-- Stitches -->
+            <path d="M130,230 Q150,240 170,230" stroke="#FFECA8" stroke-dasharray="3,3" stroke-width="2" fill="none"/>
+          </g>
+        `
+      },
+      {
+        id: 'bottom_cloud_jogger',
+        category: 'bottom',
+        name: '포근한 파스텔 조거 팬츠',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M30,35 L70,35 L78,85 L56,85 L50,55 L44,85 L22,85 Z" fill="#B3E8FB"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Left Leg -->
+            <path d="M115,215 C115,255 106,285 110,312 C114,318 136,318 140,312 C146,285 148,245 150,235 Z" fill="#A8E2F8"/>
+            <!-- Right Leg -->
+            <path d="M185,215 C185,255 194,285 190,312 C186,318 164,318 160,312 C154,285 152,245 150,235 Z" fill="#A8E2F8"/>
+            <!-- White Ankle Cuffs -->
+            <rect x="110" y="308" width="30" height="7" rx="3.5" fill="#FFFFFF"/>
+            <rect x="160" y="308" width="30" height="7" rx="3.5" fill="#FFFFFF"/>
+            <!-- Side Pastel Stripe -->
+            <path d="M114,225 Q110,270 114,305" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+            <path d="M186,225 Q190,270 186,305" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+          </g>
+        `
+      },
+      {
+        id: 'bottom_frill_tiered',
+        category: 'bottom',
+        name: '구름 티어드 프릴 스커트',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M30,35 L70,35 L80,55 L20,55 Z" fill="#FFFFFF"/><path d="M20,55 L80,55 L90,80 L10,80 Z" fill="#EBF9F5"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Tier 1 -->
+            <path d="M112,215 Q150,222 188,215 Q200,242 150,244 Q100,242 112,215 Z" fill="#FFFFFF"/>
+            <!-- Tier 2 (Floating soft scalloped lace) -->
+            <path d="M96,236 Q150,244 204,236 Q220,270 150,274 Q80,270 96,236 Z" fill="#E8FAF5"/>
+            <!-- Scallop decorative border -->
+            <path d="M85,268 Q100,276 115,270 Q130,277 150,272 Q170,277 185,270 Q200,276 215,268" stroke="#75E5C7" stroke-width="2.5" fill="none"/>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         4. 원피스 (DRESS)
+         ------------------------------------------------------------- */
+      {
+        id: 'dress_ribbon_fairy',
+        category: 'dress',
+        name: '러블리 빅 리본 원피스',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M35,25 L65,25 L85,85 L15,85 Z" fill="#FFAEC9"/><circle cx="50" cy="40" r="10" fill="#FF5088"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Puffy Sleeves -->
+            <ellipse cx="98" cy="172" rx="16" ry="12" fill="#FFA8C8"/>
+            <ellipse cx="202" cy="172" rx="16" ry="12" fill="#FFA8C8"/>
+            <!-- Dress Bodice -->
+            <path d="M110,165 C108,198 118,215 150,215 C182,215 192,198 190,165 Z" fill="#FFBBD4"/>
+            <!-- Giant Floating Fluffy Skirt in Zero-G -->
+            <path d="M115,215 C115,215 140,218 150,218 C160,218 185,215 185,215 C215,245 235,275 230,285 C200,296 150,298 150,298 C150,298 100,296 70,285 C65,275 85,245 115,215 Z" fill="#FFA8C8"/>
+            <!-- White Lace Petticoat Underneath -->
+            <path d="M68,283 Q150,305 232,283 Q228,295 150,304 Q72,295 68,283 Z" fill="#FFFFFF"/>
+            <!-- Big Waist Ribbon Bow -->
+            <circle cx="150" cy="216" r="7" fill="#FF4785"/>
+            <path d="M150,216 Q130,202 125,216 Q138,226 150,216 Z" fill="#FF4785"/>
+            <path d="M150,216 Q170,202 175,216 Q162,226 150,216 Z" fill="#FF4785"/>
+            <!-- Ribbon Tails -->
+            <path d="M146,220 Q138,245 132,260 M154,220 Q162,245 168,260" stroke="#FF4785" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'dress_magic_school',
+        category: 'dress',
+        name: '마법학교 교복 원피스',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M35,25 L65,25 L85,85 L15,85 Z" fill="#2C234D"/><polygon points="50,40 54,48 62,48 56,53 58,61 50,56 42,61 44,53 38,48 46,48" fill="#FAD15C"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Midnight Navy Magic Academy Robe Dress -->
+            <path d="M106,168 C85,158 60,146 48,142 C42,140 38,148 46,158 C60,176 86,198 108,195 Z" fill="#2A2248"/>
+            <path d="M194,168 C215,158 240,146 252,142 C258,140 262,148 254,158 C240,176 214,198 192,195 Z" fill="#2A2248"/>
+            <!-- Torso & Skirt -->
+            <path d="M110,165 L190,165 L215,280 C180,290 120,290 85,280 Z" fill="#352B5B"/>
+            <!-- White Collar & Golden Star Crest -->
+            <path d="M125,165 L150,186 L175,165 Z" fill="#FFFFFF"/>
+            <polygon points="150,188 153,196 161,196 155,201 157,209 150,204 143,209 145,201 139,196 147,196" fill="#FAD15C"/>
+            <!-- Gold Trim Line -->
+            <path d="M92,274 Q150,286 208,274" stroke="#FAD15C" stroke-width="3" fill="none"/>
+          </g>
+        `
+      },
+      {
+        id: 'dress_bunny_pajama',
+        category: 'dress',
+        name: '보들보들 토끼 수면 파자마',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M30,25 L70,25 L85,85 L15,85 Z" fill="#FFE8F0"/><circle cx="50" cy="50" r="10" fill="#FFAEC9"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Fluffy Pajama Gown -->
+            <path d="M104,166 C80,154 55,142 44,138 C38,136 34,146 42,156 C56,176 86,204 108,198 Z" fill="#FFE0EC"/>
+            <path d="M196,166 C220,154 245,142 256,138 C262,136 266,146 258,156 C244,176 214,204 192,198 Z" fill="#FFE0EC"/>
+            <path d="M102,165 C95,225 105,285 85,290 C125,302 175,302 215,290 C195,285 205,225 198,165 Z" fill="#FFF0F5"/>
+            <!-- Carrot Pocket -->
+            <path d="M165,225 L178,225 L172,248 Z" fill="#FF8F50"/>
+            <path d="M172,225 L172,220" stroke="#48C79D" stroke-width="3"/>
+            <!-- Bunny Face Stamped on Chest -->
+            <circle cx="150" cy="188" r="12" fill="#FFFFFF"/>
+            <ellipse cx="145" cy="172" rx="3.5" ry="8" fill="#FFFFFF"/>
+            <ellipse cx="155" cy="172" rx="3.5" ry="8" fill="#FFFFFF"/>
+            <ellipse cx="145" cy="172" rx="1.8" ry="5" fill="#FFAEC9"/>
+            <ellipse cx="155" cy="172" rx="1.8" ry="5" fill="#FFAEC9"/>
+            <circle cx="147" cy="187" r="1.5" fill="#4A3459"/>
+            <circle cx="153" cy="187" r="1.5" fill="#4A3459"/>
+            <circle cx="150" cy="191" r="1.5" fill="#FF6FA5"/>
+          </g>
+        `
+      },
+      {
+        id: 'dress_galaxy_chiffon',
+        category: 'dress',
+        name: '오로라 은하수 쉬폰 드레스',
+        previewSvg: `<svg viewBox="0 0 100 100"><defs><linearGradient id="dgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7AE5F5"/><stop offset="50%" stop-color="#C59BFA"/><stop offset="100%" stop-color="#FF9EC6"/></linearGradient></defs><path d="M35,25 L65,25 L90,85 L10,85 Z" fill="url(#dgx)"/></svg>`,
+        svg: `
+          <defs>
+            <linearGradient id="gradAurora" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#74E6F8"/>
+              <stop offset="45%" stop-color="#B78EFA"/>
+              <stop offset="100%" stop-color="#FFA4CA"/>
+            </linearGradient>
+          </defs>
+          <g filter="url(#clayShadow)">
+            <!-- Translucent Flowing Aurora Sleeves -->
+            <ellipse cx="98" cy="174" rx="18" ry="14" fill="url(#gradAurora)" opacity="0.85"/>
+            <ellipse cx="202" cy="174" rx="18" ry="14" fill="url(#gradAurora)" opacity="0.85"/>
+            <!-- Dress Body & Floating Galaxy Veil -->
+            <path d="M108,165 L192,165 L228,290 C180,310 120,310 72,290 Z" fill="url(#gradAurora)"/>
+            <!-- Stardust sparkles on skirt -->
+            <circle cx="120" cy="245" r="2.5" fill="#FFF"/>
+            <circle cx="178" cy="252" r="3" fill="#FFF"/>
+            <circle cx="145" cy="275" r="2.2" fill="#FFECA8"/>
+            <circle cx="102" cy="280" r="2" fill="#FFF"/>
+            <circle cx="195" cy="278" r="2.5" fill="#FFECA8"/>
+            <!-- Waist crystal band -->
+            <path d="M112,214 Q150,218 188,214" stroke="#FFF" stroke-width="4" stroke-dasharray="4,4" fill="none"/>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         5. 신발 (SHOES)
+         ------------------------------------------------------------- */
+      {
+        id: 'shoes_mary_jane',
+        category: 'shoes',
+        name: '퐁퐁 리본 메리제인 슈즈',
+        previewSvg: `<svg viewBox="0 0 100 100"><rect x="20" y="45" width="26" height="35" rx="8" fill="#FF5588"/><rect x="54" y="45" width="26" height="35" rx="8" fill="#FF5588"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Left Shoe & Frill Sock -->
+            <rect x="114" y="318" width="26" height="8" rx="4" fill="#FFFFFF"/>
+            <path d="M114,324 C114,324 112,342 125,342 C138,342 140,324 140,324 Z" fill="#FF4D85"/>
+            <circle cx="127" cy="328" r="3.5" fill="#FFA6C4"/>
+            <!-- Right Shoe & Frill Sock -->
+            <rect x="160" y="318" width="26" height="8" rx="4" fill="#FFFFFF"/>
+            <path d="M160,324 C160,324 160,342 173,342 C186,342 186,324 186,324 Z" fill="#FF4D85"/>
+            <circle cx="173" cy="328" r="3.5" fill="#FFA6C4"/>
+          </g>
+        `
+      },
+      {
+        id: 'shoes_chunky_sneakers',
+        category: 'shoes',
+        name: '청키 파스텔 에어 운동화',
+        previewSvg: `<svg viewBox="0 0 100 100"><rect x="18" y="45" width="30" height="36" rx="10" fill="#66D7D1"/><rect x="52" y="45" width="30" height="36" rx="10" fill="#66D7D1"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Left Chunky Sneaker -->
+            <path d="M110,322 L142,322 L145,344 L105,344 Z" fill="#6CE2C5"/>
+            <rect x="103" y="340" width="44" height="8" rx="4" fill="#FFFFFF"/>
+            <path d="M115,326 L135,326 M117,332 L133,332" stroke="#FFFFFF" stroke-width="2.5"/>
+            <!-- Right Chunky Sneaker -->
+            <path d="M158,322 L190,322 L195,344 L155,344 Z" fill="#6CE2C5"/>
+            <rect x="153" y="340" width="44" height="8" rx="4" fill="#FFFFFF"/>
+            <path d="M165,326 L185,326 M167,332 L183,332" stroke="#FFFFFF" stroke-width="2.5"/>
+          </g>
+        `
+      },
+      {
+        id: 'shoes_bear_slippers',
+        category: 'shoes',
+        name: '몽글몽글 곰돌이 털 슬리퍼',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="32" cy="60" r="18" fill="#E6C8A0"/><circle cx="68" cy="60" r="18" fill="#E6C8A0"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Left Bear Slipper -->
+            <ellipse cx="126" cy="336" rx="20" ry="14" fill="#EAD1AA"/>
+            <circle cx="114" cy="326" r="5" fill="#8B572A"/>
+            <circle cx="138" cy="326" r="5" fill="#8B572A"/>
+            <circle cx="122" cy="335" r="1.5" fill="#3D2005"/>
+            <circle cx="130" cy="335" r="1.5" fill="#3D2005"/>
+            <circle cx="126" cy="338" r="1.5" fill="#FF8CAE"/>
+            <!-- Right Bear Slipper -->
+            <ellipse cx="174" cy="336" rx="20" ry="14" fill="#EAD1AA"/>
+            <circle cx="162" cy="326" r="5" fill="#8B572A"/>
+            <circle cx="186" cy="326" r="5" fill="#8B572A"/>
+            <circle cx="170" cy="335" r="1.5" fill="#3D2005"/>
+            <circle cx="178" cy="335" r="1.5" fill="#3D2005"/>
+            <circle cx="174" cy="338" r="1.5" fill="#FF8CAE"/>
+          </g>
+        `
+      },
+      {
+        id: 'shoes_star_boots',
+        category: 'shoes',
+        name: '무중력 반짝이 스타 부츠',
+        previewSvg: `<svg viewBox="0 0 100 100"><rect x="22" y="35" width="24" height="48" rx="8" fill="#A894FC"/><rect x="54" y="35" width="24" height="48" rx="8" fill="#A894FC"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Left Boot -->
+            <path d="M112,305 L140,305 L144,342 L108,342 Z" fill="#9F8AF8"/>
+            <polygon points="126,318 128,323 133,323 129,326 131,331 126,328 121,331 123,326 119,323 124,323" fill="#FFECA8"/>
+            <!-- Right Boot -->
+            <path d="M160,305 L188,305 L192,342 L156,342 Z" fill="#9F8AF8"/>
+            <polygon points="174,318 176,323 181,323 177,326 179,331 174,328 169,331 171,326 167,323 172,323" fill="#FFECA8"/>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         6. 모자 (HAT)
+         ------------------------------------------------------------- */
+      {
+        id: 'hat_bunny_ears',
+        category: 'hat',
+        name: '쫑긋 토끼 귀 모자',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="65" r="28" fill="#FFF"/><ellipse cx="32" cy="28" rx="10" ry="24" fill="#FFF"/><ellipse cx="32" cy="28" rx="5" ry="16" fill="#FFAEC9"/><ellipse cx="68" cy="28" rx="10" ry="24" fill="#FFF"/><ellipse cx="68" cy="28" rx="5" ry="16" fill="#FFAEC9"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Floppy Bunny Ears -->
+            <!-- Left Ear -->
+            <path d="M102,62 C92,20 115,-5 125,5 C135,15 125,48 116,65 Z" fill="#FFFFFF"/>
+            <path d="M106,58 C100,26 114,8 120,15 C126,22 120,46 115,60 Z" fill="#FFBBD4"/>
+            <!-- Right Ear (Slightly tilted in zero-g) -->
+            <path d="M198,62 C208,20 185,-5 175,5 C165,15 175,48 184,65 Z" fill="#FFFFFF"/>
+            <path d="M194,58 C200,26 186,8 180,15 C174,22 180,46 185,60 Z" fill="#FFBBD4"/>
+            <!-- Knit Beanie Cap Body -->
+            <path d="M85,82 C85,42 120,38 150,38 C180,38 215,42 215,82 Q150,96 85,82 Z" fill="#FFFFFF"/>
+            <path d="M85,80 Q150,94 215,80" stroke="#FFD6E5" stroke-width="6" fill="none"/>
+            <circle cx="150" cy="85" r="4.5" fill="#FF6FA5"/>
+          </g>
+        `
+      },
+      {
+        id: 'hat_bear_beanie',
+        category: 'hat',
+        name: '복슬복슬 곰돌이 귀 비니',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="65" r="30" fill="#FFA8C8"/><circle cx="26" cy="40" r="12" fill="#FFA8C8"/><circle cx="74" cy="40" r="12" fill="#FFA8C8"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Bear Ears -->
+            <circle cx="95" cy="50" r="18" fill="#FF94B8"/>
+            <circle cx="95" cy="50" r="10" fill="#FFE0EB"/>
+            <circle cx="205" cy="50" r="18" fill="#FF94B8"/>
+            <circle cx="205" cy="50" r="10" fill="#FFE0EB"/>
+            <!-- Beanie Cap -->
+            <path d="M86,84 C86,45 118,40 150,40 C182,40 214,45 214,84 Q150,95 86,84 Z" fill="#FFAEC9"/>
+            <rect x="88" y="78" width="124" height="12" rx="6" fill="#FF7AA7"/>
+          </g>
+        `
+      },
+      {
+        id: 'hat_bubble_helmet',
+        category: 'hat',
+        name: '무중력 투명 버블 헬멧',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#6CE2C5" stroke-width="6"/><circle cx="50" cy="15" r="6" fill="#FAD15C"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Transparent Zero-G Bubble Dome -->
+            <circle cx="150" cy="115" r="88" fill="rgba(196, 245, 232, 0.22)" stroke="#7AE5CD" stroke-width="4"/>
+            <!-- Star Antenna on Top -->
+            <line x1="150" y1="27" x2="150" y2="10" stroke="#7AE5CD" stroke-width="3"/>
+            <polygon points="150,2 153,8 160,8 155,12 157,18 150,14 143,18 145,12 140,8 147,8" fill="#FAD15C"/>
+            <!-- Visor Specular Reflection -->
+            <path d="M100,65 A70,70 0 0,1 185,45" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.75"/>
+          </g>
+        `
+      },
+      {
+        id: 'hat_pastel_beret',
+        category: 'hat',
+        name: '파스텔 베레모 & 꽃 핀',
+        previewSvg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="24" fill="#B3A0FD"/><circle cx="50" cy="30" r="4" fill="#FAD15C"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Chic French Beret tilted -->
+            <ellipse cx="155" cy="58" rx="68" ry="32" fill="#A794FC" transform="rotate(-6 155 58)"/>
+            <circle cx="158" cy="28" r="4" fill="#D7CDFE"/>
+            <!-- Daisy Flower Clip -->
+            <circle cx="196" cy="62" r="5" fill="#FFECA8"/>
+            <circle cx="196" cy="54" r="3.5" fill="#FFFFFF"/>
+            <circle cx="204" cy="62" r="3.5" fill="#FFFFFF"/>
+            <circle cx="196" cy="70" r="3.5" fill="#FFFFFF"/>
+            <circle cx="188" cy="62" r="3.5" fill="#FFFFFF"/>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         7. 가방 (BAG)
+         ------------------------------------------------------------- */
+      {
+        id: 'bag_heart_mini',
+        category: 'bag',
+        name: '퀼팅 하트 체인 미니백',
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M50,75 L30,50 A15,15 0 0,1 50,30 A15,15 0 0,1 70,50 Z" fill="#FF5D8A"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Cross Chain Strap -->
+            <path d="M120,165 Q160,205 195,235" stroke="#FAD15C" stroke-width="3" stroke-dasharray="3,3" fill="none"/>
+            <!-- Heart Bag Floating at hip -->
+            <g transform="translate(195, 230) scale(0.68)">
+              <path d="M0,25 C0,0 -30,0 -30,25 C-30,50 0,75 0,85 C0,75 30,50 30,25 C30,0 0,0 0,25 Z" fill="#FF6594"/>
+              <circle cx="0" cy="35" r="5" fill="#FFECA8"/>
+            </g>
+          </g>
+        `
+      },
+      {
+        id: 'bag_bunny_doll',
+        category: 'bag',
+        name: '솜토끼 인형 크로스백',
+        previewSvg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="22" fill="#FFFFFF"/><ellipse cx="40" cy="25" rx="6" ry="16" fill="#FFAEC9"/><ellipse cx="60" cy="25" rx="6" ry="16" fill="#FFAEC9"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Strap -->
+            <path d="M110,165 Q140,210 185,245" stroke="#FFAEC9" stroke-width="3.5" fill="none"/>
+            <!-- Bunny Doll Body -->
+            <g transform="translate(182, 238) scale(0.65)">
+              <ellipse cx="0" cy="-28" rx="8" ry="20" fill="#FFFFFF"/>
+              <ellipse cx="0" cy="-28" rx="4" ry="14" fill="#FFAEC9"/>
+              <ellipse cx="22" cy="-28" rx="8" ry="20" fill="#FFFFFF"/>
+              <ellipse cx="22" cy="-28" rx="4" ry="14" fill="#FFAEC9"/>
+              <circle cx="11" cy="0" r="22" fill="#FFFFFF"/>
+              <circle cx="5" cy="-3" r="2" fill="#2C2244"/>
+              <circle cx="17" cy="-3" r="2" fill="#2C2244"/>
+              <circle cx="11" cy="4" r="2" fill="#FF5088"/>
+            </g>
+          </g>
+        `
+      },
+      {
+        id: 'bag_star_pouch',
+        category: 'bag',
+        name: '홀로그램 스타 파우치 백',
+        previewSvg: `<svg viewBox="0 0 100 100"><polygon points="50,15 62,38 88,38 67,54 75,78 50,62 25,78 33,54 12,38 38,38" fill="#FFECA8"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Strap -->
+            <path d="M120,165 Q150,210 190,240" stroke="#B49FFD" stroke-width="3" fill="none"/>
+            <!-- Star Pouch -->
+            <g transform="translate(190, 235) scale(0.65)">
+              <polygon points="0,-35 9,-10 35,-10 14,5 22,30 0,15 -22,30 -14,5 -35,-10 -9,-10" fill="#FFECA8" stroke="#F5CB42" stroke-width="2"/>
+              <circle cx="0" cy="5" r="4" fill="#FF6FA5"/>
+            </g>
+          </g>
+        `
+      },
+
+      /* -------------------------------------------------------------
+         8. 액세서리 (ACCESSORY)
+         ------------------------------------------------------------- */
+      {
+        id: 'acc_angel_wings',
+        category: 'acc',
+        name: '페어리 엔젤 윙 (천사 날개)',
+        isBack: true,
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M45,50 Q20,20 10,40 Q25,60 45,55 Z" fill="#FFF"/><path d="M55,50 Q80,20 90,40 Q75,60 55,55 Z" fill="#FFF"/></svg>`,
+        svg: `
+          <!-- Soft Weightless Angel Wings flapping gently -->
+          <g filter="url(#softGlow)">
+            <!-- Left Wing -->
+            <path d="M105,170 C60,110 10,130 5,160 C0,195 45,215 102,185 Z" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M95,172 C65,130 25,145 20,165 C18,190 55,202 92,182 Z" fill="#FFEBF3" opacity="0.8"/>
+            <!-- Right Wing -->
+            <path d="M195,170 C240,110 290,130 295,160 C300,195 255,215 198,185 Z" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M205,172 C235,130 275,145 280,165 C282,190 245,202 208,182 Z" fill="#FFEBF3" opacity="0.8"/>
+          </g>
+        `
+      },
+      {
+        id: 'acc_heart_sunglasses',
+        category: 'acc',
+        name: '하트 틴트 선글라스',
+        isFace: true,
+        previewSvg: `<svg viewBox="0 0 100 100"><path d="M30,55 A12,12 0 0,1 48,45 A12,12 0 0,1 30,75 Z" fill="#FF5088"/><path d="M70,55 A12,12 0 0,1 88,45 A12,12 0 0,1 70,75 Z" fill="#FF5088"/></svg>`,
+        svg: `
+          <g filter="url(#clayShadow)">
+            <!-- Left Heart Lens -->
+            <path d="M120,105 C112,95 98,102 102,115 C108,128 120,135 120,135 C120,135 132,128 138,115 C142,102 128,95 120,105 Z" fill="rgba(255, 77, 136, 0.75)" stroke="#FF3377" stroke-width="2.5"/>
+            <!-- Right Heart Lens -->
+            <path d="M180,105 C172,95 158,102 162,115 C168,128 180,135 180,135 C180,135 192,128 198,115 C202,102 188,95 180,105 Z" fill="rgba(255, 77, 136, 0.75)" stroke="#FF3377" stroke-width="2.5"/>
+            <!-- Bridge -->
+            <path d="M136,112 Q150,108 164,112" stroke="#FF3377" stroke-width="2.5" fill="none"/>
+          </g>
+        `
+      },
+      {
+        id: 'acc_face_bandaid',
+        category: 'acc',
+        name: '별&하트 볼 반창고 데코',
+        isFace: true,
+        previewSvg: `<svg viewBox="0 0 100 100"><rect x="30" y="42" width="40" height="16" rx="8" fill="#FFE0EB"/><circle cx="50" cy="50" r="4" fill="#FF6FA5"/></svg>`,
+        svg: `
+          <g>
+            <!-- Cute Bandage on Cheek -->
+            <rect x="94" y="125" width="28" height="10" rx="5" fill="#FFE0EC" stroke="#FFAEC9" stroke-width="1.5" transform="rotate(-15 108 130)"/>
+            <polygon points="108,127 109,130 112,130 110,132 111,135 108,133 105,135 106,132 104,130 107,130" fill="#FF6FA5"/>
+            <!-- Tiny Heart on other cheek -->
+            <path d="M188,128 C185,124 180,126 182,131 C184,136 188,139 188,139 C188,139 192,136 194,131 C196,126 191,124 188,128 Z" fill="#FF5088"/>
+          </g>
+        `
+      },
+      {
+        id: 'acc_magic_wand',
+        category: 'acc',
+        name: '부유하는 별빛 매직 완드',
+        isFrontAcc: true,
+        previewSvg: `<svg viewBox="0 0 100 100"><line x1="30" y1="80" x2="65" y2="35" stroke="#FAD15C" stroke-width="6"/><polygon points="70,25 74,35 84,35 76,41 79,51 70,45 61,51 64,41 56,35 66,35" fill="#FF5088"/></svg>`,
+        svg: `
+          <!-- Floating Wand beside character -->
+          <g filter="url(#clayShadow)" transform="translate(230, 160) rotate(-15)">
+            <line x1="0" y1="60" x2="0" y2="0" stroke="#FFECA8" stroke-width="5" stroke-linecap="round"/>
+            <!-- Star Head -->
+            <polygon points="0,-16 5,-3 18,-3 8,6 12,20 0,11 -12,20 -8,6 -18,-3 -5,-3" fill="#FF6594" stroke="#FFF" stroke-width="2"/>
+            <circle cx="0" cy="3" r="4" fill="#FFECA8"/>
+            <!-- Trailing Sparkles -->
+            <circle cx="-12" cy="35" r="2.5" fill="#FFF"/>
+            <circle cx="10" cy="45" r="2" fill="#FFECA8"/>
+          </g>
+        `
+      }
+    ];
+
+    /* ==========================================================================
+       GAME STATE MANAGEMENT
+       ========================================================================== */
+    const state = {
+      equipped: {
+        hair: 'hair_candy_pink',
+        top: 'top_star_hoodie',
+        bottom: 'bottom_pink_skirt',
+        dress: null, // Dress and Top/Bottom are mutually exclusive
+        shoes: 'shoes_mary_jane',
+        hat: 'hat_bunny_ears',
+        bag: 'bag_heart_mini',
+        acc: ['acc_heart_sunglasses']
+      },
+      currentCategory: 'hair',
+      themeIndex: 0,
+      themes: [
+        'linear-gradient(180deg, #E6DCFF 0%, #F5E8FF 30%, #FFE9F2 65%, #E3FAF4 100%)', // Pastel Cosmos
+        'linear-gradient(180deg, #FFEBF2 0%, #FFF3F7 35%, #F0E8FF 70%, #E8F7FF 100%)', // Strawberry Milk
+        'linear-gradient(180deg, #D9FBF2 0%, #EAFBF7 40%, #FFEBE6 75%, #F5EBFF 100%)', // Mint Starlight
+        'linear-gradient(180deg, #FFF5E6 0%, #FFE8D6 40%, #FDE4EB 70%, #EAE4FF 100%)'  // Peach Sunset
+      ]
+    };
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const DOM = {
+      dollSvg: document.getElementById('dollSvg'),
+      layerBackAccessory: document.getElementById('layerBackAccessory'),
+      layerBackHair: document.getElementById('layerBackHair'),
+      layerShoes: document.getElementById('layerShoes'),
+      layerBottom: document.getElementById('layerBottom'),
+      layerTopDress: document.getElementById('layerTopDress'),
+      layerFrontHair: document.getElementById('layerFrontHair'),
+      layerFaceAcc: document.getElementById('layerFaceAcc'),
+      layerHat: document.getElementById('layerHat'),
+      layerBag: document.getElementById('layerBag'),
+      layerFrontAccessory: document.getElementById('layerFrontAccessory'),
+      
+      orbitContainer: document.getElementById('orbitContainer'),
+      wardrobeDrawer: document.getElementById('wardrobeDrawer'),
+      categoryTabs: document.getElementById('categoryTabs'),
+      drawerItemGrid: document.getElementById('drawerItemGrid'),
+      
+      btnOpenWardrobe: document.getElementById('btnOpenWardrobe'),
+      btnCloseWardrobe: document.getElementById('btnCloseWardrobe'),
+      drawerHandle: document.getElementById('drawerHandle'),
+      btnRandomLook: document.getElementById('btnRandomLook'),
+      btnResetLook: document.getElementById('btnResetLook'),
+      btnSaveLook: document.getElementById('btnSaveLook'),
+      
+      characterWrap: document.getElementById('characterWrap'),
+      reactionBubble: document.getElementById('reactionBubble'),
+      reactionText: document.getElementById('reactionText'),
+      toastMsg: document.getElementById('toastMsg'),
+      
+      gameScreen: document.getElementById('gameScreen'),
+      btnThemeCycle: document.getElementById('btnThemeCycle'),
+      btnSparkleBurst: document.getElementById('btnSparkleBurst'),
+      btnSoundToggle: document.getElementById('btnSoundToggle'),
+      btnFullscreenToggle: document.getElementById('btnFullscreenToggle'),
+
+      saveModal: document.getElementById('saveModal'),
+      btnCloseSaveModal: document.getElementById('btnCloseSaveModal'),
+      exportCanvas: document.getElementById('exportCanvas'),
+      btnDownloadPng: document.getElementById('btnDownloadPng'),
+      polaroidDateText: document.getElementById('polaroidDateText')
+    };
+
+    /* ==========================================================================
+       CORE DRESS-UP FUNCTIONS
+       ========================================================================== */
+    function renderDoll() {
+      // Clear dynamic layers
+      DOM.layerBackAccessory.innerHTML = '';
+      DOM.layerBackHair.innerHTML = '';
+      DOM.layerShoes.innerHTML = '';
+      DOM.layerBottom.innerHTML = '';
+      DOM.layerTopDress.innerHTML = '';
+      DOM.layerFrontHair.innerHTML = '';
+      DOM.layerFaceAcc.innerHTML = '';
+      DOM.layerHat.innerHTML = '';
+      DOM.layerBag.innerHTML = '';
+      DOM.layerFrontAccessory.innerHTML = '';
+
+      // 1. Hair
+      if (state.equipped.hair) {
+        const item = ITEMS_DB.find(i => i.id === state.equipped.hair);
+        if (item) {
+          if (item.backSvg) DOM.layerBackHair.innerHTML = item.backSvg;
+          if (item.frontSvg) DOM.layerFrontHair.innerHTML = item.frontSvg;
+        }
+      }
+
+      // 2. Dress vs Top & Bottom
+      if (state.equipped.dress) {
+        const dressItem = ITEMS_DB.find(i => i.id === state.equipped.dress);
+        if (dressItem) DOM.layerTopDress.innerHTML = dressItem.svg;
+      } else {
+        if (state.equipped.top) {
+          const topItem = ITEMS_DB.find(i => i.id === state.equipped.top);
+          if (topItem) DOM.layerTopDress.innerHTML = topItem.svg;
+        }
+        if (state.equipped.bottom) {
+          const btmItem = ITEMS_DB.find(i => i.id === state.equipped.bottom);
+          if (btmItem) DOM.layerBottom.innerHTML = btmItem.svg;
+        }
+      }
+
+      // 3. Shoes
+      if (state.equipped.shoes) {
+        const shoesItem = ITEMS_DB.find(i => i.id === state.equipped.shoes);
+        if (shoesItem) DOM.layerShoes.innerHTML = shoesItem.svg;
+      }
+
+      // 4. Hat
+      if (state.equipped.hat) {
+        const hatItem = ITEMS_DB.find(i => i.id === state.equipped.hat);
+        if (hatItem) DOM.layerHat.innerHTML = hatItem.svg;
+      }
+
+      // 5. Bag
+      if (state.equipped.bag) {
+        const bagItem = ITEMS_DB.find(i => i.id === state.equipped.bag);
+        if (bagItem) DOM.layerBag.innerHTML = bagItem.svg;
+      }
+
+      // 6. Accessories
+      if (state.equipped.acc && state.equipped.acc.length > 0) {
+        state.equipped.acc.forEach(accId => {
+          const accItem = ITEMS_DB.find(i => i.id === accId);
+          if (accItem) {
+            if (accItem.isBack) {
+              DOM.layerBackAccessory.innerHTML += accItem.svg;
+            } else if (accItem.isFace) {
+              DOM.layerFaceAcc.innerHTML += accItem.svg;
+            } else if (accItem.isFrontAcc) {
+              DOM.layerFrontAccessory.innerHTML += accItem.svg;
+            }
+          }
+        });
+      }
+
+      // Refresh drawer active states
+      renderDrawerGrid();
+      renderOrbitBubbles();
+    }
+
+    /* Equip / Unequip Toggle */
+    function toggleItem(item) {
+      const cat = item.category;
+
+      if (cat === 'acc') {
+        const idx = state.equipped.acc.indexOf(item.id);
+        if (idx !== -1) {
+          state.equipped.acc.splice(idx, 1);
+          sound.playUnequip();
+          showToast(`${item.name} 탈의 완료!`);
+        } else {
+          state.equipped.acc.push(item.id);
+          sound.playPop();
+          showToast(`${item.name} 착용 완료! ✨`);
+        }
+      } else if (cat === 'dress') {
+        if (state.equipped.dress === item.id) {
+          state.equipped.dress = null;
+          sound.playUnequip();
+          showToast(`${item.name} 탈의 완료!`);
+        } else {
+          state.equipped.dress = item.id;
+          state.equipped.top = null;
+          state.equipped.bottom = null;
+          sound.playPop();
+          showToast(`${item.name} 착용 완료! 👗`);
+        }
+      } else if (cat === 'top' || cat === 'bottom') {
+        if (state.equipped[cat] === item.id) {
+          state.equipped[cat] = null;
+          sound.playUnequip();
+          showToast(`${item.name} 탈의 완료!`);
+        } else {
+          state.equipped[cat] = item.id;
+          state.equipped.dress = null; // Un-equip dress if top or bottom worn
+          sound.playPop();
+          showToast(`${item.name} 착용 완료! ✨`);
+        }
+      } else {
+        // hair, shoes, hat, bag
+        if (state.equipped[cat] === item.id) {
+          state.equipped[cat] = null;
+          sound.playUnequip();
+          showToast(`${item.name} 탈의 완료!`);
+        } else {
+          state.equipped[cat] = item.id;
+          sound.playPop();
+          showToast(`${item.name} 착용 완료! ✨`);
+        }
+      }
+
+      renderDoll();
+      triggerEquipParticleBurst();
+    }
+
+    function isItemEquipped(item) {
+      if (item.category === 'acc') {
+        return state.equipped.acc.includes(item.id);
+      }
+      return state.equipped[item.category] === item.id;
+    }
+
+    /* ==========================================================================
+       SURROUNDING FLOATING ITEMS (ZERO GRAVITY ORBIT)
+       8 items placed around screen to fulfill floating clothes requirement
+       ========================================================================== */
+    const ORBIT_FEATURED_IDS = [
+      'hair_candy_pink', 'dress_ribbon_fairy', 'top_star_hoodie', 'bottom_pink_skirt',
+      'hat_bunny_ears', 'shoes_chunky_sneakers', 'bag_heart_mini', 'acc_heart_sunglasses'
+    ];
+
+    function renderOrbitBubbles() {
+      DOM.orbitContainer.innerHTML = '';
+
+      ORBIT_FEATURED_IDS.forEach((itemId, idx) => {
+        const item = ITEMS_DB.find(i => i.id === itemId);
+        if (!item) return;
+
+        const isEq = isItemEquipped(item);
+        const orb = document.createElement('div');
+        orb.className = `floating-item-orb orb-pos-${idx + 1} ${isEq ? 'equipped' : ''}`;
+        orb.title = `${item.name} (${isEq ? '착용 중 / 클릭 시 탈의' : '클릭하여 착용'})`;
+        orb.innerHTML = `
+          <div class="orb-preview-svg">
+            ${item.previewSvg}
+          </div>
+        `;
+
+        orb.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleItem(item);
+        });
+
+        DOM.orbitContainer.appendChild(orb);
+      });
+    }
+
+    /* ==========================================================================
+       WARDROBE DRAWER LOGIC
+       ========================================================================== */
+    function renderDrawerGrid() {
+      DOM.drawerItemGrid.innerHTML = '';
+
+      // Unequip slot card
+      const clearCard = document.createElement('div');
+      clearCard.className = 'item-card card-clear-item';
+      clearCard.innerHTML = `
+        <div class="clear-icon-box">✕</div>
+        <div class="item-card-name">탈의하기</div>
+      `;
+      clearCard.addEventListener('click', () => {
+        const cat = state.currentCategory;
+        if (cat === 'acc') {
+          state.equipped.acc = [];
+        } else {
+          state.equipped[cat] = null;
+        }
+        sound.playUnequip();
+        showToast('해당 부위 탈의 완료!');
+        renderDoll();
+      });
+      DOM.drawerItemGrid.appendChild(clearCard);
+
+      // Category Items
+      const catItems = ITEMS_DB.filter(i => i.category === state.currentCategory);
+      catItems.forEach(item => {
+        const isEq = isItemEquipped(item);
+        const card = document.createElement('div');
+        card.className = `item-card ${isEq ? 'equipped' : ''}`;
+        card.innerHTML = `
+          <div class="item-card-preview">
+            ${item.previewSvg}
+          </div>
+          <div class="item-card-name">${item.name}</div>
+        `;
+        card.addEventListener('click', () => {
+          toggleItem(item);
+        });
+        DOM.drawerItemGrid.appendChild(card);
+      });
+    }
+
+    // Category Tabs Switching
+    DOM.categoryTabs.querySelectorAll('.cat-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        DOM.categoryTabs.querySelectorAll('.cat-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.currentCategory = btn.getAttribute('data-cat');
+        sound.playPop();
+        renderDrawerGrid();
+      });
+    });
+
+    // Open & Close Drawer
+    DOM.btnOpenWardrobe.addEventListener('click', () => {
+      DOM.wardrobeDrawer.classList.toggle('open');
+      sound.playPop();
+    });
+    DOM.btnCloseWardrobe.addEventListener('click', () => {
+      DOM.wardrobeDrawer.classList.remove('open');
+    });
+    DOM.drawerHandle.addEventListener('click', () => {
+      DOM.wardrobeDrawer.classList.remove('open');
+    });
+
+    /* ==========================================================================
+       RANDOM LOOK & RESET BUTTONS
+       ========================================================================== */
+    DOM.btnRandomLook.addEventListener('click', () => {
+      sound.playSparkle();
+
+      // Hair
+      const hairs = ITEMS_DB.filter(i => i.category === 'hair');
+      state.equipped.hair = hairs[Math.floor(Math.random() * hairs.length)].id;
+
+      // 50% chance dress or top+bottom
+      const useDress = Math.random() > 0.5;
+      if (useDress) {
+        const dresses = ITEMS_DB.filter(i => i.category === 'dress');
+        state.equipped.dress = dresses[Math.floor(Math.random() * dresses.length)].id;
+        state.equipped.top = null;
+        state.equipped.bottom = null;
+      } else {
+        state.equipped.dress = null;
+        const tops = ITEMS_DB.filter(i => i.category === 'top');
+        const bottoms = ITEMS_DB.filter(i => i.category === 'bottom');
+        state.equipped.top = tops[Math.floor(Math.random() * tops.length)].id;
+        state.equipped.bottom = bottoms[Math.floor(Math.random() * bottoms.length)].id;
+      }
+
+      // Shoes
+      const shoes = ITEMS_DB.filter(i => i.category === 'shoes');
+      state.equipped.shoes = shoes[Math.floor(Math.random() * shoes.length)].id;
+
+      // Hat
+      const hats = ITEMS_DB.filter(i => i.category === 'hat');
+      state.equipped.hat = Math.random() > 0.3 ? hats[Math.floor(Math.random() * hats.length)].id : null;
+
+      // Bag
+      const bags = ITEMS_DB.filter(i => i.category === 'bag');
+      state.equipped.bag = Math.random() > 0.3 ? bags[Math.floor(Math.random() * bags.length)].id : null;
+
+      // Accessories
+      const accs = ITEMS_DB.filter(i => i.category === 'acc');
+      state.equipped.acc = [];
+      accs.forEach(a => {
+        if (Math.random() > 0.6) state.equipped.acc.push(a.id);
+      });
+
+      renderDoll();
+      showToast('랜덤 코디 완성! 🎲✨');
+      triggerSparkleShower();
+    });
+
+    DOM.btnResetLook.addEventListener('click', () => {
+      sound.playReset();
+      state.equipped = {
+        hair: null,
+        top: null,
+        bottom: null,
+        dress: null,
+        shoes: null,
+        hat: null,
+        bag: null,
+        acc: []
+      };
+      renderDoll();
+      showToast('기본 캐릭터로 리셋되었습니다. 🔄');
+    });
+
+    /* ==========================================================================
+       SAVE LOOK (POLAROID PHOTO BOOTH & CANVAS EXPORT)
+       ========================================================================== */
+    DOM.btnSaveLook.addEventListener('click', () => {
+      sound.playCamera();
+      generatePolaroidSnapshot();
+    });
+
+    DOM.btnCloseSaveModal.addEventListener('click', () => {
+      DOM.saveModal.classList.remove('open');
+    });
+    DOM.saveModal.addEventListener('click', (e) => {
+      if (e.target === DOM.saveModal) DOM.saveModal.classList.remove('open');
+    });
+
+    function generatePolaroidSnapshot() {
+      const canvas = DOM.exportCanvas;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 1. Draw dreamy background
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#E8DCFF');
+      grad.addColorStop(0.4, '#FFEAF2');
+      grad.addColorStop(0.8, '#DCF6EE');
+      grad.addColorStop(1, '#FFF7D6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Draw stars & sparkles on canvas
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      for (let i = 0; i < 35; i++) {
+        const x = (i * 77) % w;
+        const y = (i * 113) % h;
+        const r = (i % 3) + 2;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Convert SVG Doll to Image
+      const svgData = new XMLSerializer().serializeToString(DOM.dollSvg);
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const URL = window.URL || window.webkitURL || window;
+      const blobURL = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        // Draw character in center
+        const dw = 420;
+        const dh = 560;
+        const dx = (w - dw) / 2;
+        const dy = (h - dh) / 2 + 10;
+        ctx.drawImage(img, dx, dy, dw, dh);
+        URL.revokeObjectURL(blobURL);
+
+        // Watermark badge
+        ctx.font = '700 20px "Fredoka", sans-serif';
+        ctx.fillStyle = '#8768F8';
+        ctx.textAlign = 'center';
+        ctx.fillText('GANI DRESS UP ✨', w / 2, h - 35);
+
+        // Update date
+        const d = new Date();
+        DOM.polaroidDateText.innerText = `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} · ZERO GRAVITY LOOK`;
+
+        DOM.saveModal.classList.add('open');
+      };
+      img.src = blobURL;
+    }
+
+    DOM.btnDownloadPng.addEventListener('click', () => {
+      sound.playPop();
+      const link = document.createElement('a');
+      link.download = `anti_gravity_look_${Date.now()}.png`;
+      link.href = DOM.exportCanvas.toDataURL('image/png');
+      link.click();
+      showToast('포토카드가 저장되었습니다! 💾');
+    });
+
+    /* ==========================================================================
+       CHARACTER TOUCH REACTION & EASTER EGGS
+       ========================================================================== */
+    const REACTION_TEXTS = [
+      'Zero Gravity Fun! 💖',
+      '너무 귀여워! ✨',
+      '둥둥 떠다니는 기분~ 🐰',
+      '우주 패션 스타! 🌟',
+      '마음에 쏙 들어요! 🎀',
+      '꺄르륵 몽글몽글! 💕'
+    ];
+
+    DOM.characterWrap.addEventListener('click', () => {
+      sound.playPop();
+      const randomText = REACTION_TEXTS[Math.floor(Math.random() * REACTION_TEXTS.length)];
+      DOM.reactionText.innerText = randomText;
+      DOM.reactionBubble.classList.remove('active');
+      void DOM.reactionBubble.offsetWidth; // trigger reflow
+      DOM.reactionBubble.classList.add('active');
+      triggerSparkleShower();
+    });
+
+    /* ==========================================================================
+       THEME, SOUND & FULLSCREEN TOGGLE
+       ========================================================================== */
+    DOM.btnThemeCycle.addEventListener('click', () => {
+      state.themeIndex = (state.themeIndex + 1) % state.themes.length;
+      DOM.gameScreen.style.background = state.themes[state.themeIndex];
+      sound.playPop();
+      showToast('배경 테마 변경 완료! 🎨');
+    });
+
+    DOM.btnSparkleBurst.addEventListener('click', () => {
+      sound.playSparkle();
+      triggerSparkleShower();
+      showToast('무중력 별빛 팡파르! ✨');
+    });
+
+    DOM.btnSoundToggle.addEventListener('click', () => {
+      sound.enabled = !sound.enabled;
+      DOM.btnSoundToggle.innerText = sound.enabled ? '🔊' : '🔇';
+      showToast(sound.enabled ? '효과음 켜짐' : '효과음 꺼짐');
+    });
+
+    DOM.btnFullscreenToggle.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    /* Toast Notification Helper */
+    let toastTimeout = null;
+    function showToast(msg) {
+      DOM.toastMsg.innerText = msg;
+      DOM.toastMsg.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        DOM.toastMsg.classList.remove('show');
+      }, 1800);
+    }
+
+    /* ==========================================================================
+       ZERO GRAVITY CANVAS PARTICLES (FLOATING CANDIES, STARS, HEARTS)
+       ========================================================================== */
+    const spaceCanvas = document.getElementById('spaceCanvas');
+    const spaceCtx = spaceCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      spaceCanvas.width = DOM.gameScreen.clientWidth || 400;
+      spaceCanvas.height = DOM.gameScreen.clientHeight || 750;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const TOY_SYMBOLS = ['★', '♥', '✦', '🪐', '🍭', '🎀', '☁', '🍬', '✨'];
+
+    class ZeroGravityParticle {
+      constructor(burstX, burstY) {
+        this.reset(burstX, burstY);
+      }
+
+      reset(burstX, burstY) {
+        this.x = burstX !== undefined ? burstX : Math.random() * spaceCanvas.width;
+        this.y = burstY !== undefined ? burstY : Math.random() * spaceCanvas.height;
+        this.vx = (Math.random() - 0.5) * 1.2;
+        this.vy = (Math.random() - 0.5) * 1.2 - 0.3; // subtle upward buoyancy
+        this.symbol = TOY_SYMBOLS[Math.floor(Math.random() * TOY_SYMBOLS.length)];
+        this.size = Math.random() * 12 + 10;
+        this.alpha = Math.random() * 0.6 + 0.3;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.vRot = (Math.random() - 0.5) * 0.04;
+        this.color = ['#FF6FA5', '#A794FC', '#6CE2C5', '#FAD15C', '#FFFFFF'][Math.floor(Math.random() * 5)];
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.vRot;
+
+        // Wrap around boundaries
+        if (this.x < -20) this.x = spaceCanvas.width + 20;
+        if (this.x > spaceCanvas.width + 20) this.x = -20;
+        if (this.y < -20) this.y = spaceCanvas.height + 20;
+        if (this.y > spaceCanvas.height + 20) this.y = -20;
+      }
+
+      draw(ctx) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.font = `${this.size}px "Fredoka", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.symbol, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    // Init 30 ambient weightless particles
+    for (let i = 0; i < 30; i++) {
+      particles.push(new ZeroGravityParticle());
+    }
+
+    function triggerSparkleShower() {
+      for (let i = 0; i < 20; i++) {
+        const p = new ZeroGravityParticle(spaceCanvas.width / 2, spaceCanvas.height / 2);
+        p.vx = (Math.random() - 0.5) * 7;
+        p.vy = (Math.random() - 0.5) * 7;
+        particles.push(p);
+      }
+      if (particles.length > 70) particles.splice(0, 20);
+    }
+
+    function triggerEquipParticleBurst() {
+      for (let i = 0; i < 10; i++) {
+        const p = new ZeroGravityParticle(spaceCanvas.width / 2, spaceCanvas.height / 2 - 20);
+        p.vx = (Math.random() - 0.5) * 4;
+        p.vy = (Math.random() - 0.5) * 4;
+        particles.push(p);
+      }
+      if (particles.length > 60) particles.splice(0, 10);
+    }
+
+    function animateSpaceParticles() {
+      spaceCtx.clearRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw(spaceCtx);
+      });
+      requestAnimationFrame(animateSpaceParticles);
+    }
+    requestAnimationFrame(animateSpaceParticles);
+
+    /* ==========================================================================
+       INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDoll();
+      renderDrawerGrid();
+      renderOrbitBubbles();
+    });
+  </script>
+</body>
+</html>
